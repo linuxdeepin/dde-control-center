@@ -2392,8 +2392,8 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Automatic Noise Suppression</source>
-        <translation>Supresión automática de ruido</translation>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -3548,6 +3548,17 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     <message>
         <source>Error</source>
         <translation>Error</translation>
+    </message>
+</context>
+<context>
+    <name>SoundWorker</name>
+    <message>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

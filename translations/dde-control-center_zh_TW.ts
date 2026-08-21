@@ -2384,8 +2384,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Automatic Noise Suppression</source>
-        <translation>噪音抑制</translation>
+        <source>Intelligent Noise Reduction</source>
+        <translation>智慧降噪</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -3540,6 +3540,17 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>Error</source>
         <translation>錯誤提示</translation>
+    </message>
+</context>
+<context>
+    <name>SoundWorker</name>
+    <message>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation>智慧降噪開啟失敗，請稍後重試</translation>
+    </message>
+    <message>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation>智慧降噪關閉失敗，請稍後重試</translation>
     </message>
 </context>
 <context>
