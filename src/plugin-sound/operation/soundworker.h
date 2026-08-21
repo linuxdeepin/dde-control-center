@@ -18,6 +18,7 @@
 #include <QSoundEffect>
 #include <QTimer>
 #include <QtQml/qqml.h>
+#include <DNotifySender>
 
 class SoundWorker : public QObject
 {
@@ -34,6 +35,7 @@ public:
 
     Q_INVOKABLE void setSinkVolume(double volume);
     Q_INVOKABLE void setReduceNoise(bool value);
+    Q_INVOKABLE void setAiReduceNoise(bool value);
     Q_INVOKABLE void setPausePlayer(bool value);
     Q_INVOKABLE void setIncreaseVolume(bool value);
     Q_INVOKABLE void setSinkBalance(double balance);
@@ -66,6 +68,7 @@ public Q_SLOTS:
 private Q_SLOTS:
     void defaultSinkChanged(const QDBusObjectPath &path);
     void defaultSourceChanged(const QDBusObjectPath &path);
+    void aiReduceNoiseOrPathChanged();
     void cardsChanged(const QString &cards);
 
     void activeSinkPortChanged(const AudioPort &activeSinkPort);
@@ -92,6 +95,8 @@ private:
     void stopMicrophoneMeter();
     void removeFeedbackConsumer(QObject *consumer);
 #endif
+    QDBusObjectPath effectiveSourcePath() const;
+    void rebindSource(const QDBusObjectPath &path);
 
 private:
     QPointer<SoundModel> m_model;

@@ -2365,6 +2365,10 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Input Volume</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4418,6 +4422,18 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>None</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+
+<context>
+    <name>SoundWorker</name>
+    <message>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
