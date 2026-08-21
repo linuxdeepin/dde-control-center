@@ -73,6 +73,14 @@ public:
     bool reduceNoise();
     void setReduceNoise(bool value);
 
+    Q_PROPERTY(bool AiReduceNoise READ aiReduceNoise WRITE setAiReduceNoise NOTIFY AiReduceNoiseChanged)
+    bool aiReduceNoise();
+    void setAiReduceNoise(bool value);
+    QDBusPendingCall setAiReduceNoiseAsync(bool value);
+
+    Q_PROPERTY(QDBusObjectPath AiNoiseSourcePath READ aiNoiseSourcePath NOTIFY AiNoiseSourcePathChanged)
+    QDBusObjectPath aiNoiseSourcePath();
+
     Q_PROPERTY(bool PausePlayer READ pausePlayer WRITE setPausePlayer NOTIFY PausePlayerChanged)
     bool pausePlayer();
     void setPausePlayer(bool value);
@@ -148,8 +156,10 @@ Q_SIGNALS:
     void CardsChanged(const QString &value) const;
     void CardsWithoutUnavailableChanged(const QString &value) const;
     void DefaultSinkChanged(const QDBusObjectPath &value) const;
+    void AiNoiseSourcePathChanged(const QDBusObjectPath &value) const;
     void DefaultSourceChanged(const QDBusObjectPath &value) const;
     void IncreaseVolumeChanged(bool value) const;
+    void AiReduceNoiseChanged(bool value) const;
     void MaxUIVolumeChanged(double value) const;
     void ReduceNoiseChanged(bool value) const;
     void PausePlayerChanged(bool value) const;

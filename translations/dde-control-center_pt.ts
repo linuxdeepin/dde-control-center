@@ -2381,8 +2381,8 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Automatic Noise Suppression</source>
-        <translation>Supressão automática de ruído</translation>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -4443,6 +4443,18 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     <message>
         <source>None</source>
         <translation>Nenhum</translation>
+    </message>
+</context>
+
+<context>
+    <name>SoundWorker</name>
+    <message>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

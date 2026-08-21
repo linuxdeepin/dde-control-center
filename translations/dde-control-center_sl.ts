@@ -2367,8 +2367,8 @@ Prijava na %1 ID vam omogoči osebne funkcije in storitve, kot so prehodnik in T
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Automatic Noise Suppression</source>
-        <translation>Samodejno preprečevanje zvočnih sporočil</translation>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -4429,6 +4429,18 @@ Prijava na %1 ID vam omogoči osebne funkcije in storitve, kot so prehodnik in T
     <message>
         <source>None</source>
         <translation>Nič</translation>
+    </message>
+</context>
+
+<context>
+    <name>SoundWorker</name>
+    <message>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

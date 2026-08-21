@@ -82,6 +82,10 @@ void SoundWorker::initConnect()
     connect(m_soundDBusInter, &SoundDBusProxy::IncreaseVolumeChanged, m_model.data(), &SoundModel::setIncreaseVolume);
     connect(m_soundDBusInter, &SoundDBusProxy::CardsWithoutUnavailableChanged, m_model.data(), &SoundModel::setAudioCards);
     connect(m_soundDBusInter, &SoundDBusProxy::ReduceNoiseChanged, m_model.data(), &SoundModel::setReduceNoise);
+    connect(m_soundDBusInter, &SoundDBusProxy::AiReduceNoiseChanged, m_model.data(), &SoundModel::setAiReduceNoise);
+    connect(m_soundDBusInter, &SoundDBusProxy::AiReduceNoiseChanged, this, &SoundWorker::aiReduceNoiseOrPathChanged);
+    connect(m_soundDBusInter, &SoundDBusProxy::AiNoiseSourcePathChanged, m_model.data(), &SoundModel::setAiNoiseSourcePath);
+    connect(m_soundDBusInter, &SoundDBusProxy::AiNoiseSourcePathChanged, this, &SoundWorker::aiReduceNoiseOrPathChanged);
     connect(m_soundDBusInter, &SoundDBusProxy::PausePlayerChanged, m_model.data(), &SoundModel::setPausePlayer);
     connect(m_soundDBusInter, &SoundDBusProxy::BluetoothAudioModeOptsChanged, m_model.data(), &SoundModel::setBluetoothAudioModeOpts);
     connect(m_soundDBusInter, &SoundDBusProxy::BluetoothAudioModeChanged, m_model.data(), &SoundModel::setCurrentBluetoothAudioMode);
@@ -128,6 +132,8 @@ void SoundWorker::activate()
     m_model->setMaxUIVolume(m_soundDBusInter->maxUIVolume());
     m_model->setIncreaseVolume(m_soundDBusInter->increaseVolume());
     m_model->setReduceNoise(m_soundDBusInter->reduceNoise());
+    m_model->setAiReduceNoise(m_soundDBusInter->aiReduceNoise());
+    m_model->setAiNoiseSourcePath(m_soundDBusInter->aiNoiseSourcePath());
     m_model->setPausePlayer(m_soundDBusInter->pausePlayer());
     m_model->setBluetoothAudioModeOpts(m_soundDBusInter->bluetoothAudioModeOpts());
     m_model->setCurrentBluetoothAudioMode(m_soundDBusInter->bluetoothAudioMode());
@@ -203,7 +209,7 @@ void SoundWorker::ensureMicrophoneMeter()
         return;
     }
 
-    const QString sourcePath = m_model->defaultSource().path();
+    const QString sourcePath = effectiveSourcePath().path();
     if (sourcePath.isEmpty() || sourcePath == "/") {
         stopMicrophoneMeter();
         return;
@@ -219,7 +225,7 @@ void SoundWorker::ensureMicrophoneMeter()
     auto *watcher = new QDBusPendingCallWatcher(m_soundDBusInter->GetMeter(), this);
     m_meterWatcher = watcher;
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, generation, sourcePath](QDBusPendingCallWatcher *finishedWatcher) {
-        if (finishedWatcher != m_meterWatcher.data() || generation != m_meterGeneration || m_meterState != MeterState::Pending || m_feedbackConsumers.isEmpty() || !m_model || sourcePath != m_model->defaultSource().path() || m_soundDBusInter->signalsBlocked()) {
+        if (finishedWatcher != m_meterWatcher.data() || generation != m_meterGeneration || m_meterState != MeterState::Pending || m_feedbackConsumers.isEmpty() || !m_model || sourcePath != effectiveSourcePath().path() || m_soundDBusInter->signalsBlocked()) {
             finishedWatcher->deleteLater();
             return;
         }
@@ -375,6 +381,31 @@ void SoundWorker::setReduceNoise(bool value)
     m_soundDBusInter->setReduceNoise(value);
 }
 
+void SoundWorker::setAiReduceNoise(bool value)
+{
+    bool origin = m_model->aiReduceNoise();
+
+    QDBusPendingCall call = m_soundDBusInter->setAiReduceNoiseAsync(value);
+    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(call, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, origin, value](QDBusPendingCallWatcher *w) {
+        QDBusPendingReply<> reply = *w;
+        if (reply.isError()) {
+            qCWarning(DdcSoundWorker) << "AiReduceNoise: failed to set" << value << ", restoring state, error:" << reply.error().message();
+            m_model->setAiReduceNoise(origin);
+            QString msg = value ? tr("Failed to enable intelligent noise reduction. Try again later.")
+                                : tr("Failed to disable intelligent noise reduction. Try again later.");
+            Dtk::Core::DUtil::DNotifySender(msg)
+                .appIcon("preferences-system")
+                .appName("org.deepin.dde.control-center")
+                .timeOut(5000)
+                .call();
+        } else {
+            m_model->setAiReduceNoise(value);
+        }
+        w->deleteLater();
+    });
+}
+
 void SoundWorker::setPausePlayer(bool value)
 {
     m_soundDBusInter->setPausePlayer(value);
@@ -473,6 +504,29 @@ void SoundWorker::defaultSinkChanged(const QDBusObjectPath &path)
 void SoundWorker::defaultSourceChanged(const QDBusObjectPath &path)
 {
     qDebug() << "source default path:" << path.path();
+    rebindSource(effectiveSourcePath());
+}
+
+void SoundWorker::aiReduceNoiseOrPathChanged()
+{
+    rebindSource(effectiveSourcePath());
+}
+
+QDBusObjectPath SoundWorker::effectiveSourcePath() const
+{
+    if (!m_model)
+        return {};
+    if (m_model->aiReduceNoise()) {
+        const auto &path = m_model->aiNoiseSourcePath();
+        if (!path.path().isEmpty() && path.path() != "/") {
+            return path;
+        }
+    }
+    return m_model->defaultSource();
+}
+
+void SoundWorker::rebindSource(const QDBusObjectPath &path)
+{
     const bool sourceValid = !path.path().isEmpty() && path.path() != "/";
 #ifndef DCC_DISABLE_FEEDBACK
     if (!sourceValid || (m_meterState != MeterState::Idle && m_meterSourcePath != path.path()))
@@ -482,6 +536,11 @@ void SoundWorker::defaultSourceChanged(const QDBusObjectPath &path)
     m_soundDBusInter->setSourceDevicePath(path.path());
     if (!sourceValid || !m_model)
         return;
+
+    disconnect(m_soundDBusInter, &SoundDBusProxy::MuteSourceChanged, nullptr, nullptr);
+    disconnect(m_soundDBusInter, &SoundDBusProxy::VolumeSourceChanged, nullptr, nullptr);
+    disconnect(m_soundDBusInter, &SoundDBusProxy::ActivePortSourceChanged, nullptr, nullptr);
+    disconnect(m_soundDBusInter, &SoundDBusProxy::CardSourceChanged, nullptr, nullptr);
 
     connect(m_soundDBusInter, &SoundDBusProxy::MuteSourceChanged, m_model.data(), &SoundModel::setMicrophoneOn);
     connect(m_soundDBusInter, &SoundDBusProxy::VolumeSourceChanged, m_model.data(), &SoundModel::setMicrophoneVolume);
