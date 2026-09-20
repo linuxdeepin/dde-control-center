@@ -387,6 +387,7 @@ void SoundWorker::setAiReduceNoise(bool value)
 
     QDBusPendingCall call = m_soundDBusInter->setAiReduceNoiseAsync(value);
     QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(call, this);
+    m_model->setAiReduceNoise(value);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, origin, value](QDBusPendingCallWatcher *w) {
         QDBusPendingReply<> reply = *w;
         if (reply.isError()) {
@@ -399,8 +400,6 @@ void SoundWorker::setAiReduceNoise(bool value)
                 .appName("org.deepin.dde.control-center")
                 .timeOut(5000)
                 .call();
-        } else {
-            m_model->setAiReduceNoise(value);
         }
         w->deleteLater();
     });
