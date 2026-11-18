@@ -29,11 +29,14 @@ namespace dccV25 {
 
 const static QString TranslateReadDir = QStringLiteral(TRANSLATE_READ_DIR);
 
-// Run async data loading in thread pool
-class LoadDataTask : public QRunnable
+// 工作线程：加载动态库并识别接口版本，按结果分派后续步骤。
+// v1 与纯 QML（无 .so）在同一任务里完成 create/moveThread；
+// v2 只做到把 factory 迁到主线程，由主线程执行 initialized() 后再调度
+// CreateDataTask 完成 createData/moveThread。
+class LoadFactoryTask : public QRunnable
 {
 public:
-    explicit LoadDataTask(DccPluginLoader *loader, DccPluginManager *manager)
+    explicit LoadFactoryTask(DccPluginLoader *loader, DccPluginManager *manager)
         : QRunnable()
         , m_loader(loader)
         , m_manager(manager)
@@ -45,12 +48,47 @@ public:
         if (m_manager->isDeleting()) {
             return;
         }
-        m_loader->loadData();
+        const bool needInitialize = m_loader->loadData();
         m_loader->transitionStatus(DccPluginLoader::DataLoad);
         if (m_manager->isDeleting()) {
             return;
         }
-        // createData和moveThread需要完整，都执行或都不执行
+        if (needInitialize) {
+            Q_EMIT m_loader->factoryReady(m_loader);
+            return;
+        }
+        // 纯 QML 插件（无 {name}.so）：没有数据后端，跳过 createData()/moveThread()，
+        // 避免无工厂路径设置 DataErr、把正常插件误判为损坏后端。
+        if (m_loader->hasDataBackend()) {
+            // createData和moveThread需要完整，都执行或都不执行
+            m_loader->createData();
+            m_loader->moveThread();
+        }
+        m_loader->transitionStatus(DccPluginLoader::DataEnd);
+    }
+
+private:
+    DccPluginLoader *m_loader;
+    DccPluginManager *m_manager;
+};
+
+// 工作线程：v2 在 initialized() 之后创建数据对象并迁移回主线程
+class CreateDataTask : public QRunnable
+{
+public:
+    explicit CreateDataTask(DccPluginLoader *loader, DccPluginManager *manager)
+        : QRunnable()
+        , m_loader(loader)
+        , m_manager(manager)
+    {
+    }
+
+    void run() override
+    {
+        if (m_manager->isDeleting()) {
+            return;
+        }
+        // createData 与 moveThread 必须成对执行，不能在这里插入取消返回
         m_loader->createData();
         m_loader->moveThread();
         m_loader->transitionStatus(DccPluginLoader::DataEnd);
@@ -113,11 +151,16 @@ void DccPluginManager::loadPlugin(DccPluginLoader *loader)
         loader->transitionStatus(DccPluginLoader::PluginEnd);
     } else if ((loader->status() & (DccPluginLoader::DataEnd | DccPluginLoader::MainObjLoad)) == DccPluginLoader::DataEnd) {
         loader->transitionStatus(DccPluginLoader::MainObjLoad);
+        loader->updateParent();
+        // 后端必须在依赖它的页面创建之前激活
+        loader->activate();
         loader->createDccObject();
         loader->updateParent();
         loader->loadMain();
         loader->transitionStatus(DccPluginLoader::MainObjEnd);
     } else if ((loader->status() & (DccPluginLoader::ModuleEnd | DccPluginLoader::DataBegin)) == DccPluginLoader::ModuleEnd) {
+        // 模块已就绪但数据阶段尚未为它启动（例如启动时隐藏、之后恢复可见）：
+        // checkNavigationFinished() 负责补跑 startDataPhase()。
         checkNavigationFinished();
     } else if ((loader->status() & (DccPluginLoader::MetaDataEnd | DccPluginLoader::ModuleLoad)) == DccPluginLoader::MetaDataEnd) {
         loader->transitionStatus(DccPluginLoader::ModuleLoad);
@@ -185,6 +228,7 @@ void DccPluginManager::loadModules(DccObject *root, bool async, const QStringLis
 
         // Connect signals
         connect(loader, &DccPluginLoader::statusChanged, this, &DccPluginManager::onPluginStatusChanged, Qt::QueuedConnection);
+        connect(loader, &DccPluginLoader::factoryReady, this, &DccPluginManager::onFactoryReady, Qt::QueuedConnection);
 
         loaders.append(loader);
     }
@@ -252,7 +296,7 @@ void DccPluginManager::startDataPhase()
         }
 
         loader->transitionStatus(DccPluginLoader::DataBegin);
-        threadPool()->start(new LoadDataTask(loader, this));
+        threadPool()->start(new LoadFactoryTask(loader, this));
     }
 }
 
@@ -295,7 +339,17 @@ bool DccPluginManager::loadFinished() const
 
 void DccPluginManager::beginDelete()
 {
-    m_isDeleting.store(true);
+    const bool wasDeleting = m_isDeleting.exchange(true);
+    if (wasDeleting) {
+        return;
+    }
+    // 先停用后端，确保其后端任务、定时器与外部通知在 engine/模块树释放前收束。
+    // 必须在主线程执行；此时 loader 的数据对象仍然存活。
+    for (auto &&loader : m_plugins) {
+        if (loader) {
+            loader->deactivate();
+        }
+    }
 }
 
 QQmlEngine *DccPluginManager::engine()
@@ -326,6 +380,16 @@ void DccPluginManager::onPluginStatusChanged(DccPluginLoader *loader, uint statu
     if ((status & DccPluginLoader::PluginEndMask)) {
         loadPlugin(loader);
     }
+}
+
+void DccPluginManager::onFactoryReady(DccPluginLoader *loader)
+{
+    if (isDeleting() || !loader) {
+        return;
+    }
+    // 仅 v2 会发该信号：初始化在主线程执行，早于 create
+    loader->initializeFactory();
+    threadPool()->start(new CreateDataTask(loader, this));
 }
 
 void DccPluginManager::onHideModuleChanged(const QSet<QString> &hideModule)
