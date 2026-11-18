@@ -1,0 +1,8 @@
+[Unit]
+Description=DDE Control Center settings service
+
+[Service]
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/dde-control-center-settings
+Type=forking
+BusName=org.deepin.dde.ControlCenter.Settings1
+Slice=app.slice

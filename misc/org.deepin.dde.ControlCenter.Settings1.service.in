@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.deepin.dde.ControlCenter.Settings1
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/dde-control-center-settings
+SystemdService=org.deepin.dde.control-center-settings.service

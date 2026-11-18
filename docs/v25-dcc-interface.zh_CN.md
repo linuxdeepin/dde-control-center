@@ -8,6 +8,67 @@
 | 2024.11.8 | 1.0 | 创建 | 6.0.71 |
 | 2024.12.2 | 1.0 | 修改main.qml为{name}Main.qml(防止翻译冲突，兼容以前命名) | 6.0.77 |
 | 2026.1.14 | 1.1 | 修改{name}.qml为{Name}.qml(qml命名规范) | 6.1.71 |
+| 2026.11.10 | 2.0 | DccFactory 升级到 v2，新增生命周期钩子与可选数据接口；数据读写与变更通知由独立 D-Bus 服务提供 | 6.1.115 |
+
+### 插件数据接口（`DccFactory_v20`）
+
+新版开发包公开 `DccFactory_v20`。插件只实现接口并按需声明能力，
+外部应用对模块数据的读写与变更订阅由框架转发，插件不需要直接处理 D-Bus。
+
+```cpp
+virtual DataReply get(const QVariantMap &param, const QString &caller);
+virtual DataReply set(const QVariantMap &param, const QString &caller);
+```
+
+- `param`：模块自定义的键值映射，读写语义由模块自行约定。
+- `caller`：真实 D-Bus 调用方的唯一总线名，例如 `:1.42`，由框架从总线上下文取得，不接受请求体自称的身份。无法取得时为空串，插件须视为身份未知。
+- 框架不做应用级鉴权。需要限制读写的插件可使用 `caller` 实现自己的访问控制。
+- 返回值用 `DataReply` 表达：`status` 区分成功、未实现、未就绪、参数错误、拒绝访问、失败和模块不存在；`value` 在 `Get` 时为请求键到结果的映射，在 `Set` 时为逐项结果（空值表示成功）；`message` 为错误说明。框架会把 `status` 映射为对应的 D-Bus 错误返回给调用方。
+
+#### 能力声明（`pluginmeta.json`）
+
+插件使用 `DCC_FACTORY_CLASS` / `DCC_FULL_FACTORY_CLASS` 注册时，**必须**在宏所在
+源文件目录提供 `pluginmeta.json`：宏内部通过 `Q_PLUGIN_METADATA(... FILE "pluginmeta.json")`
+把它内联进 .so 的元数据段，文件缺失会直接导致编译失败。该文件是能力位的唯一事实来源，
+未列出的能力一律视为不支持；直接实现 `DccFactory_v20`、不经过宏的插件，
+若元数据中没有声明 `get`/`set`，同样按不支持处理。
+
+```json
+{
+    "api": "2.0.0",
+    "capabilities": ["get", "set", "propertiesChanged", "lifecycle"]
+}
+```
+
+- `get` / `set`：声明后框架才会把模块的数据请求转发给插件。
+- `propertiesChanged`：声明后框架才会转发插件发出的 `propertiesChanged` 信号，作为模块级变更通知。
+- `lifecycle`：声明后框架才会调用 `initialized`、`active`、`deactive` 生命周期钩子。
+- `dccObjectPage`：未提供 QML 页面时，由 `dccObject()` 返回页面对象。
+
+#### 调用语义与错误
+
+- `Get` 的 `value` 是“请求键 → 当前值”的映射；返回缓存还是实时值由模块决定。
+- `Set` 按请求键逐项提交，`value` 是“键 → 结果”的映射：空串表示该项已提交，非空串为该键的错误信息。提交成功不代表后端已经落盘。
+- 保留键 `keys`：所有数据模块遵循的统一约定。`Get` 的 `param` 包含 `keys` 时忽略其他键，直接返回模块支持的键表（`{"keys": [...]}`），供调用方发现模块能力；`keys` 不是可写键。框架不校验该键，由各模块按约定实现。
+- `propertiesChanged` 由插件发出，框架转发为模块级变更通知：`module` 为模块名，`properties` 为变更键到新值的映射。
+- 插件通过 `DataReply::status` 表达结果，框架据此生成正常回复或错误；`message` 非空时作为错误信息，为空时使用框架默认文案。
+
+| `status` | 调用方收到的错误 | 含义 |
+|---|---|---|
+| `Ok` | 正常回复 | 成功，返回 `value` |
+| `NotSupported` | `org.freedesktop.DBus.Error.NotSupported` | 模块不支持该操作 |
+| `InvalidArgs` | `org.freedesktop.DBus.Error.InvalidArgs` | 参数非法 |
+| `AccessDenied` | `org.freedesktop.DBus.Error.AccessDenied` | 拒绝访问 |
+| `Failed` | `org.freedesktop.DBus.Error.Failed` | 后端处理失败 |
+| `NotReady` | `org.deepin.dde.ControlCenter.Settings1.Error.NotReady` | 插件后端未就绪 |
+| `NotFound` | `org.deepin.dde.ControlCenter.Settings1.Error.NotFound` | 模块不存在 |
+
+框架自身还可能返回 `org.deepin.dde.ControlCenter.Settings1.Error.Busy`（待处理请求超限）、
+`Error.Timeout`（20 秒未完成）和 `Error.Cancelled`（服务关闭），与插件实现无关。
+
+#### v1 与 v2
+
+直接实现旧 `DccFactory` 的插件源码须迁移到 v2。已编译的 v1 插件仍可由界面进程加载，但不支持数据接口。
 
 ## V25控制中心新特性
 1.  V25控制中心只负责框架设计，具体功能全部由插件实现
@@ -176,6 +237,7 @@ plugin-example
 └── src                     # 源文件目录，存放C++源文件和相关头文件
     ├── pluginexample.cpp   # 插件的C++实现文件，包含功能实现和QML与C++的交互
     ├── pluginexample.h     # 插件的头文件，定义类、函数和QML中可能用到的接口
+    ├── pluginmeta.json     # v2 插件元数据
     └── resources.qrc       # qrc资源文件（可选）
 ```
 
@@ -256,6 +318,14 @@ class PluginExample : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString name READ name WRITE setName NOTIFY nameChanged FINAL)
+    // 生命周期钩子（DCC_FULL_FACTORY_CLASS 转发）
+    static void initialized();
+    void active();
+    void deactive();
+
+    // 数据接口（框架转发为 D-Bus 读写）
+    dccV25::DataReply get(const QVariantMap &param, const QString &caller);
+    dccV25::DataReply set(const QVariantMap &param, const QString &caller);
 public:
     explicit PluginExample(QObject *parent = nullptr);
 
@@ -269,6 +339,7 @@ public Q_SLOTS:
 
 Q_SIGNALS:
     void nameChanged(const QString &name);
+    void propertiesChanged(const QVariantMap &properties);
     void calcTypeChanged(int calcType);
 
 private:
@@ -277,13 +348,25 @@ private:
 };
 ```
 ### pluginexample.cpp
-pluginexample.cpp为PluginExample类实现，与控制中心插件相关内容为：
+`pluginexample.cpp` 实现 `PluginExample`，通过 `DCC_FULL_FACTORY_CLASS` 注册工厂并转发
+生命周期与数据接口。宏生成的 `PluginExampleDccFactory` 是 Qt 类，因此要包含 `pluginexample.moc`：
 
 ```cpp
 #include "dccfactory.h"
-DCC_FACTORY_CLASS(PluginExample) // DCC_FACTORY_CLASS在dccfactory.h中定义，用于注册插件,该宏会自动生成PluginExampleFactory类，并实现create函数。PluginExampleFactory类为Qt类，所以需要包含pluginexample.moc
+DCC_FULL_FACTORY_CLASS(PluginExample)
 #include "pluginexample.moc"
 ```
+
+后端类需要提供 `static initialized()`、`active()`、`deactive()`、`get()`、`set()`
+和 `propertiesChanged` 信号。在 `pluginexample.cpp` 所在目录提供 `pluginmeta.json`：
+
+```json
+{
+    "api": "2.0.0",
+    "capabilities": ["lifecycle", "get", "set", "propertiesChanged"]
+}
+```
+
 ### ExampleMain.qml
 ```javascript
 import org.deepin.dcc 1.0

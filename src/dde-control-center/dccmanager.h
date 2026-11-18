@@ -187,9 +187,9 @@ private:
     DccImageProvider *m_imageProvider;
     int m_sidebarWidth;
     SearchBarState m_searchBarState = SearchBarVisible;
-    // DBus调用时，对应项还没加载完成，此处保存跳转参数
-    QTimer *m_showTimer;
-    QTimer *m_showFallbackTimer;
+    // DBus 调用时对应项还没加载完成，此处保存跳转参数，加载完成后补跳。
+    QTimer *m_showTimer;       // 已保存跳转参数时的显示触发
+    QTimer *m_showFallbackTimer; // 插件卡死不显示界面的兜底
     QString m_showUrl;
     QDBusMessage m_showMessage;
     bool m_showPagePending;

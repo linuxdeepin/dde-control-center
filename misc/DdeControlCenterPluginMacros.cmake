@@ -100,6 +100,20 @@ macro(dcc_build_plugin)
         )
         # avoid warning when `DCC_FACTORY_CLASS` used in .cpp
         set_property(TARGET ${_config_TARGET} APPEND PROPERTY AUTOMOC_MACRO_NAMES "DCC_FACTORY_CLASS")
+        set_property(TARGET ${_config_TARGET} APPEND PROPERTY AUTOMOC_MACRO_NAMES "DCC_FULL_FACTORY_CLASS")
+        # 插件工厂元数据：Q_PLUGIN_METADATA(... FILE "pluginmeta.json")
+        # 该 json 由 moc 内联进 .so 的元数据段。moc 以源文件目录为基准解析 FILE，
+        # 所以固定放在 operation/ 下。
+        #
+        # 依赖跟踪限制（Qt/CMake 既有行为，已实测）：
+        #   AUTOMOC 会把 json 记进 moc 的 .d，但 autogen 的 timestamp 规则只依赖
+        #   moc 可执行文件与 compiler_depend.ts，改 json 不会重跑 moc。
+        # 因此改 json 后需 touch 对应的工厂 .cpp 才会重新生成元数据；
+        # 这里只登记 configure 级依赖，让 CMake 至少察觉改动。
+        set(_plugin_meta "${CMAKE_CURRENT_SOURCE_DIR}/operation/pluginmeta.json")
+        if(EXISTS "${_plugin_meta}")
+            set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_plugin_meta}")
+        endif()
     endif()
 endmacro()
 

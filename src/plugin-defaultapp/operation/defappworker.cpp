@@ -44,6 +44,20 @@ DefAppWorker::DefAppWorker(DefAppModel *model, QObject *parent)
         m_debounceTimer->start();
     });
 
+    // 默认终端的 gsettings：库直读写，并通过 changed 感知另一进程的写入
+    const QByteArray terminalSchema = "com.deepin.desktop.default-applications.terminal";
+    if (QGSettings::isSchemaInstalled(terminalSchema)) {
+        m_terminalSettings = new QGSettings(terminalSchema, QByteArray(), this);
+        connect(m_terminalSettings, &QGSettings::changed, this, [this](const QString &key) {
+            // schema 里是 app-id，信号可能以驼峰形式给出，两种都接受
+            if (key == QLatin1String("appId") || key == QLatin1String("app-id")) {
+                onGetListApps();
+            }
+        });
+    } else {
+        qCWarning(DdcDefaultWorker) << "terminal gsettings schema not installed";
+    }
+
     m_userLocalPath = QDir::homePath() + "/.local/share/applications/";
 
     // mkdir folder
@@ -94,18 +108,6 @@ void DefAppWorker::onSetDefaultApp(const QString &category, const App &item)
     }
 }
 
-bool DefAppWorker::executeGsettingsCommand(const QStringList &args, const QString &errorMessage)
-{
-    QProcess process;
-    process.start("gsettings", args);
-    process.waitForStarted();
-    if (!process.waitForFinished(5000)) {
-        qCWarning(DdcDefaultWorker) << errorMessage << process.errorString();
-        return false;
-    }
-    return true;
-}
-
 void DefAppWorker::onSetDefaultTerminal(const App &item)
 {
     Category *defaultTerminalCategory = getCategory("Terminal");
@@ -113,22 +115,21 @@ void DefAppWorker::onSetDefaultTerminal(const App &item)
         qCWarning(DdcDefaultWorker) << "Failed to get Terminal category";
         return;
     }
-
-    // Set app-id
-    if (!executeGsettingsCommand({"set", TerminalGSetting, "app-id", item.Id}, 
-                               "Failed to set terminal app-id:")) {
+    if (!m_terminalSettings) {
+        qCWarning(DdcDefaultWorker) << "Terminal gsettings schema unavailable";
         return;
     }
 
-    // Set exec command
-    QString execCommand = QStringLiteral("gdbus call --session --dest org.desktopspec.ApplicationManager1 "
-                                       "--object-path '%1' --method org.desktopspec.ApplicationManager1.Application.Launch "
-                                       "'' [] {}").arg(item.dbusPath);
-    
-    if (!executeGsettingsCommand({"set", TerminalGSetting, "exec", execCommand},
-                               "Failed to set terminal exec:")) {
-        return;
-    }
+    // 用 QGSettings 直写：与 QProcess 启动 gsettings 等价，但可订阅 changed 信号，
+    // 从而让双实例（界面进程/数据进程）都能感知对方的写入。
+    m_terminalSettings->set(QStringLiteral("app-id"), item.Id);
+
+    const QString execCommand = QStringLiteral(
+            "gdbus call --session --dest org.desktopspec.ApplicationManager1 "
+            "--object-path '%1' --method org.desktopspec.ApplicationManager1.Application.Launch "
+            "'' [] {}")
+            .arg(item.dbusPath);
+    m_terminalSettings->set(QStringLiteral("exec"), execCommand);
 
     defaultTerminalCategory->setDefault(item);
     qCInfo(DdcDefaultWorker) << "Successfully set default terminal to:" << item.Id;
@@ -298,20 +299,18 @@ void DefAppWorker::getManagerObjectFinished(QDBusPendingCallWatcher *call)
     }
     category->setCategory("Terminal");
 
-    QProcess process;
-    process.start("gsettings", {"get", TerminalGSetting, "app-id"});
-    if (!process.waitForFinished(5000)) {
-        qCWarning(DdcDefaultWorker) << "Failed to get terminal app-id:" << process.errorString();
+    if (!m_terminalSettings) {
+        qCWarning(DdcDefaultWorker) << "Terminal gsettings schema unavailable";
         return;
     }
-    QString id = process.readAllStandardOutput().trimmed().replace("\"", "");
+    QString id = m_terminalSettings->get(QStringLiteral("app-id")).toString().trimmed();
     if (id.isEmpty()) {
         qCWarning(DdcDefaultWorker) << "Got empty terminal app-id";
         return;
     }
-    
+
     auto it = std::find_if(list.cbegin(), list.cend(), [&id](const App &app) {
-        return app.Id.trimmed() == id.remove(QChar('\''), Qt::CaseInsensitive).trimmed();
+        return app.Id.trimmed() == id.trimmed();
     });
 
     if (it != list.cend()) {
