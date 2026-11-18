@@ -1,10 +1,12 @@
-// SPDX-FileCopyrightText: 2024 - 2027 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2024 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 
 #ifndef DEFAPPWORKER_H
 #define DEFAPPWORKER_H
+
+#include <QGSettings>
 
 #include <QObject>
 #include <QMap>
@@ -58,13 +60,13 @@ private:
     QMap<QString, DefaultAppsCategory> m_stringToCategory;
     QString m_userLocalPath;
     QTimer *m_debounceTimer;  // 防抖定时器
+    // 默认终端的 gsettings：用库直读写，并通过 changed 信号感知双实例的写入
+    QGSettings *m_terminalSettings = nullptr;
 
 private:
     const QString getTypeByCategory(const DefAppWorker::DefaultAppsCategory &category);
     const QStringList getTypeListByCategory(const DefAppWorker::DefaultAppsCategory &category);
     Category* getCategory(const QString &mime) const;
-    // QGSettings *m_defaultTerminal;
-    bool executeGsettingsCommand(const QStringList &args, const QString &errorMessage);
 };
 
 #endif // DEFAPPWORKER_H
