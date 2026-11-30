@@ -430,8 +430,6 @@ D.DialogWindow {
                                     if (userId === dialog.userId) {
                                         dialog.currentAvatar = avatar
                                         view.currentAvatar = avatar
-                                        view.model = []
-                                        view.model = dccData.avatars(dialog.userId, scrollView.filter, modelData)
 
                                         customEmptyAvatar.visible = customEmptyAvatar.needShow()
                                     }
