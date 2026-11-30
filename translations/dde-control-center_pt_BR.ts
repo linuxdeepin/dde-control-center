@@ -1957,7 +1957,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>DockMain</name>
     <message>
         <source>Dock</source>
-        <translation>Fixar no dock</translation>
+        <translation>Fixar na dock</translation>
     </message>
     <message>
         <source>Mode</source>
@@ -1973,7 +1973,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Dock size</source>
-        <translation>Tamanho do dock</translation>
+        <translation>Tamanho da dock</translation>
     </message>
     <message>
         <source>Small</source>
@@ -2041,7 +2041,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Select which icons appear in the Dock</source>
-        <translation>Selecione quais ícones aparecem no dock</translation>
+        <translation>Selecione quais ícones aparecem na dock</translation>
     </message>
     <message>
         <source>Lock the Dock</source>
@@ -2811,7 +2811,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Select which icons appear in the Dock</source>
-        <translation>Selecione quais ícones devem aparecer no dock</translation>
+        <translation>Selecione quais ícones devem aparecer na dock</translation>
     </message>
 </context>
 <context>
