@@ -179,9 +179,6 @@ void DisplayWorker::active()
         //                               "AllowEnableMultiScaleRatio",
         //                               false));
 
-        QDBusPendingCallWatcher *scalewatcher = new QDBusPendingCallWatcher(m_displayInter->GetScaleFactor(), this);
-        connect(scalewatcher, &QDBusPendingCallWatcher::finished, this, &DisplayWorker::onGetScaleFinished);
-
         QDBusPendingCallWatcher *screenscaleswatcher = new QDBusPendingCallWatcher(m_displayInter->GetScreenScaleFactors(), this);
         connect(screenscaleswatcher, &QDBusPendingCallWatcher::finished, this, &DisplayWorker::onGetScreenScalesFinished);
 
@@ -377,6 +374,10 @@ void DisplayWorker::onMonitorListChanged(const QList<QDBusObjectPath> &mons)
     for (const auto &op : ops)
         if (!pathList.contains(op))
             monitorRemoved(op);
+
+    // 切换显示器后读取缩放配置，生效方式仍由原有 XSettings 服务处理。
+    QDBusPendingCallWatcher *scalewatcher = new QDBusPendingCallWatcher(m_displayInter->GetScaleFactor(), this);
+    connect(scalewatcher, &QDBusPendingCallWatcher::finished, this, &DisplayWorker::onGetScaleFinished);
 }
 
 void DisplayWorker::onWlMonitorListChanged()
