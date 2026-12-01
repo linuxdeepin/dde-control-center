@@ -83,6 +83,7 @@ void DisplayModulePrivate::init()
         updateVirtualScreens();
     });
     q_ptr->connect(m_model, &DisplayModel::redshiftVaildChanged, q_ptr, &DisplayModule::colorTemperatureSupportedChanged);
+    q_ptr->connect(m_model, &DisplayModel::uiScaleChanged, q_ptr, &DisplayModule::globalScaleChanged);
     q_ptr->connect(m_model, &DisplayModel::minimumBrightnessScaleChanged, q_ptr, &DisplayModule::minimumBrightnessChanged);
     q_ptr->connect(m_model, &DisplayModel::colorTemperatureEnabledChanged, q_ptr, &DisplayModule::colorTemperatureEnabledChanged);
     q_ptr->connect(m_model, &DisplayModel::colorTemperatureChanged, q_ptr, &DisplayModule::colorTemperatureChanged);
