@@ -1,3 +1,23 @@
+dde-control-center (6.2.2) unstable; urgency=medium
+
+  * chore: Sync release-line guard template
+  * fix: block login options for AD domain users
+  * fix: disable auto login controls when user notice is enabled
+  * fix(accounts): gate login options on user notice
+  * fix: update zh_CN/zh_TW/zh_HK translations for Fashion Mode
+  * refactor: replace IconLabel with DciIcon for arrow icons [cherry-
+    pick]
+  * fix: sync power saving description text to U3 branch
+  * fix(datetime): restore region format selection
+  * fix(sound): acquire microphone meter only when input level is
+    visible
+  * fix: hide HomePage by default in DccWindow [cherry-pick]
+  * fix(dcc): defer window show until page resolved
+  * fix(personalization): fix active color selection not working in dark
+    mode
+
+ -- zhaofangxun <zhaofangxun@uniontech.com>  Tue, 01 Dec 2026 20:28:37 +0800
+
 dde-control-center (6.2.1) unstable; urgency=medium
 
   * fix: narrow control center DConfig visibility
