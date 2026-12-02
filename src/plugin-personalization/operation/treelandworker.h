@@ -103,6 +103,7 @@ signals:
     void CursorThemeChanged(const QString &id);
 
 private:
+    TreelandAppearanceManager *activeAppearanceManager() const;
     WallpaperContext *getOrCreateWallpaperContext(const QString &monitorName);
     bool setWallpaper(const QString &monitorName, const QString &url, uint32_t role, uint32_t type);
     void handleGlobalTheme(const QString &themeId);
@@ -120,16 +121,17 @@ private:
 
     QMap<QString, WallpaperMetaData *> m_wallpapers;
     QMap<QString, WallpaperMetaData *> m_lockWallpapers;
-    QtWayland::treeland_appearance_manager_v1::color_scheme m_appearanceTheme;
+    QtWayland::treeland_appearance_manager_v1::color_scheme m_appearanceTheme =
+        QtWayland::treeland_appearance_manager_v1::color_scheme_light;
     QString m_fontName;
     QString m_monoFontName;
     QString m_iconTheme;
     QString m_cursorTheme;
     QString m_activeColor;
-    int m_fontSize;
-    int m_titleBarHeight;
-    int m_windowRadius;
-    int m_opacity;
+    int m_fontSize = -1;
+    int m_titleBarHeight = -1;
+    int m_windowRadius = -1;
+    int m_opacity = -1;
     QString m_globalTheme;
     bool m_compactDisplay;
     bool m_desktopWallpaperCustomized = false;
