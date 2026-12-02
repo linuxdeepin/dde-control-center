@@ -201,14 +201,34 @@ DccObject {
                     anchors.leftMargin: 10
                     anchors.right: parent.right
                     anchors.verticalCenter: item.verticalCenter
-                    Text {
-                        text: dccData.userName(settings.userId)
-                        font.pointSize: 16
-                        font.bold: true
-                        color: palette.text
-                        elide: Text.ElideRight
-                        maximumLineCount: 1
-                        Layout.maximumWidth: Math.max(0, item.width - control.width - 10)
+                    RowLayout {
+                        id: accountNameRow
+                        Layout.fillWidth: true
+                        spacing: 4
+
+                        Text {
+                            Layout.maximumWidth: Math.max(0, accountNameRow.width
+                                                          - (remoteIcon.visible ? remoteIcon.implicitWidth + accountNameRow.spacing : 0))
+                            text: dccData.userName(settings.userId)
+                            font.pointSize: 16
+                            font.bold: true
+                            color: palette.text
+                            elide: Text.ElideRight
+                            maximumLineCount: 1
+                        }
+
+                        DciIcon {
+                            id: remoteIcon
+                            visible: dccData.remoteUserIds.includes(settings.userId)
+                            name: "dcc_remote_login"
+                            sourceSize: Qt.size(16, 16)
+                            fallbackToQIcon: true
+                            theme: DTK.themeType
+                        }
+
+                        Item {
+                            Layout.fillWidth: true
+                        }
                     }
                     Text {
                         id: userTypeName

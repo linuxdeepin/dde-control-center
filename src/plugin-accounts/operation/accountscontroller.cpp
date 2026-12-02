@@ -50,6 +50,7 @@ AccountsController::AccountsController(QObject *parent)
     
     m_model = new UserModel(this);
     m_worker = new AccountsWorker(m_model, this);
+    connect(m_worker, &AccountsWorker::remoteUserIdsChanged, this, &AccountsController::remoteUserIdsChanged);
 
     connect(m_model, &UserModel::domainUserModifyPasswordEnableChanged,
             this, &AccountsController::domainUserModifyPasswordEnableChanged);
@@ -977,6 +978,11 @@ QStringList AccountsController::userIdList() const
 QStringList AccountsController::onlineUserList() const
 {
     return m_model->getOnlineUsers();
+}
+
+QStringList AccountsController::remoteUserIds() const
+{
+    return m_worker->remoteUserIds();
 }
 
 QString AccountsController::currentUserId() const
