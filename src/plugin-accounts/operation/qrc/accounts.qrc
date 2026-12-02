@@ -3,6 +3,8 @@
         <file>icons/dcc_nav_accounts_42px.svg</file>
         <file>icons/dcc_nav_accounts_84px.svg</file>
         <file>icons/dcc_avatar_12px.svg</file>
+        <file>light/icons/dcc_remote_login_16px.svg</file>
+        <file>dark/icons/dcc_remote_login_16px.svg</file>
     </qresource>
     <qresource prefix="/dsg">
         <file>icons/dcc_user_animal.dci</file>

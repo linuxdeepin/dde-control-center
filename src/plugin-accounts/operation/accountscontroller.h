@@ -22,6 +22,7 @@ class AccountsController : public QObject
     Q_PROPERTY(QString currentUserName READ currentUserName NOTIFY currentUserNameChanged FINAL)
     Q_PROPERTY(QStringList userIdList READ userIdList NOTIFY userIdListChanged FINAL)
     Q_PROPERTY(QStringList onlineUserList READ onlineUserList NOTIFY onlineUserListChanged FINAL)
+    Q_PROPERTY(QStringList remoteUserIds READ remoteUserIds NOTIFY remoteUserIdsChanged FINAL)
     Q_PROPERTY(bool isQuickLoginVisible READ isQuickLoginVisible NOTIFY quickLoginVisibleChanged FINAL)
     Q_PROPERTY(bool loginSettingsEnabled READ loginSettingsEnabled NOTIFY loginSettingsEnabledChanged FINAL)
     Q_PROPERTY(bool domainUserModifyPasswordEnable READ domainUserModifyPasswordEnable NOTIFY domainUserModifyPasswordEnableChanged FINAL)
@@ -33,6 +34,7 @@ public:
     QString currentUserName() const;
     QStringList userIdList() const;
     QStringList onlineUserList() const;
+    QStringList remoteUserIds() const;
 
 public slots:
     QString currentUserId() const;
@@ -115,6 +117,7 @@ signals:
     void userIdListChanged();
     void userRemoved(const QString &userId);
     void onlineUserListChanged();
+    void remoteUserIdsChanged();
     void avatarChanged(const QString &userId, const QString &avatar);
     void customAvatarListChanged(const QString &userId);
     void userTypeChanged(const QString &userId, const int userType);
