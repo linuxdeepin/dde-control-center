@@ -149,9 +149,30 @@ DccObject {
                                    Layout.fillWidth: true
                                    Layout.alignment: Qt.AlignVCenter
                                    spacing: 0
-                                   DccLabel {
+                                   RowLayout {
+                                       id: nameRow
                                        Layout.fillWidth: true
-                                       text: model.display
+                                       spacing: 4
+
+                                       DccLabel {
+                                           Layout.maximumWidth: Math.max(0, nameRow.width
+                                                                         - (remoteIcon.visible ? remoteIcon.implicitWidth + nameRow.spacing : 0))
+                                           text: model.display
+                                           elide: Text.ElideRight
+                                       }
+
+                                       D.DciIcon {
+                                           id: remoteIcon
+                                           visible: dccData.remoteUserIds.includes(model.userId)
+                                           name: "dcc_remote_login"
+                                           sourceSize: Qt.size(16, 16)
+                                           fallbackToQIcon: true
+                                           theme: menuItemDelegate.D.ColorSelector.controlTheme
+                                       }
+
+                                       Item {
+                                           Layout.fillWidth: true
+                                       }
                                    }
                                    DccLabel {
                                        Layout.fillWidth: true

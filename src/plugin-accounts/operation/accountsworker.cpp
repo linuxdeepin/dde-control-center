@@ -17,8 +17,12 @@
 #include <QStandardPaths>
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
+#include <QDBusArgument>
+#include <QDBusMessage>
+#include <QDBusPendingCallWatcher>
 #include <QDBusReply>
 #include <QDBusInterface>
+#include <QSharedPointer>
 #include <DSysInfo>
 #include <QDateTime>
 #include <QUrl>
@@ -48,6 +52,11 @@ namespace {
 // 外部 AD 翻译资源约定的安装路径
 const QString kDomainPasswordTranslationPath =
     QStringLiteral("/usr/share/dde-control-center/addomain/dde-control-center_PABC_%1.ts");
+
+const QString kLoginService = QStringLiteral("org.freedesktop.login1");
+const QString kLoginManagerPath = QStringLiteral("/org/freedesktop/login1");
+const QString kLoginManagerInterface = QStringLiteral("org.freedesktop.login1.Manager");
+const QString kLoginSessionInterface = QStringLiteral("org.freedesktop.login1.Session");
 
 // 密码加密算法前缀映射，按优先级排序（从高到低）
 // 注意：顺序除非产品要求不要变更
@@ -117,6 +126,18 @@ AccountsWorker::AccountsWorker(UserModel *userList, QObject *parent)
     }
     onUserListChanged(m_accountsInter->userList());
     updateUserOnlineStatus(m_accountsInter->sessions());
+
+    auto bus = QDBusConnection::systemBus();
+    bus.connect(kLoginService, kLoginManagerPath, kLoginManagerInterface, QStringLiteral("SessionNew"),
+                this, SLOT(updateRemoteUsers()));
+    bus.connect(kLoginService, kLoginManagerPath, kLoginManagerInterface, QStringLiteral("SessionRemoved"),
+                this, SLOT(updateRemoteUsers()));
+    // The desktop logs out before logind necessarily removes its session record.
+    bus.connect(QStringLiteral("org.freedesktop.DisplayManager"), QStringLiteral("/org/freedesktop/DisplayManager"),
+                QStringLiteral("org.freedesktop.DisplayManager"), QStringLiteral("SessionRemoved"),
+                this, SLOT(updateRemoteUsers()));
+    QMetaObject::invokeMethod(this, &AccountsWorker::updateRemoteUsers, Qt::QueuedConnection);
+
     getAllGroups();
     getPresetGroups();
 
@@ -1091,6 +1112,84 @@ void AccountsWorker::updateUserOnlineStatus(const QList<QDBusObjectPath> &paths)
     m_userModel->SetOnlineUsers(m_onlineUsers);
 
     checkADUser();
+}
+
+QStringList AccountsWorker::remoteUserIds() const
+{
+    return m_remoteUserIds.values();
+}
+
+void AccountsWorker::updateRemoteUsers()
+{
+    const auto generation = ++m_remoteQueryGeneration;
+    const auto bus = QDBusConnection::systemBus();
+    auto request = QDBusMessage::createMethodCall(kLoginService, kLoginManagerPath, kLoginManagerInterface,
+                                                 QStringLiteral("ListSessions"));
+    auto *watcher = new QDBusPendingCallWatcher(bus.asyncCall(request), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, bus, generation](QDBusPendingCallWatcher *watch) {
+        const auto reply = watch->reply();
+        watch->deleteLater();
+        if (generation != m_remoteQueryGeneration || reply.type() != QDBusMessage::ReplyMessage)
+            return;
+
+        const auto argument = reply.arguments().value(0);
+        if (!argument.canConvert<QDBusArgument>())
+            return;
+        const auto sessions = argument.value<QDBusArgument>();
+        QHash<QString, uint> sessionUids;
+        sessions.beginArray();
+        while (!sessions.atEnd()) {
+            QString sessionId, userName, seat;
+            uint uid = 0;
+            QDBusObjectPath path;
+            sessions.beginStructure();
+            sessions >> sessionId >> uid >> userName >> seat >> path;
+            sessions.endStructure();
+            sessionUids.insert(path.path(), uid);
+        }
+        sessions.endArray();
+
+        struct RemoteQuery {
+            qsizetype pending;
+            QSet<QString> userIds;
+        };
+        auto query = QSharedPointer<RemoteQuery>::create();
+        query->pending = sessionUids.size();
+        const auto publish = [this, query, generation] {
+            if (generation != m_remoteQueryGeneration || m_remoteUserIds == query->userIds)
+                return;
+            m_remoteUserIds = query->userIds;
+            Q_EMIT remoteUserIdsChanged();
+        };
+        if (sessionUids.isEmpty()) {
+            publish();
+            return;
+        }
+
+        for (auto it = sessionUids.cbegin(); it != sessionUids.cend(); ++it) {
+            auto properties = QDBusMessage::createMethodCall(kLoginService, it.key(),
+                                                            QStringLiteral("org.freedesktop.DBus.Properties"),
+                                                            QStringLiteral("GetAll"));
+            properties << kLoginSessionInterface;
+            auto *sessionWatcher = new QDBusPendingCallWatcher(bus.asyncCall(properties), this);
+            connect(sessionWatcher, &QDBusPendingCallWatcher::finished, this,
+                    [query, publish, uid = it.value()](QDBusPendingCallWatcher *watch) {
+                const QDBusPendingReply<QVariantMap> result = *watch;
+                watch->deleteLater();
+                if (result.isValid()) {
+                    const auto values = result.value();
+                    const auto type = values.value(QStringLiteral("Type")).toString();
+                    if ((type == QLatin1String("x11") || type == QLatin1String("wayland") || type == QLatin1String("mir"))
+                        && values.value(QStringLiteral("State")).toString() != QLatin1String("closing")
+                        && values.value(QStringLiteral("Remote")).toBool()) {
+                        query->userIds.insert(QStringLiteral("/org/deepin/dde/Accounts1/User%1").arg(uid));
+                    }
+                }
+                if (--query->pending == 0)
+                    publish();
+            });
+        }
+    });
 }
 
 void AccountsWorker::checkADUser()

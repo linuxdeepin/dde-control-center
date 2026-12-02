@@ -10,6 +10,7 @@
 #include <QObject>
 #include <QDBusPendingReply>
 #include <QMap>
+#include <QSet>
 #include <DConfig>
 
 #define SECURITY_QUESTIONS_ERROR_COUNT 1
@@ -42,6 +43,7 @@ public:
     explicit AccountsWorker(UserModel * userList, QObject *parent = nullptr);
 
     Q_INVOKABLE void active();
+    QStringList remoteUserIds() const;
     QString getCurrentUserName();
     void updateGroupinfo();
     QDBusPendingReply<bool, QString, int> isUsernameValid(const QString &name);
@@ -50,6 +52,7 @@ public:
     QVariantMap parseDomainPasswordError(const QString &msg);
 
 Q_SIGNALS:
+    void remoteUserIdsChanged();
     void accountCreationFinished(CreationResult *result) const;
     void accountFullNameChangeFinished() const;
     void requestMainWindowEnabled(const bool isEnabled) const;
@@ -102,6 +105,7 @@ public Q_SLOTS:
 
 private Q_SLOTS:
     void updateUserOnlineStatus(const QList<QDBusObjectPath> &paths);
+    void updateRemoteUsers();
     void getAllGroups();
     void getAllGroupsResult(QDBusPendingCallWatcher *watch);
     void getPresetGroups();
@@ -134,6 +138,8 @@ private:
     QMap<User *, UserDBusProxy *> m_userInters;
     QString m_currentUserName;
     QStringList m_onlineUsers;
+    QSet<QString> m_remoteUserIds;
+    quint64 m_remoteQueryGeneration = 0;
     UserModel *m_userModel;
     Dtk::Core::DConfig *m_daemonAccountCfg;
     Dtk::Core::DConfig *m_accountCfg;
