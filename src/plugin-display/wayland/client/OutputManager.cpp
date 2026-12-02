@@ -26,9 +26,16 @@ WQt::OutputManager::OutputManager(QObject *parent)
     : QWaylandClientExtensionTemplate<WQt::OutputManager>(2)
 {
     setParent(parent);
+    connect(this, &WQt::OutputManager::activeChanged, this, [this] {
+        if (!isActive())
+            clearHeads();
+    });
 }
 
-WQt::OutputManager::~OutputManager() { }
+WQt::OutputManager::~OutputManager()
+{
+    clearHeads();
+}
 
 QList<WQt::OutputHead *> WQt::OutputManager::heads()
 {
@@ -84,6 +91,14 @@ void WQt::OutputManager::zwlr_output_manager_v1_done(uint32_t serial)
 void WQt::OutputManager::zwlr_output_manager_v1_finished()
 {
     qCDebug(DccWayQt) << "OutputManager::finished";
+    clearHeads();
+}
+
+void WQt::OutputManager::clearHeads()
+{
+    const auto oldHeads = mHeads;
+    mHeads.clear();
+    qDeleteAll(oldHeads);
 }
 
 /**
