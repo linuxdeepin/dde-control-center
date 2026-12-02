@@ -9,6 +9,12 @@
 #include <qtypes.h>
 
 #include <QDBusInterface>
+#include <QSet>
+
+namespace WQt {
+class OutputManager;
+class OutputGroupManager;
+}
 
 namespace Dtk {
 namespace Core {
@@ -36,6 +42,8 @@ public:
 private:
     void initData();
     void initDisplayModeConnection();
+    void initTreelandDisplayConnection();
+    void updateTreelandDisplayState();
 
 public Q_SLOTS:
     void loadPluginData();
@@ -52,6 +60,11 @@ private:
     DockPluginSortProxyModel *m_sortProxyModel;
     Dtk::Core::DConfig *m_dconfig;
     QDBusInterface *m_displayInter;
+    WQt::OutputManager *m_outputManager = nullptr;
+    WQt::OutputGroupManager *m_outputGroupManager = nullptr;
+    QSet<QString> m_pendingOutputGroups;
+    bool m_outputsReady = false;
+    bool m_outputGroupsEnumerated = false;
     int m_displayMode;
     int m_monitorCount;
     bool m_combineApp;
