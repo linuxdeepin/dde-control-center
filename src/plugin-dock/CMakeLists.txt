@@ -13,9 +13,14 @@ add_library(${PLUGIN_NAME} MODULE
     ${Dock_Plugin_SRCS}
 )
 
+target_include_directories(${PLUGIN_NAME} PRIVATE
+    $<TARGET_PROPERTY:display-wayland-client,BINARY_DIR>
+)
+
 target_link_libraries(${PLUGIN_NAME} PRIVATE
     ${DCC_FRAME_Library}
     ${DTK_NS}::Gui
+    display-wayland-client
 )
 
 dcc_install_plugin(NAME ${PLUGIN_NAME} TARGET ${PLUGIN_NAME})

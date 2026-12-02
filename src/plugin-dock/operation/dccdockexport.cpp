@@ -9,6 +9,12 @@
 
 #include "dccdockexport.h"
 
+#include <OutputGroupManager.h>
+#include <OutputManager.h>
+#include <WayQtUtils.h>
+
+#include <algorithm>
+
 #include <QFile>
 #include <QIcon>
 #include <QDir>
@@ -77,7 +83,12 @@ DccDockExport::DccDockExport(QObject *parent)
     }
 
     initData();
-    initDisplayModeConnection();
+    if (WQt::Utils::isTreeland()) {
+        // The plugin loader creates the data object on a worker thread first.
+        QMetaObject::invokeMethod(this, &DccDockExport::initTreelandDisplayConnection, Qt::QueuedConnection);
+    } else {
+        initDisplayModeConnection();
+    }
 
     // 设置排序代理模型的源模型
     m_sortProxyModel->setSourceModel(m_pluginModel);
@@ -182,6 +193,86 @@ void DccDockExport::initDisplayModeConnection()
                                        "PropertiesChanged",
                                        this,
                                        SLOT(onPropertiesChanged(QString,QMap<QString,QVariant>,QStringList)));
+}
+
+void DccDockExport::initTreelandDisplayConnection()
+{
+    m_outputManager = new WQt::OutputManager(this);
+    m_outputGroupManager = new WQt::OutputGroupManager(this);
+
+    connect(m_outputManager, &WQt::OutputManager::headAttached, this, [this](WQt::OutputHead *head) {
+        connect(head, &WQt::OutputHead::finished, head, &QObject::deleteLater);
+        connect(head, &WQt::OutputHead::changed, this, [this](WQt::OutputHead::Property property) {
+            if (property == WQt::OutputHead::Enabled)
+                updateTreelandDisplayState();
+        });
+    });
+    connect(m_outputManager, &WQt::OutputManager::done, this, [this] {
+        m_outputsReady = true;
+        updateTreelandDisplayState();
+    });
+    connect(m_outputManager, &WQt::OutputManager::activeChanged, this, [this] {
+        m_outputsReady = false;
+        updateTreelandDisplayState();
+    });
+    connect(m_outputGroupManager, &WQt::OutputGroupManager::activeChanged, this, [this] {
+        m_outputGroupsEnumerated = false;
+        updateTreelandDisplayState();
+    });
+    connect(m_outputGroupManager, &WQt::OutputGroupManager::groupsDone, this, [this] {
+        m_outputGroupsEnumerated = true;
+        updateTreelandDisplayState();
+    });
+    connect(m_outputGroupManager, &WQt::OutputGroupManager::groupAdded, this, [this](const QString &name) {
+        // groupsDone can arrive before the groups obtained with get_group are ready.
+        m_pendingOutputGroups.insert(name);
+        if (auto *group = m_outputGroupManager->groups().value(name)) {
+            connect(group, &WQt::OutputGroup::initialStateDone, this, [this, name] {
+                m_pendingOutputGroups.remove(name);
+                updateTreelandDisplayState();
+            });
+            connect(group, &WQt::OutputGroup::removed, group, &QObject::deleteLater);
+        }
+        updateTreelandDisplayState();
+    });
+    connect(m_outputGroupManager, &WQt::OutputGroupManager::groupStateChanged, this, &DccDockExport::updateTreelandDisplayState);
+    connect(m_outputGroupManager, &WQt::OutputGroupManager::groupRemoved, this, [this](const QString &name) {
+        m_pendingOutputGroups.remove(name);
+        updateTreelandDisplayState();
+    });
+}
+
+void DccDockExport::updateTreelandDisplayState()
+{
+    if (!m_outputManager->isActive() || !m_outputsReady)
+        return;
+
+    const auto heads = m_outputManager->heads();
+    const int enabledCount = std::count_if(heads.cbegin(), heads.cend(), [](WQt::OutputHead *head) {
+        return head->property(WQt::OutputHead::Enabled).toBool();
+    });
+    if (m_monitorCount != enabledCount) {
+        m_monitorCount = enabledCount;
+        Q_EMIT monitorCountChanged();
+    }
+
+    if (!m_outputGroupManager->isActive() || !m_outputGroupsEnumerated || !m_pendingOutputGroups.isEmpty())
+        return;
+
+    const auto groups = m_outputGroupManager->groups();
+    const bool mirrored = std::any_of(groups.cbegin(), groups.cend(), [](const WQt::OutputGroup *group) {
+        return !group->sourceUuid().isEmpty() && !group->mirrorUuids().isEmpty();
+    });
+    int mode = EXTEND_MODE;
+    if (mirrored)
+        mode = MERGE_MODE;
+    else if (enabledCount == 1 && heads.size() > 1)
+        mode = SINGLE_MODE;
+
+    if (m_displayMode != mode) {
+        m_displayMode = mode;
+        Q_EMIT displayModeChanged();
+    }
 }
 
 int DccDockExport::displayMode() const

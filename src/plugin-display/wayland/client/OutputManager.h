@@ -42,6 +42,8 @@ protected:
     void zwlr_output_manager_v1_finished() override;
 
 private:
+    void clearHeads();
+
     uint32_t mSerial = 0;
     QList<WQt::OutputHead *> mHeads;
     bool mIsDone = false;
