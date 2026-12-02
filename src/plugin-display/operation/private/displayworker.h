@@ -125,6 +125,7 @@ private:
     void screenRemoved(QScreen *screen);
 
     void updateControl();
+    void updatePrimaryOutput();
     void updateTreelandDisplayMode();
     bool createMergeGroup();
     void initAutoBacklight();

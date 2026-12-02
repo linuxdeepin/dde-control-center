@@ -141,6 +141,7 @@ void DisplayWorker::initTreeland()
 
     m_treelandOutputMgr = new WQt::TreeLandOutputManager(this);
     connect(m_treelandOutputMgr, &WQt::TreeLandOutputManager::activeChanged, this, &DisplayWorker::onTreeLandOutputManagerActive);
+    connect(m_treelandOutputMgr, &WQt::TreeLandOutputManager::primaryOutputChanged, this, &DisplayWorker::updatePrimaryOutput);
 
     m_uuidHeadMgr = new WQt::TreelandOutputUuidHead(this);
     connect(m_uuidHeadMgr, &WQt::TreelandOutputUuidHead::uuidChanged, this, &DisplayWorker::onUuidChanged);
@@ -722,15 +723,13 @@ void DisplayWorker::onWlOutputManagerDone()
     onWlMonitorListChanged();
 
     updateTreelandDisplayMode();
-    if (m_treelandOutputMgr) {
+    updatePrimaryOutput();
+}
+
+void DisplayWorker::updatePrimaryOutput()
+{
+    if (m_treelandOutputMgr)
         m_model->setPrimary(uuidToMonitorName(m_treelandOutputMgr->mPrimaryOutput));
-        connect(m_treelandOutputMgr,
-                &WQt::TreeLandOutputManager::primaryOutputChanged,
-                this,
-                [this](const QString &uuid) {
-                    m_model->setPrimary(uuidToMonitorName(uuid));
-                });
-    }
 }
 
 uint32_t DisplayWorker::toColorTemp(int pos)
@@ -1553,6 +1552,8 @@ void DisplayWorker::updateControl()
 void DisplayWorker::onUuidChanged()
 {
     updateControl();
+    // The initial primary output can arrive before the head UUIDs.
+    updatePrimaryOutput();
 
     if (!m_pendingPrimaryName.isEmpty())
         setPrimary(m_pendingPrimaryName);
