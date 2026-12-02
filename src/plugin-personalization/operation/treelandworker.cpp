@@ -160,6 +160,14 @@ void TreeLandWorker::setDefault(const QJsonObject &value)
     PersonalizationWorker::setDefault(value);
 }
 
+TreelandAppearanceManager *TreeLandWorker::activeAppearanceManager() const
+{
+    if (m_appearanceManager && m_appearanceManager->isActive() && m_appearanceManager->isInitialized()) {
+        return m_appearanceManager.get();
+    }
+    return nullptr;
+}
+
 void TreeLandWorker::setAppearanceTheme(const QString &id, bool keepAuto)
 {
     qCDebug(DdcPersonnalizationTreelandWorker) << "setAppearanceTheme:" << id;
@@ -169,10 +177,14 @@ void TreeLandWorker::setAppearanceTheme(const QString &id, bool keepAuto)
     }
     if (id == ".light" && m_appearanceTheme != QtWayland::treeland_appearance_manager_v1::color_scheme_light) {
         m_appearanceTheme = QtWayland::treeland_appearance_manager_v1::color_scheme_light;
-        m_appearanceManager->set_color_scheme(QtWayland::treeland_appearance_manager_v1::color_scheme_light);
+        if (auto *manager = activeAppearanceManager()) {
+            manager->set_color_scheme(m_appearanceTheme);
+        }
     } else if (id == ".dark" && m_appearanceTheme != QtWayland::treeland_appearance_manager_v1::color_scheme_dark) {
         m_appearanceTheme = QtWayland::treeland_appearance_manager_v1::color_scheme_dark;
-        m_appearanceManager->set_color_scheme(QtWayland::treeland_appearance_manager_v1::color_scheme_dark);
+        if (auto *manager = activeAppearanceManager()) {
+            manager->set_color_scheme(m_appearanceTheme);
+        }
     } else if (id.isEmpty()) {
         // auto: let compositor decide, no set_color_scheme
         if (!keepAuto) {
@@ -196,7 +208,9 @@ void TreeLandWorker::setFontName(const QString& fontName)
         return;
     }
     m_fontName = fontName;
-    m_appearanceManager->set_font(fontName);
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_font(fontName);
+    }
 }
 
 void TreeLandWorker::setMonoFontName(const QString& monoFontName)
@@ -206,7 +220,9 @@ void TreeLandWorker::setMonoFontName(const QString& monoFontName)
         return;
     }
     m_monoFontName = monoFontName;
-    m_appearanceManager->set_monospace_font(monoFontName);
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_monospace_font(monoFontName);
+    }
 }
 
 void TreeLandWorker::setIconTheme(const QString &id)
@@ -217,7 +233,9 @@ void TreeLandWorker::setIconTheme(const QString &id)
     }
     m_iconTheme = id;
     PersonalizationWorker::setIconTheme(id);
-    m_appearanceManager->set_icon_theme(id);
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_icon_theme(id);
+    }
 }
 
 void TreeLandWorker::setCursorTheme(const QString &id)
@@ -228,7 +246,9 @@ void TreeLandWorker::setCursorTheme(const QString &id)
     }
     m_cursorTheme = id;
     PersonalizationWorker::setCursorTheme(id);
-    m_appearanceManager->set_cursor_theme(id);
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_cursor_theme(id);
+    }
 }
 
 void TreeLandWorker::setActiveColor(const QString &hexColor)
@@ -239,8 +259,10 @@ void TreeLandWorker::setActiveColor(const QString &hexColor)
     }
     m_activeColor = hexColor;
     PersonalizationWorker::setActiveColor(hexColor);
-    QColor color(hexColor);
-    m_appearanceManager->set_accent_color(color.red(), color.green(), color.blue());
+    if (auto *manager = activeAppearanceManager()) {
+        const QColor color(hexColor);
+        manager->set_accent_color(color.red(), color.green(), color.blue());
+    }
 }
 
 void TreeLandWorker::setFontSize(const int pixelSize) 
@@ -251,7 +273,9 @@ void TreeLandWorker::setFontSize(const int pixelSize)
     }
     m_fontSize = pixelSize;
     PersonalizationWorker::setFontSize(pixelSize);
-    m_appearanceManager->set_font_size(static_cast<uint32_t>(qRound(pxToPt(pixelSize) * 10)));
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_font_size(static_cast<uint32_t>(qRound(pxToPt(pixelSize) * 10)));
+    }
 }
 
 void TreeLandWorker::setTitleBarHeight(int value)
@@ -262,7 +286,9 @@ void TreeLandWorker::setTitleBarHeight(int value)
     }
     m_titleBarHeight = value;
     PersonalizationWorker::setTitleBarHeight(value);
-    m_appearanceManager->set_titlebar_height(value);
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_titlebar_height(value);
+    }
 }
 
 void TreeLandWorker::setWindowRadius(int value)
@@ -273,7 +299,9 @@ void TreeLandWorker::setWindowRadius(int value)
     }
     m_windowRadius = value;
     PersonalizationWorker::setWindowRadius(value);
-    m_appearanceManager->set_corner_radius(value);
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_corner_radius(value);
+    }
 }
 
 void TreeLandWorker::setOpacity(int value)
@@ -284,7 +312,9 @@ void TreeLandWorker::setOpacity(int value)
     }
     m_opacity = value;
     PersonalizationWorker::setOpacity(value);
-    m_appearanceManager->set_window_opacity(wl_fixed_from_double(value / 100.0));
+    if (auto *manager = activeAppearanceManager()) {
+        manager->set_window_opacity(wl_fixed_from_double(value / 100.0));
+    }
 }
 
 void TreeLandWorker::setGlobalTheme(const QString &themeId)
