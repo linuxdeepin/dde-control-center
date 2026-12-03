@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import QtQuick
+import QtQuick.Window
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Effects
@@ -41,7 +42,7 @@ DccObject {
                     id: image
                     anchors.fill: parent
                     source: "file://" + dccData.model.avatar
-                    sourceSize: Qt.size(80, 80)
+                    sourceSize: Qt.size(image.width * Screen.devicePixelRatio, image.height * Screen.devicePixelRatio)
 
                     layer.enabled: true
                     layer.effect: MultiEffect {
