@@ -12,12 +12,14 @@
 #include <QDBusContext>
 #include <QDBusMessage>
 #include <QObject>
+#include <QSize>
 
 QT_BEGIN_NAMESPACE
 class QWindow;
 class QQmlApplicationEngine;
 class QAbstractItemModel;
 class QScreen;
+class QTimer;
 QT_END_NAMESPACE
 
 namespace dccV25 {
@@ -110,6 +112,7 @@ Q_SIGNALS:
 
 private:
     void initConfig();
+    void persistWindowSize();
     void updateSearchBarState();
     void loadModuleConfigValues(const QSet<QString> &modulePaths);
     bool contains(const QSet<QString> &urls, const DccObject *obj);
@@ -168,6 +171,8 @@ private:
 
     DccPluginManager *m_plugins;
     QPointer<QWindow> m_window;
+    QTimer *m_saveSizeTimer;
+    QSize m_pendingWindowSize;
     Dtk::Core::DConfig *m_dconfig;
     QSet<QString> m_hideModule;
     QSet<QString> m_disableModule;
