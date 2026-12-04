@@ -61,7 +61,6 @@ PersonalizationDBusProxy::PersonalizationDBusProxy(QObject *parent)
     if (!DGuiApplicationHelper::testAttribute(DGuiApplicationHelper::IsWaylandPlatform)) {
         m_WMInter = new DDBusInterface(WMService, WMPath, WMInterface, QDBusConnection::sessionBus(), this);
         m_EffectsInter = new DDBusInterface(EffectsService, EffectsPath, EffectsInterface, QDBusConnection::sessionBus(), this);
-        m_wallpaperSlideshowInter = new DDBusInterface(WallpaperSlideshowService, WallpaperSlideshowPath, WallpaperSlideshowInterface, QDBusConnection::sessionBus(), this);
     }
 
     QDBusConnection::sessionBus().connect(AppearanceService, AppearancePath, AppearanceInterface, "Changed", this, SIGNAL(Changed(const QString &, const QString &)));
@@ -170,22 +169,22 @@ void PersonalizationDBusProxy::setStandardFont(const QString &value)
 
 QString PersonalizationDBusProxy::wallpaperSlideShow()
 {
-    return qvariant_cast<QString>(m_wallpaperSlideshowInter->property("WallpaperSlideShow"));
+    return qvariant_cast<QString>(m_AppearanceInter->property("WallpaperSlideShow"));
 }
 
 QString PersonalizationDBusProxy::wallpaperSlideShow(const QString &monitorName)
 {
-    return QDBusPendingReply<QString>(m_wallpaperSlideshowInter->asyncCall(QStringLiteral("GetWallpaperSlideShow"), QVariant::fromValue(monitorName)));
+    return QDBusPendingReply<QString>(m_AppearanceInter->asyncCall(QStringLiteral("GetWallpaperSlideShow"), QVariant::fromValue(monitorName)));
 }
 
 void PersonalizationDBusProxy::setWallpaperSlideShow(const QString &monitorName, const QString &slideShow)
 {
-    m_wallpaperSlideshowInter->asyncCall("SetWallpaperSlideShow", QVariant::fromValue(monitorName), QVariant::fromValue(slideShow));
+    m_AppearanceInter->asyncCall("SetWallpaperSlideShow", QVariant::fromValue(monitorName), QVariant::fromValue(slideShow));
 }
 
 void PersonalizationDBusProxy::setWallpaperSlideShow(const QString &wallpaperSlideShow)
 {
-    m_wallpaperSlideshowInter->setProperty("WallpaperSlideShow", QVariant::fromValue(wallpaperSlideShow));
+    m_AppearanceInter->setProperty("WallpaperSlideShow", QVariant::fromValue(wallpaperSlideShow));
 }
 
 int PersonalizationDBusProxy::windowRadius()

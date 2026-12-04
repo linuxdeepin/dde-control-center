@@ -198,7 +198,6 @@ private:
     Dtk::Core::DDBusInterface *m_EffectsInter = nullptr;
     Dtk::Core::DDBusInterface *m_DaemonInter = nullptr;
     Dtk::Core::DDBusInterface *m_screenSaverInter = nullptr;
-    Dtk::Core::DDBusInterface *m_wallpaperSlideshowInter = nullptr;
     Dtk::Core::DDBusInterface *m_powerInter = nullptr;
     Dtk::Core::DDBusInterface *m_lastoreManagerInter;
 };
