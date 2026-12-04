@@ -127,6 +127,7 @@ DccManager::DccManager(QObject *parent)
     , m_noParentObjects(new DccObject(this))
     , m_plugins(new DccPluginManager(this))
     , m_window(nullptr)
+    , m_saveSizeTimer(new QTimer(this))
     , m_dconfig(DConfig::create("org.deepin.dde.control-center", "org.deepin.dde.control-center", QString(), this))
     , m_engine(nullptr)
     , m_navModel(new NavigationModel(this))
@@ -170,6 +171,10 @@ DccManager::DccManager(QObject *parent)
 #endif
 
     initConfig();
+    m_saveSizeTimer->setSingleShot(true);
+    m_saveSizeTimer->setInterval(150);
+    connect(m_saveSizeTimer, &QTimer::timeout, this, &DccManager::persistWindowSize);
+    connect(qApp, &QCoreApplication::aboutToQuit, this, &DccManager::persistWindowSize);
     connect(m_plugins, &DccPluginManager::addObject, this, &DccManager::addObject);
     connect(m_plugins, &DccPluginManager::navigationReady, this, &DccManager::handleNavigationReady, Qt::QueuedConnection);
     connect(m_plugins, &DccPluginManager::loadAllFinished, this, &DccManager::handleLoadFinished, Qt::QueuedConnection);
@@ -254,7 +259,6 @@ void DccManager::setMainWindow(QWindow *window)
     m_window = window;
     connect(m_window, &QWindow::widthChanged, this, &DccManager::saveSize);
     connect(m_window, &QWindow::heightChanged, this, &DccManager::saveSize);
-    connect(m_window, &QWindow::windowStateChanged, this, &DccManager::saveSize);
     // Persist the maximized flag on the authoritative state-change event only,
     // not on the high-frequency widthChanged/heightChanged resize signals.
     connect(m_window, &QWindow::windowStateChanged, this, &DccManager::onWindowStateChanged);
@@ -907,25 +911,25 @@ bool DccManager::isIndicatorShown(const QString &cmd) const
 
 void DccManager::saveSize()
 {
-    if (!m_window)
-        return;
-    if (!m_dconfig->isValid())
+    if (!m_window || !m_window->isVisible())
         return;
 
-    const auto states = m_window->windowStates();
-    const bool isMaximized = states.testFlag(Qt::WindowMaximized) || states.testFlag(Qt::WindowFullScreen);
-    const bool visible = m_window->isVisible();
-
-    // Only save normal size when visible and not maximized.
-    // During maximization, widthChanged/heightChanged may fire with screen
-    // dimensions before windowStateChanged updates the state.
-    // On some platforms (e.g. Wayland), hiding a window may reset its state,
-    // so we must not save the reset dimensions either.
-    if (!visible || isMaximized)
+    if (m_window->windowStates() & (Qt::WindowMaximized | Qt::WindowFullScreen))
         return;
 
-    m_dconfig->setValue(WidthConfig, m_window->width());
-    m_dconfig->setValue(HeightConfig, m_window->height());
+    // Coalesce width and height changes before writing to DConfig.
+    m_pendingWindowSize = m_window->size();
+    m_saveSizeTimer->start();
+}
+
+void DccManager::persistWindowSize()
+{
+    const QSize size = m_pendingWindowSize;
+    m_pendingWindowSize = QSize();
+    if (!size.isValid() || !m_dconfig->isValid())
+        return;
+    m_dconfig->setValue(WidthConfig, size.width());
+    m_dconfig->setValue(HeightConfig, size.height());
 }
 
 void DccManager::onWindowStateChanged()
@@ -935,12 +939,11 @@ void DccManager::onWindowStateChanged()
     if (!m_dconfig->isValid())
         return;
 
-    // Persist the maximized/fullscreen flag only on the state-change event so
-    // the last window state can be restored on the next launch. Writing it here
-    // (rather than inside saveSize) avoids touching DConfig on every resize.
-    m_dconfig->setValue(MaximizedConfig,
-        m_window->windowStates().testFlag(Qt::WindowMaximized)
-            || m_window->windowStates().testFlag(Qt::WindowFullScreen));
+    const bool maximized = bool(m_window->windowStates() & (Qt::WindowMaximized | Qt::WindowFullScreen));
+    // The geometry may already have changed before the state was delivered.
+    if (maximized)
+        m_pendingWindowSize = QSize();
+    m_dconfig->setValue(MaximizedConfig, maximized);
 }
 
 void DccManager::handleScreenAdded(QScreen *screen)
