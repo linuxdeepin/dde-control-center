@@ -32,10 +32,10 @@ Item {
             }
         }
         // For system avatars, keep the original currentAvatar value from dialog
-        
-        const tmp = row.icons
-        row.icons = []
-        Qt.callLater(function(){ row.icons = tmp })
+
+        // Initialize icon model with incremental sync
+        var initPaths = row.allIcons.slice(0, Math.min(5, row.allIcons.length))
+        syncModel(initPaths)
     }
 
     RowLayout {
@@ -45,14 +45,16 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
 
         property var allIcons: dccData.avatars(root.userId, root.filter, "")
-        property var icons: allIcons.slice(0, Math.min(5, allIcons.length))
+        ListModel {
+            id: iconModel
+        }
 
         Repeater {
-            model: row.icons
+            model: iconModel
             delegate: D.ItemDelegate {
                 id: delegate
-                property bool isAddButton: modelData == "add"
-                property string modelPathNoQuery: (modelData || "").toString().replace("file://", "")
+                property bool isAddButton: model.path == "add"
+                property string modelPathNoQuery: (model.path || "").toString().replace("file://", "")
                 property string currentNoQuery: (root.currentAvatar || "").toString().replace("file://", "")
                 property bool currentIsCustom: currentNoQuery.indexOf("/local/") >= 0 || currentNoQuery.indexOf("/avatars/") >= 0
                 // 检查是否直接匹配，或者当前是自定义头像且列表中没有匹配项时选中第一个自定义头像
@@ -71,7 +73,7 @@ Item {
                 background: Item {}
                 onClicked: {
                     if (!delegate.isAddButton)
-                        root.currentAvatar = modelData
+                        root.currentAvatar = model.path
                 }
 
                 // add 按钮
@@ -90,7 +92,7 @@ Item {
                             topPadding: 0
                             bottomPadding: 0
                             icon {
-                                name: modelData
+                                name: model.path
                                 height: 60
                                 width: 60
                             }
@@ -124,7 +126,7 @@ Item {
                                 if (delegate.isSelected && root.previewUrl.length > 0) {
                                     return root.previewUrl
                                 }
-                                return modelData || ""
+                                return model.path || ""
                             }
                             cache: false
                             width: parent.width
@@ -141,7 +143,7 @@ Item {
                             mode: delegate.D.ColorSelector.controlState
                             theme: delegate.D.ColorSelector.controlTheme
                             fallbackToQIcon: false
-                            name: modelData
+                            name: model.path
                             sourceSize: Qt.size(60, 60)
                             anchors.centerIn: parent
                             visible: img.status === Image.Error || img.status === Image.Null
@@ -204,7 +206,7 @@ Item {
                     background: Rectangle { radius: 10 }
                     onClicked: {
                         if (typeof dccData.deleteUserIcon === 'function') {
-                            dccData.deleteUserIcon(root.userId, modelData)
+                            dccData.deleteUserIcon(root.userId, model.path)
                         }
                     }
                 }
@@ -212,29 +214,53 @@ Item {
         }
     }
 
+    function syncModel(newPaths) {
+        // Incremental diff: only add/remove/insert changed items,
+        // unchanged delegates stay in place (no flicker)
+        var prefixLen = 0
+        while (prefixLen < iconModel.count && prefixLen < newPaths.length
+               && iconModel.get(prefixLen).path === newPaths[prefixLen]) {
+            prefixLen++
+        }
+        var oldRemaining = iconModel.count - prefixLen
+        var newRemaining = newPaths.length - prefixLen
+        var suffixLen = 0
+        while (suffixLen < oldRemaining && suffixLen < newRemaining
+               && iconModel.get(iconModel.count - 1 - suffixLen).path === newPaths[newPaths.length - 1 - suffixLen]) {
+            suffixLen++
+        }
+        // Remove changed items in the middle (from prefixLen to count - suffixLen - 1)
+        var removeEnd = iconModel.count - suffixLen
+        for (var k = removeEnd - 1; k >= prefixLen; k--) {
+            iconModel.remove(k)
+        }
+        // Insert new items in the middle
+        for (var j = prefixLen; j < newPaths.length - suffixLen; j++) {
+            iconModel.insert(j, { path: newPaths[j] })
+        }
+    }
+
     function refresh() {
         row.allIcons = dccData.avatars(root.userId, root.filter, "")
-        row.icons = row.allIcons.slice(0, Math.min(5, row.allIcons.length))
-        const curNoQuery = (root.currentAvatar || "")
-        if (curNoQuery && row.icons.every(function(p){ return (p||"") !== curNoQuery })) {
-            const idx = row.allIcons.findIndex(function(p){ return (p||"") === curNoQuery })
+        var newPaths = row.allIcons.slice(0, Math.min(5, row.allIcons.length))
+        var curNoQuery = (root.currentAvatar || "")
+        if (curNoQuery && newPaths.every(function(p){ return (p||"") !== curNoQuery })) {
+            var idx = row.allIcons.findIndex(function(p){ return (p||"") === curNoQuery })
             if (idx >= 0) {
-                const addBtn = row.icons.length > 0 ? row.icons[0] : "add"
-                const selected = row.allIcons[idx]
-                let others = row.icons.slice(1, 5)
+                var addBtn = newPaths.length > 0 ? newPaths[0] : "add"
+                var selected = row.allIcons[idx]
+                var others = newPaths.slice(1, 5)
                 others = others.filter(function(p){ return (p||"") !== curNoQuery })
-                row.icons = [addBtn].concat([selected]).concat(others).slice(0, Math.min(5, row.allIcons.length))
+                newPaths = [addBtn].concat([selected]).concat(others).slice(0, Math.min(5, row.allIcons.length))
             }
         }
         if (root.currentAvatar && row.allIcons.indexOf(root.currentAvatar) < 0) {
-            const curNoQuery = (root.currentAvatar || "")
-            const existsNoQuery = row.allIcons.some(function(p){ return (p||"") === curNoQuery })
+            var curNoQuery2 = (root.currentAvatar || "")
+            var existsNoQuery = row.allIcons.some(function(p){ return (p||"") === curNoQuery2 })
             if (!existsNoQuery) root.currentAvatar = ""
         }
+        syncModel(newPaths)
         // Don't override currentAvatar from cache during refresh
-        const tmp = row.icons
-        row.icons = []
-        Qt.callLater(function(){ row.icons = tmp })
     }
 
     Connections {
