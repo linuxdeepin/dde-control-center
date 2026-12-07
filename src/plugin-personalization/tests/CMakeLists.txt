@@ -14,6 +14,7 @@ dcc_add_unit_test(ut-personalization
     ../operation/model/fontmodel.cpp
     ../operation/model/fontsizemodel.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../operation/keyfile.cpp
+    ${DCC_PROJECT_ROOT_DIR}/src/shared-utils/dccbenchmark.cpp
 )
 target_include_directories(ut-personalization PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/..
@@ -24,5 +25,4 @@ target_link_libraries(ut-personalization PRIVATE
     ${QT_NS}::DBus
     ${QT_NS}::Concurrent
     dcc-wallpaper-utils
-    dcc-shared-utils
 )
