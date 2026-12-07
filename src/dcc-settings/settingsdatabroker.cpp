@@ -20,7 +20,10 @@ SettingsDataBroker::SettingsDataBroker(SettingsPluginManager *plugins, QObject *
 {
     // 后端终态变化时重派排队请求
     connect(m_plugins, &SettingsPluginManager::loaderStateChanged,
-            this, &SettingsDataBroker::onLoaderStateChanged, Qt::QueuedConnection);
+            this, &SettingsDataBroker::onLoaderStateChanged);
+    // 加载完成后重派启动窗口内的请求
+    connect(m_plugins, &SettingsPluginManager::loadAllFinished,
+            this, &SettingsDataBroker::onLoadAllFinished);
     // 模块级变更转发为 DBus 信号
     connect(m_plugins, &SettingsPluginManager::modulePropertiesChanged,
             this, &SettingsDataBroker::modulePropertiesChanged);
@@ -82,6 +85,7 @@ QVariantMap SettingsDataBroker::beginRequest(const QString &module, const QVaria
         }
         auto *expired = it.value();
         m_requests.erase(it);
+        m_startupPending.removeAll(expired);
         const QString module = expired->module();
         auto pending = m_pending.find(module);
         if (pending != m_pending.end()) {
@@ -107,6 +111,12 @@ void SettingsDataBroker::dispatch(dccV25::DataRequest *request)
     const QString module = request->module();
     SettingsPluginLoader *loader = m_plugins->findLoader(module);
     if (!loader) {
+        if (!m_plugins->loadFinished()) {
+            // loader 列表尚未建立：先挂起，加载完成后重新判定
+            m_startupPending.append(request);
+            m_requests.insert(request->id(), request);
+            return;
+        }
         complete(request, { dccV25::DataStatus::NotFound, {},
                             QStringLiteral("unknown module: ") + module }, false);
         return;
@@ -166,6 +176,7 @@ void SettingsDataBroker::execute(quint64 requestId, const QString &module, const
     }
     const dccV25::DataReply reply = isGet ? factory->get(param, caller)
                                           : factory->set(param, caller);
+    qCDebug(settingsBrokerLog) << "reply" << module << int(reply.status);
     completeById(requestId, module, reply);
 }
 
@@ -230,9 +241,8 @@ void SettingsDataBroker::complete(dccV25::DataRequest *request, const dccV25::Da
     }
 }
 
-void SettingsDataBroker::onLoaderStateChanged()
+void SettingsDataBroker::onLoaderStateChanged(SettingsPluginLoader *loader)
 {
-    auto *loader = qobject_cast<SettingsPluginLoader *>(sender());
     if (!loader) {
         return;
     }
@@ -244,9 +254,21 @@ void SettingsDataBroker::onLoaderStateChanged()
     }
 }
 
+void SettingsDataBroker::onLoadAllFinished()
+{
+    const auto startup = m_startupPending;
+    m_startupPending.clear();
+    for (auto *request : startup) {
+        if (request && m_requests.contains(request->id())) {
+            dispatch(request);
+        }
+    }
+}
+
 void SettingsDataBroker::failAll(const QString &reason)
 {
     const auto requests = m_requests;
+    m_startupPending.clear();
     m_requests.clear();
     m_pending.clear();
     for (auto *request : requests) {

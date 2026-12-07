@@ -104,6 +104,7 @@ void SettingsPluginManager::loadModules(const QStringList &dirs)
     }
 
     m_loadFinished = true;
+    Q_EMIT loadAllFinished();
     qCInfo(settingsManagerLog) << "loaded" << m_loaders.size() << "plugin(s), ready:"
                              << readyModules().join(QLatin1Char(','));
 }

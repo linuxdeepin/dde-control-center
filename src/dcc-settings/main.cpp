@@ -12,7 +12,7 @@
 
 #include <QCommandLineOption>
 #include <QCommandLineParser>
-#include <QCoreApplication>
+#include <QGuiApplication>
 #include <QDBusConnection>
 #include <QTimer>
 
@@ -33,7 +33,7 @@ QStringList defaultPluginPaths()
 
 int main(int argc, char *argv[])
 {
-    QCoreApplication app(argc, argv);
+    QGuiApplication app(argc, argv);
     app.setOrganizationName("deepin");
     app.setApplicationName("dde-control-center-settings");
 #ifdef CVERSION
@@ -87,8 +87,6 @@ int main(int argc, char *argv[])
 
     auto *plugins = new dccSettings::SettingsPluginManager(&app);
     auto *broker = new dccSettings::SettingsDataBroker(plugins, &app);
-    plugins->loadModules(dirs);
-
     auto *adaptor = new dccSettings::SettingsDBusAdaptor(broker);
     Q_UNUSED(adaptor)
     if (!connection.registerObject(SettingsPath, broker)) {
@@ -96,6 +94,11 @@ int main(int argc, char *argv[])
         connection.unregisterService(SettingsService);
         return -1;
     }
+
+    // 对象先注册；加载放到事件循环内，加载期间的请求走排队路径
+    QTimer::singleShot(0, plugins, [plugins, dirs]() {
+        plugins->loadModules(dirs);
+    });
 
     // 空闲退出：无请求超时后结束，由 D-Bus 再次激活拉起
     const int idleSeconds = qMax(1, parser.value(idleOption).toInt());
