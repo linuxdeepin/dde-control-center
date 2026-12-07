@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "wallpaperthumbnailutils.h"
-#include "dccbenchmark.h"
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -85,7 +84,6 @@ QString generate(const QString &videoPath)
         return {};
     }
 
-    DCC_BENCHMARK(QStringLiteral("wallpaper-thumbnail"), "generating-video-thumbnail");
     const QString temporaryPath = outputPath + "." + QUuid::createUuid().toString(QUuid::Id128) + ".tmp";
     static auto *backend = loadThumbnailBackend();
     if (!backend || !backend->generate(videoPath, temporaryPath)) {

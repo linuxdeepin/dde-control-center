@@ -34,9 +34,11 @@ public:
 
 Q_SIGNALS:
     // 某个 loader 的状态变化（转发自 SettingsPluginLoader）
-    void loaderStateChanged();
+    void loaderStateChanged(SettingsPluginLoader *loader);
     // 模块数据变化（转发自插件工厂的 propertiesChanged）
     void modulePropertiesChanged(const QString &module, const QVariantMap &properties);
+    // 所有目录扫描与 loader 创建完成
+    void loadAllFinished();
 
 private:
     void connectLoader(SettingsPluginLoader *loader);

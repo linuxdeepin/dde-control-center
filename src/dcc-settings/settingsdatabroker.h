@@ -24,6 +24,7 @@ QT_END_NAMESPACE
 
 namespace dccSettings {
 
+class SettingsPluginLoader;
 class SettingsPluginManager;
 
 class SettingsDataBroker : public QObject, protected QDBusContext
@@ -53,7 +54,8 @@ private:
     void completeById(quint64 requestId, const QString &module, const dccV25::DataReply &reply);
     void complete(dccV25::DataRequest *request, const dccV25::DataReply &reply, bool wasRunning);
     void failAll(const QString &reason);
-    void onLoaderStateChanged();
+    void onLoaderStateChanged(SettingsPluginLoader *loader);
+    void onLoadAllFinished();
 
 private:
     SettingsPluginManager *m_plugins;
@@ -61,6 +63,7 @@ private:
     QHash<QString, QVector<dccV25::DataRequest *>> m_pending;
     QHash<QString, quint64> m_running;
     quint64 m_nextId = 1;
+    QVector<dccV25::DataRequest *> m_startupPending;
     QTimer *m_idleTimer = nullptr;
 };
 
