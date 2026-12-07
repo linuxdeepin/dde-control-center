@@ -35,6 +35,7 @@ target_link_libraries(${Settings_Name} PRIVATE
     ${DTK_NS}::Core
     ${DTK_NS}::Gui
     ${QT_NS}::Core
+    ${QT_NS}::Gui
     ${QT_NS}::DBus
     # 插件 .so 内部调用 qmlRegisterType 等符号；数据进程不建 QML 引擎，
     # 但仍需链接 Qml 以满足动态链接期的符号解析。

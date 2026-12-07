@@ -42,7 +42,7 @@ public:
     void unloadBackend();
 
 Q_SIGNALS:
-    void stateChanged();
+    void stateChanged(SettingsPluginLoader *loader);
     void propertiesChanged(const QVariantMap &properties);
 
 private:

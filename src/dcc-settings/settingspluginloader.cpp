@@ -114,14 +114,14 @@ void SettingsPluginLoader::load()
     if (!readMetadata()) {
         qCInfo(settingsPluginLog) << m_name << "skipped:" << m_error;
         m_state = State::NotSupported;
-        Q_EMIT stateChanged();
+        Q_EMIT stateChanged(this);
         return;
     }
     if (!m_declaredCapabilities.testFlag(dccV25::DccCapability::Get)
             && !m_declaredCapabilities.testFlag(dccV25::DccCapability::Set)) {
         qCInfo(settingsPluginLog) << m_name << "skipped: no data capability in metadata";
         m_state = State::NotSupported;
-        Q_EMIT stateChanged();
+        Q_EMIT stateChanged(this);
         return;
     }
 
@@ -132,7 +132,7 @@ void SettingsPluginLoader::load()
     if (!loadLibrary()) {
         qCWarning(settingsPluginLog) << m_name << "load failed:" << m_error;
         m_state = State::Failed;
-        Q_EMIT stateChanged();
+        Q_EMIT stateChanged(this);
         return;
     }
 
@@ -141,7 +141,7 @@ void SettingsPluginLoader::load()
     if (!m_factory->create()) {
         qCWarning(settingsPluginLog) << m_name << "create() returned null";
         m_state = State::Failed;
-        Q_EMIT stateChanged();
+        Q_EMIT stateChanged(this);
         return;
     }
     if (supportsCapability(dccV25::DccCapability::PropertiesChanged)) {
@@ -152,7 +152,7 @@ void SettingsPluginLoader::load()
 
     m_state = State::Ready;
     qCInfo(settingsPluginLog) << m_name << "ready";
-    Q_EMIT stateChanged();
+    Q_EMIT stateChanged(this);
 }
 
 void SettingsPluginLoader::unloadBackend()
