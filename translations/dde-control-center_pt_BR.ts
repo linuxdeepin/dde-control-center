@@ -1957,7 +1957,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>DockMain</name>
     <message>
         <source>Dock</source>
-        <translation>Fixar no dock</translation>
+        <translation>Fixar na dock</translation>
     </message>
     <message>
         <source>Mode</source>
@@ -1973,7 +1973,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Dock size</source>
-        <translation>Tamanho do dock</translation>
+        <translation>Tamanho da dock</translation>
     </message>
     <message>
         <source>Small</source>
@@ -2041,7 +2041,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Select which icons appear in the Dock</source>
-        <translation>Selecione quais ícones aparecem no dock</translation>
+        <translation>Selecione quais ícones aparecem na dock</translation>
     </message>
     <message>
         <source>Lock the Dock</source>
@@ -2193,7 +2193,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
-        <translation type="unfinished"/>
+        <translation>Reduz o consumo de energia de alguns dispositivos USB, PCIe e SATA inativos quando o computador estiver usando a bateria, prolongando sua duração. Isso pode afetar o tempo de resposta ou a estabilidade dos dispositivos.</translation>
     </message>
 </context>
 <context>
@@ -2811,7 +2811,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Select which icons appear in the Dock</source>
-        <translation>Selecione quais ícones devem aparecer no dock</translation>
+        <translation>Selecione quais ícones devem aparecer na dock</translation>
     </message>
 </context>
 <context>
