@@ -2062,7 +2062,7 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>Fashion Mode</source>
-        <translation type="unfinished"/>
+        <translation>Mënyra Modë</translation>
     </message>
 </context>
 <context>
@@ -2198,7 +2198,7 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
-        <translation type="unfinished"/>
+        <translation>Ulni konsum energjie në disa pajisje të plogështa USB, PCIe dhe SATA depozitime, kur përdoret bateri, që të zgjatet jeta e baterisë. Mund të prekë shkallë reagimi pajisjeje, ose qëndrueshmëri të saj.</translation>
     </message>
 </context>
 <context>
