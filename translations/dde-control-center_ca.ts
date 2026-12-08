@@ -2413,6 +2413,11 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
         <source>Input Device</source>
         <translation>Dispositiu d&apos;entrada</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation>Reducció intel·ligent de soroll</translation>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3546,6 +3551,17 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     <message>
         <source>Error</source>
         <translation>Error</translation>
+    </message>
+</context>
+<context>
+    <name>SoundWorker</name>
+    <message>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation>Ha fallat activar la reducció intel·ligent de soroll. Torneu-ho a intentar més tard.</translation>
+    </message>
+    <message>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation>Ha fallat desactivar la reducció intel·ligent de soroll. Torneu-ho a intentar més tard.</translation>
     </message>
 </context>
 <context>
