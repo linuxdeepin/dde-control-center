@@ -21,6 +21,7 @@ QT_END_NAMESPACE
 #include <QString>
 #include <QVariantMap>
 #include <QVector>
+#include <QSet>
 
 namespace dccSettings {
 
@@ -56,6 +57,8 @@ private:
     void failAll(const QString &reason);
     void onLoaderStateChanged(SettingsPluginLoader *loader);
     void onLoadAllFinished();
+    void onModuleDataReady(const QString &module);
+    void dispatchNext(const QString &module);
 
 private:
     SettingsPluginManager *m_plugins;
@@ -64,6 +67,7 @@ private:
     QHash<QString, quint64> m_running;
     quint64 m_nextId = 1;
     QVector<dccV25::DataRequest *> m_startupPending;
+    QSet<QString> m_waitingReady;
     QTimer *m_idleTimer = nullptr;
 };
 

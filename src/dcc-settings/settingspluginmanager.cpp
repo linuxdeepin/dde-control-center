@@ -68,6 +68,9 @@ void SettingsPluginManager::connectLoader(SettingsPluginLoader *loader)
             this, [this, loader](const QVariantMap &properties) {
         Q_EMIT modulePropertiesChanged(loader->name(), properties);
     });
+    connect(loader, &SettingsPluginLoader::dataReady, this, [this, loader]() {
+        Q_EMIT moduleDataReady(loader->name());
+    });
 }
 
 void SettingsPluginManager::loadModules(const QStringList &dirs)

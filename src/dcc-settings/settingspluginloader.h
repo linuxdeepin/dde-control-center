@@ -44,6 +44,7 @@ public:
 Q_SIGNALS:
     void stateChanged(SettingsPluginLoader *loader);
     void propertiesChanged(const QVariantMap &properties);
+    void dataReady();
 
 private:
     bool readMetadata();
