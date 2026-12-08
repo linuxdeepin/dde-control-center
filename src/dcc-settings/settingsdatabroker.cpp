@@ -27,6 +27,8 @@ SettingsDataBroker::SettingsDataBroker(SettingsPluginManager *plugins, QObject *
     // 模块级变更转发为 DBus 信号
     connect(m_plugins, &SettingsPluginManager::modulePropertiesChanged,
             this, &SettingsDataBroker::modulePropertiesChanged);
+    connect(m_plugins, &SettingsPluginManager::moduleDataReady,
+            this, &SettingsDataBroker::onModuleDataReady);
 }
 
 SettingsDataBroker::~SettingsDataBroker()
@@ -92,10 +94,15 @@ QVariantMap SettingsDataBroker::beginRequest(const QString &module, const QVaria
             pending->removeAll(expired);
             if (pending->isEmpty()) {
                 m_pending.erase(pending);
+                m_waitingReady.remove(module);
             }
         }
         expired->finishWithError(QStringLiteral("org.deepin.dde.ControlCenter.Settings1.Error.Timeout"),
                                  QStringLiteral("request timed out"));
+        if (m_running.value(module) == id) {
+            m_running.remove(module);
+            dispatchNext(module);
+        }
     });
 
     if (m_idleTimer) {
@@ -176,6 +183,18 @@ void SettingsDataBroker::execute(quint64 requestId, const QString &module, const
     }
     const dccV25::DataReply reply = isGet ? factory->get(param, caller)
                                           : factory->set(param, caller);
+    if (reply.status == dccV25::DataStatus::NotReady) {
+        // 首轮数据未就绪：等待插件 dataReady 后重派
+        auto *request = m_requests.value(requestId);
+        if (!request) {
+            completeById(requestId, module, reply);
+            return;
+        }
+        m_running.remove(module);
+        m_pending[module].append(request);
+        m_waitingReady.insert(module);
+        return;
+    }
     qCDebug(settingsBrokerLog) << "reply" << module << int(reply.status);
     completeById(requestId, module, reply);
 }
@@ -265,11 +284,35 @@ void SettingsDataBroker::onLoadAllFinished()
     }
 }
 
+void SettingsDataBroker::onModuleDataReady(const QString &module)
+{
+    m_waitingReady.remove(module);
+    if (!m_running.contains(module)) {
+        dispatchNext(module);
+    }
+}
+
+void SettingsDataBroker::dispatchNext(const QString &module)
+{
+    auto queue = m_pending.find(module);
+    if (queue == m_pending.end() || queue->isEmpty()) {
+        return;
+    }
+    auto *next = queue->takeFirst();
+    if (queue->isEmpty()) {
+        m_pending.erase(queue);
+    }
+    if (next) {
+        dispatch(next);
+    }
+}
+
 void SettingsDataBroker::failAll(const QString &reason)
 {
     const auto requests = m_requests;
     m_startupPending.clear();
     m_requests.clear();
+    m_waitingReady.clear();
     m_pending.clear();
     for (auto *request : requests) {
         if (request) {

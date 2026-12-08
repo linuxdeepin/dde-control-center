@@ -8,7 +8,7 @@
 | 2024.11.8 | 1.0 | 创建 | 6.0.71 |
 | 2024.12.2 | 1.0 | 修改main.qml为{name}Main.qml(防止翻译冲突，兼容以前命名) | 6.0.77 |
 | 2026.1.14 | 1.1 | 修改{name}.qml为{Name}.qml(qml命名规范) | 6.1.71 |
-| 2026.11.10 | 2.0 | DccFactory 升级到 v2，新增生命周期钩子与可选数据接口；数据读写与变更通知由独立 D-Bus 服务提供 | 6.1.115 |
+| 2026.11.10 | 2.0 | DccFactory 升级到 v2，新增生命周期钩子与可选数据接口；数据读写与变更通知由独立设置服务 `org.deepin.dde.ControlCenter.Settings1` 提供 | 6.1.115 |
 
 ### 插件数据接口（`DccFactory_v20`）
 
@@ -18,12 +18,17 @@
 ```cpp
 virtual DataReply get(const QVariantMap &param, const QString &caller);
 virtual DataReply set(const QVariantMap &param, const QString &caller);
+
+Q_SIGNALS:
+    // 首轮或后续数据就绪；框架据此重派等待中的请求
+    void dataReady();
 ```
 
 - `param`：模块自定义的键值映射，读写语义由模块自行约定。
 - `caller`：真实 D-Bus 调用方的唯一总线名，例如 `:1.42`，由框架从总线上下文取得，不接受请求体自称的身份。无法取得时为空串，插件须视为身份未知。
 - 框架不做应用级鉴权。需要限制读写的插件可使用 `caller` 实现自己的访问控制。
 - 返回值用 `DataReply` 表达：`status` 区分成功、未实现、未就绪、参数错误、拒绝访问、失败和模块不存在；`value` 在 `Get` 时为请求键到结果的映射，在 `Set` 时为逐项结果（空值表示成功）；`message` 为错误说明。框架会把 `status` 映射为对应的 D-Bus 错误返回给调用方。
+- `dataReady()`：插件在模块数据就绪时发出。框架收到后只重派该模块处于 `NotReady` 的请求；同一模块可多次发出，每次表示至少一个数据维度已完成。
 
 #### 能力声明（`pluginmeta.json`）
 
@@ -60,11 +65,12 @@ virtual DataReply set(const QVariantMap &param, const QString &caller);
 | `InvalidArgs` | `org.freedesktop.DBus.Error.InvalidArgs` | 参数非法 |
 | `AccessDenied` | `org.freedesktop.DBus.Error.AccessDenied` | 拒绝访问 |
 | `Failed` | `org.freedesktop.DBus.Error.Failed` | 后端处理失败 |
-| `NotReady` | `org.deepin.dde.ControlCenter.Settings1.Error.NotReady` | 插件后端未就绪 |
+| `NotReady` | 框架挂起请求，等待该模块下一次 `dataReady()`；20 秒内未就绪则返回 `Error.Timeout` | 插件后端尚未就绪 |
 | `NotFound` | `org.deepin.dde.ControlCenter.Settings1.Error.NotFound` | 模块不存在 |
 
 框架自身还可能返回 `org.deepin.dde.ControlCenter.Settings1.Error.Busy`（待处理请求超限）、
 `Error.Timeout`（20 秒未完成）和 `Error.Cancelled`（服务关闭），与插件实现无关。
+- 请求在首轮读取完成前不会直接向调用方返回 `NotReady`：框架会挂起并按模块等待 `dataReady()`，超时后返回 `Error.Timeout`。`keys` 等静态查询不应返回 `NotReady`。
 
 #### v1 与 v2
 

@@ -148,6 +148,8 @@ void SettingsPluginLoader::load()
         connect(m_factory, &dccV25::DccFactory_v20::propertiesChanged,
                 this, &SettingsPluginLoader::propertiesChanged);
     }
+    connect(m_factory, &dccV25::DccFactory_v20::dataReady,
+            this, &SettingsPluginLoader::dataReady);
     m_factory->active();
 
     m_state = State::Ready;
