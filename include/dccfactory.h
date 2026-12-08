@@ -87,6 +87,8 @@ public:
 Q_SIGNALS:
     // 模块中有设置项变化时发出，由框架转成带模块名的 DBus 信号
     void propertiesChanged(const QVariantMap &properties);
+    // 首轮数据就绪：Broker 收到后重派等待中的请求
+    void dataReady();
 };
 } // namespace dccV25
 Q_DECLARE_OPERATORS_FOR_FLAGS(dccV25::DccCapabilities)
@@ -175,6 +177,7 @@ Q_DECLARE_INTERFACE(dccV25::DccFactory_v20, DccFactory_iid)
             }                                                                                                                                                                      \
             m_object = new classname(parent);                                                                                                                                      \
             connect(m_object, &classname::propertiesChanged, this, &classname##DccFactory::propertiesChanged);                                                                     \
+            connect(m_object, &classname::dataReady, this, &classname##DccFactory::dataReady);                                                                                       \
             return m_object;                                                                                                                                                       \
         }                                                                                                                                                                          \
         void active() override                                                                                                                                                     \

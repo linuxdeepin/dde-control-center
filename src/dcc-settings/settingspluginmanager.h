@@ -39,6 +39,8 @@ Q_SIGNALS:
     void modulePropertiesChanged(const QString &module, const QVariantMap &properties);
     // 所有目录扫描与 loader 创建完成
     void loadAllFinished();
+    // 某个模块首轮数据就绪
+    void moduleDataReady(const QString &module);
 
 private:
     void connectLoader(SettingsPluginLoader *loader);
