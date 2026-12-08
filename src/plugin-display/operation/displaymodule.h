@@ -4,7 +4,10 @@
 #ifndef DISPLAYMODULE_H
 #define DISPLAYMODULE_H
 
+#include "dccfactory.h"
+
 #include <QObject>
+#include <QSet>
 QT_BEGIN_NAMESPACE
 class QQuickItem;
 QT_END_NAMESPACE
@@ -12,6 +15,7 @@ QT_END_NAMESPACE
 namespace dccV25 {
 class DccScreen;
 class DisplayModulePrivate;
+class Monitor;
 
 class DisplayModule : public QObject
 {
@@ -37,6 +41,12 @@ class DisplayModule : public QObject
 public:
     explicit DisplayModule(QObject *parent = nullptr);
     ~DisplayModule() override;
+    // v2 工厂接口：由 DCC_FULL_FACTORY_CLASS 转发
+    static void initialized();
+    void active();
+    void deactive();
+    dccV25::DataReply get(const QVariantMap &param, const QString &caller);
+    dccV25::DataReply set(const QVariantMap &param, const QString &caller);
 
     // 逻辑屏幕 去除禁用的
     QList<DccScreen *> virtualScreens() const;
@@ -98,9 +108,20 @@ Q_SIGNALS:
     void builtinMonitorNameChanged();
     void screensFormRectChanged();
     void isConcatScreenModeChanged();
+    void propertiesChanged(const QVariantMap &properties);
+    void dataReady();
 
 private:
     QScopedPointer<DisplayModulePrivate> d_ptrDisplayModule;
+private:
+    void refreshMonitorConnections();
+    QStringList monitorNames() const;
+    Monitor *findMonitor(const QString &name) const;
+    Monitor *primaryMonitor() const;
+
+private:
+    bool m_dataActive = false;
+    QSet<Monitor *> m_observedMonitors;
     Q_DECLARE_PRIVATE_D(d_ptrDisplayModule, DisplayModule)
     Q_DISABLE_COPY(DisplayModule)
 };
