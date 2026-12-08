@@ -2415,7 +2415,7 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"/>
+        <translation>Reduktim i Mençur Zhurmash</translation>
     </message>
 
 </context>
@@ -3557,11 +3557,11 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"/>
+        <translation>S’u arrit të aktivizohet reduktim i mençur zhurmash. Riprovoni më vonë.</translation>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"/>
+        <translation>S’u arrit të çaktivizohet reduktim i mençur zhurmash. Riprovoni më vonë.</translation>
     </message>
 </context>
 <context>
