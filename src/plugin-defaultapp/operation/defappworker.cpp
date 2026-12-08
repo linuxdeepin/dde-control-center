@@ -5,6 +5,8 @@
 
 #include "defappmodel.h"
 
+#include <DConfig>
+
 #include <QProcess>
 #include <QDBusPendingCall>
 #include <QDBusPendingCallWatcher>
@@ -21,13 +23,12 @@
 
 Q_LOGGING_CATEGORY(DdcDefaultWorker, "dcc-default-worker")
 
-const QString TerminalGSetting = QStringLiteral("com.deepin.desktop.default-applications.terminal");
-
 DefAppWorker::DefAppWorker(DefAppModel *model, QObject *parent)
     : QObject(parent)
     , m_defAppModel(model)
     , m_dbusManager(new MimeDBusProxy(this))
     , m_debounceTimer(new QTimer(this))
+    , m_terminalConfig(Dtk::Core::DConfig::create("org.deepin.dde.daemon", "org.deepin.dde.daemon.terminal", QString(), this))
 {
     m_stringToCategory.insert("Browser", Browser);
     m_stringToCategory.insert("Mail", Mail);
@@ -44,18 +45,17 @@ DefAppWorker::DefAppWorker(DefAppModel *model, QObject *parent)
         m_debounceTimer->start();
     });
 
-    // 默认终端的 gsettings：库直读写，并通过 changed 感知另一进程的写入
-    const QByteArray terminalSchema = "com.deepin.desktop.default-applications.terminal";
-    if (QGSettings::isSchemaInstalled(terminalSchema)) {
-        m_terminalSettings = new QGSettings(terminalSchema, QByteArray(), this);
-        connect(m_terminalSettings, &QGSettings::changed, this, [this](const QString &key) {
-            // schema 里是 app-id，信号可能以驼峰形式给出，两种都接受
-            if (key == QLatin1String("appId") || key == QLatin1String("app-id")) {
-                onGetListApps();
-            }
-        });
+    if (!m_terminalConfig || !m_terminalConfig->isValid()) {
+        qCWarning(DdcDefaultWorker) << "terminal dconfig unavailable";
     } else {
-        qCWarning(DdcDefaultWorker) << "terminal gsettings schema not installed";
+        connect(m_terminalConfig,
+                &Dtk::Core::DConfig::valueChanged,
+                this,
+                [this](const QString &key) {
+                    if (key == QLatin1String("app-id")) {
+                        onGetListApps();
+                    }
+                });
     }
 
     m_userLocalPath = QDir::homePath() + "/.local/share/applications/";
@@ -115,21 +115,20 @@ void DefAppWorker::onSetDefaultTerminal(const App &item)
         qCWarning(DdcDefaultWorker) << "Failed to get Terminal category";
         return;
     }
-    if (!m_terminalSettings) {
-        qCWarning(DdcDefaultWorker) << "Terminal gsettings schema unavailable";
+    if (!m_terminalConfig || !m_terminalConfig->isValid()) {
+        qCWarning(DdcDefaultWorker) << "Terminal dconfig unavailable";
         return;
     }
 
-    // 用 QGSettings 直写：与 QProcess 启动 gsettings 等价，但可订阅 changed 信号，
-    // 从而让双实例（界面进程/数据进程）都能感知对方的写入。
-    m_terminalSettings->set(QStringLiteral("app-id"), item.Id);
+    // 用 DConfig 直写，并通过 valueChanged 感知双实例（界面进程/数据进程）的写入。
+    m_terminalConfig->setValue(QStringLiteral("app-id"), item.Id);
 
     const QString execCommand = QStringLiteral(
             "gdbus call --session --dest org.desktopspec.ApplicationManager1 "
             "--object-path '%1' --method org.desktopspec.ApplicationManager1.Application.Launch "
             "'' [] {}")
             .arg(item.dbusPath);
-    m_terminalSettings->set(QStringLiteral("exec"), execCommand);
+    m_terminalConfig->setValue(QStringLiteral("exec"), execCommand);
 
     defaultTerminalCategory->setDefault(item);
     qCInfo(DdcDefaultWorker) << "Successfully set default terminal to:" << item.Id;
@@ -299,11 +298,11 @@ void DefAppWorker::getManagerObjectFinished(QDBusPendingCallWatcher *call)
     }
     category->setCategory("Terminal");
 
-    if (!m_terminalSettings) {
-        qCWarning(DdcDefaultWorker) << "Terminal gsettings schema unavailable";
+    if (!m_terminalConfig || !m_terminalConfig->isValid()) {
+        qCWarning(DdcDefaultWorker) << "Terminal dconfig unavailable";
         return;
     }
-    QString id = m_terminalSettings->get(QStringLiteral("app-id")).toString().trimmed();
+    QString id = m_terminalConfig->value(QStringLiteral("app-id")).toString().trimmed();
     if (id.isEmpty()) {
         qCWarning(DdcDefaultWorker) << "Got empty terminal app-id";
         return;
