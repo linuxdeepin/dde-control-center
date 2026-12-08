@@ -2420,6 +2420,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>جهاز الإدخال</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation>تقليل الضوضاء الذكي</translation>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3553,6 +3558,17 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>Error</source>
         <translation>خطأ</translation>
+    </message>
+</context>
+<context>
+    <name>SoundWorker</name>
+    <message>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation>فشل تمكين تقليل الضوضاء الذكي. حاول مرة أخرى لاحقًا.</translation>
+    </message>
+    <message>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation>فشل تعطيل تقليل الضوضاء الذكي. حاول مرة أخرى لاحقًا.</translation>
     </message>
 </context>
 <context>
