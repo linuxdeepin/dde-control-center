@@ -2415,6 +2415,11 @@ Connectez-vous à votre identifiant %1 pour accéder aux fonctionnalités et ser
         <source>Input Device</source>
         <translation>Périphérique d&apos;entrée</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"/>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3548,6 +3553,17 @@ Connectez-vous à votre identifiant %1 pour accéder aux fonctionnalités et ser
     <message>
         <source>Error</source>
         <translation>Erreur</translation>
+    </message>
+</context>
+<context>
+    <name>SoundWorker</name>
+    <message>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
