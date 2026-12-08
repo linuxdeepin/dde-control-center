@@ -21,7 +21,8 @@ D.DialogWindow {
     modality: Qt.WindowModal
 
     ColumnLayout {
-        width: parent.width
+        // Use the final content width; the Dtk content loader is 0-wide on first layout.
+        width: dialog.width - dialog.leftPadding - dialog.rightPadding
         Label {
             horizontalAlignment: Text.AlignHCenter
             font {
