@@ -6,8 +6,6 @@
 #ifndef DEFAPPWORKER_H
 #define DEFAPPWORKER_H
 
-#include <QGSettings>
-
 #include <QObject>
 #include <QMap>
 
@@ -16,7 +14,9 @@
 #include "mimedbusproxy.h"
 #include "category.h"
 
-
+namespace Dtk::Core {
+class DConfig;
+}
 class QFileInfo;
 class QTimer;
 
@@ -60,8 +60,8 @@ private:
     QMap<QString, DefaultAppsCategory> m_stringToCategory;
     QString m_userLocalPath;
     QTimer *m_debounceTimer;  // 防抖定时器
-    // 默认终端的 gsettings：用库直读写，并通过 changed 信号感知双实例的写入
-    QGSettings *m_terminalSettings = nullptr;
+    // 默认终端配置：DConfig 直读写，并通过 valueChanged 感知双实例的写入
+    Dtk::Core::DConfig *m_terminalConfig = nullptr;
 
 private:
     const QString getTypeByCategory(const DefAppWorker::DefaultAppsCategory &category);
