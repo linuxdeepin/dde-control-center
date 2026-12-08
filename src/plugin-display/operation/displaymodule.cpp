@@ -22,6 +22,9 @@
 #include <QRegularExpression>
 #include <QThread>
 
+#include <QGuiApplication>
+#include <QScreen>
+
 namespace dccV25 {
 static const QString DEFAULT_TIME_FORMAT = "hh:mm";
 
@@ -55,7 +58,6 @@ DisplayModulePrivate::DisplayModulePrivate(DisplayModule *parent)
         m_pendingScalePosition.clear();
         m_worker->setMonitorPosition(monitorPosition);
     });
-    init();
 }
 
 void DisplayModulePrivate::init()
@@ -836,7 +838,217 @@ void DisplayModule::applyChanged()
     qDeleteAll(tmpListItems);
 }
 
-DCC_FACTORY_CLASS(DisplayModule)
+void DisplayModule::initialized()
+{
+}
+
+void DisplayModule::active()
+{
+    if (m_dataActive) {
+        return;
+    }
+    m_dataActive = true;
+    Q_D(DisplayModule);
+    d->init();
+    connect(d->m_model, &DisplayModel::monitorListChanged, this, [this, d]() {
+        refreshMonitorConnections();
+        Q_EMIT propertiesChanged({ { QStringLiteral("monitors"), monitorNames() } });
+        if (!d->m_model->monitorList().isEmpty()) {
+            Q_EMIT dataReady();
+        }
+    });
+    refreshMonitorConnections();
+    if (!d->m_model->monitorList().isEmpty()) {
+        Q_EMIT dataReady();
+    }
+}
+
+void DisplayModule::deactive()
+{
+    m_dataActive = false;
+}
+
+void DisplayModule::refreshMonitorConnections()
+{
+    Q_D(DisplayModule);
+    const auto monitors = d->m_model->monitorList();
+    for (Monitor *monitor : monitors) {
+        if (m_observedMonitors.contains(monitor)) {
+            continue;
+        }
+        m_observedMonitors.insert(monitor);
+        connect(monitor, &Monitor::brightnessChanged, this, [this, monitor](double value) {
+            if (!m_dataActive) {
+                return;
+            }
+            Q_EMIT propertiesChanged({ { QStringLiteral("brightness@") + monitor->name(), value } });
+        });
+        connect(monitor, &QObject::destroyed, this, [this, monitor]() {
+            m_observedMonitors.remove(monitor);
+        });
+    }
+}
+
+QStringList DisplayModule::monitorNames() const
+{
+    QStringList names;
+    for (const QScreen *screen : QGuiApplication::screens()) {
+        if (!screen->name().isEmpty() && !names.contains(screen->name())) {
+            names.append(screen->name());
+        }
+    }
+    if (names.isEmpty()) {
+        Q_D(const DisplayModule);
+        for (Monitor *monitor : d->m_model->monitorList()) {
+            names.append(monitor->name());
+        }
+    }
+    return names;
+}
+
+Monitor *DisplayModule::findMonitor(const QString &name) const
+{
+    Q_D(const DisplayModule);
+    for (Monitor *monitor : d->m_model->monitorList()) {
+        if (monitor->name() == name) {
+            return monitor;
+        }
+    }
+    return nullptr;
+}
+
+Monitor *DisplayModule::primaryMonitor() const
+{
+    Q_D(const DisplayModule);
+    if (const QScreen *screen = QGuiApplication::primaryScreen()) {
+        if (Monitor *monitor = findMonitor(screen->name())) {
+            return monitor;
+        }
+    }
+    if (Monitor *monitor = d->m_model->primaryMonitor()) {
+        return monitor;
+    }
+    for (Monitor *monitor : d->m_model->monitorList()) {
+        if (monitor->canBrightness()) {
+            return monitor;
+        }
+    }
+    return nullptr;
+}
+
+dccV25::DataReply DisplayModule::get(const QVariantMap &param, const QString &caller)
+{
+    Q_UNUSED(caller)
+
+    if (param.contains(QStringLiteral("keys"))) {
+        return { dccV25::DataStatus::Ok,
+                 { { QStringLiteral("keys"), QStringList { QStringLiteral("brightness@<monitor>"),
+                                                           QStringLiteral("monitors") } } },
+                 {} };
+    }
+    if (param.isEmpty()) {
+        return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("empty request") };
+    }
+    if (!m_dataActive) {
+        return { dccV25::DataStatus::NotReady, {}, QStringLiteral("backend not started") };
+    }
+
+    QVariantMap result;
+    for (auto it = param.cbegin(); it != param.cend(); ++it) {
+        const QString &key = it.key();
+        if (key == QStringLiteral("monitors")) {
+            result.insert(key, monitorNames());
+            continue;
+        }
+
+        Monitor *monitor = nullptr;
+        if (key == QStringLiteral("brightness")) {
+            monitor = primaryMonitor();
+        } else if (key.startsWith(QStringLiteral("brightness@"))) {
+            const QString name = key.mid(QStringLiteral("brightness@").size());
+            if (name.isEmpty()) {
+                return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("empty monitor name") };
+            }
+            monitor = findMonitor(name);
+            if (!monitor) {
+                return { dccV25::DataStatus::InvalidArgs, {},
+                         QStringLiteral("unknown monitor: ") + name };
+            }
+        } else {
+            return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("unknown key: ") + key };
+        }
+
+        if (!monitor) {
+            return { dccV25::DataStatus::NotReady, {}, QStringLiteral("monitor data not ready") };
+        }
+        result.insert(key, monitor->canBrightness() ? QVariant(monitor->brightness())
+                                                    : QVariant(QString()));
+    }
+    return { dccV25::DataStatus::Ok, result, {} };
+}
+
+dccV25::DataReply DisplayModule::set(const QVariantMap &param, const QString &caller)
+{
+    Q_UNUSED(caller)
+
+    if (param.isEmpty()) {
+        return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("empty request") };
+    }
+    if (!m_dataActive) {
+        return { dccV25::DataStatus::NotReady, {}, QStringLiteral("backend not started") };
+    }
+
+    QVariantMap result;
+    for (auto it = param.cbegin(); it != param.cend(); ++it) {
+        const QString &key = it.key();
+        if (key == QStringLiteral("keys") || key == QStringLiteral("monitors")) {
+            return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("read-only key: ") + key };
+        }
+
+        Monitor *monitor = nullptr;
+        if (key == QStringLiteral("brightness")) {
+            monitor = primaryMonitor();
+        } else if (key.startsWith(QStringLiteral("brightness@"))) {
+            const QString name = key.mid(QStringLiteral("brightness@").size());
+            if (name.isEmpty()) {
+                return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("empty monitor name") };
+            }
+            monitor = findMonitor(name);
+            if (!monitor) {
+                return { dccV25::DataStatus::InvalidArgs, {},
+                         QStringLiteral("unknown monitor: ") + name };
+            }
+        } else {
+            return { dccV25::DataStatus::InvalidArgs, {}, QStringLiteral("unknown key: ") + key };
+        }
+
+        const QVariant value = it.value();
+        if (value.typeId() != QMetaType::Double && value.typeId() != QMetaType::Float
+                && value.typeId() != QMetaType::Int) {
+            return { dccV25::DataStatus::InvalidArgs, {},
+                     QStringLiteral("brightness must be a number: ") + key };
+        }
+        const double brightness = value.toDouble();
+        if (!qIsFinite(brightness) || brightness < 0.0 || brightness > 1.0) {
+            return { dccV25::DataStatus::InvalidArgs, {},
+                     QStringLiteral("brightness out of range: ") + key };
+        }
+        if (!monitor) {
+            return { dccV25::DataStatus::NotReady, {}, QStringLiteral("monitor data not ready") };
+        }
+        if (!monitor->canBrightness()) {
+            result.insert(key, QStringLiteral("monitor does not support brightness"));
+            continue;
+        }
+
+        Q_D(DisplayModule);
+        d->m_worker->setMonitorBrightness(monitor, brightness);
+        result.insert(key, QString());
+    }
+    return { dccV25::DataStatus::Ok, result, {} };
+}
+
+DCC_FULL_FACTORY_CLASS(DisplayModule)
 
 } // namespace dccV25
 
