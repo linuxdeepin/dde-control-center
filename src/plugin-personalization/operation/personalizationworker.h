@@ -33,6 +33,7 @@ public:
     void refreshTheme();
     void refreshFont();
     bool checkWallpaperLockStatus();
+    QString activeColors() const;
 
 public Q_SLOTS:
     void setDiabledCompactToTitleHeight();
@@ -77,6 +78,7 @@ public Q_SLOTS:
 
 signals:
     void personalizationChanged(const QString &propertyName, const QString &value);
+    void wallpaperListReady();
 
 private Q_SLOTS:
     void FontSizeChanged(const double value) const;
