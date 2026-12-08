@@ -84,6 +84,7 @@ PersonalizationWorker::PersonalizationWorker(PersonalizationModel *model, QObjec
     connect(m_personalizationDBusProxy, &PersonalizationDBusProxy::OnBatteryChanged, m_model, &PersonalizationModel::setOnBattery);
 
     connect(m_wallpaperWorker, &WallpaperProvider::fetchFinish, this, &PersonalizationWorker::updateWallpaperSelected);
+    connect(m_wallpaperWorker, &WallpaperProvider::fetchFinish, this, &PersonalizationWorker::wallpaperListReady);
 
     connect(qApp, &QGuiApplication::screenAdded, this, &PersonalizationWorker::onScreensChanged);
     connect(qApp, &QGuiApplication::screenRemoved, this, &PersonalizationWorker::onScreensChanged);
@@ -511,6 +512,11 @@ void PersonalizationWorker::setMiniEffect(int)
 void PersonalizationWorker::setActiveColor(const QString &hexColor)
 {
     m_personalizationDBusProxy->setQtActiveColor(hexColor);
+}
+
+QString PersonalizationWorker::activeColors() const
+{
+    return m_personalizationDBusProxy->activeColors();
 }
 
 void PersonalizationWorker::setActiveColors(const QString &activeColors)
