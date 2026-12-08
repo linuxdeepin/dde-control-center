@@ -2408,6 +2408,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>Dispositivo de entrada</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation>Redução inteligente de ruído</translation>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3541,6 +3546,17 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>Error</source>
         <translation>Erro</translation>
+    </message>
+</context>
+<context>
+    <name>SoundWorker</name>
+    <message>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation>Falha ao ativar a redução inteligente de ruído. Tente novamente mais tarde.</translation>
+    </message>
+    <message>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation>Falha ao desativar a redução inteligente de ruído. Tente novamente mais tarde.</translation>
     </message>
 </context>
 <context>
