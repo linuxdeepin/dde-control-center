@@ -8,6 +8,7 @@
 #include <QObject>
 #include <QQmlContext>
 #include <QStringList>
+#include <QSet>
 #include <QVector>
 
 #include <atomic>
@@ -54,9 +55,9 @@ private:
 
 private Q_SLOTS:
     void loadPlugin(DccPluginLoader *loader);
-
-private Q_SLOTS:
     void onPluginStatusChanged(DccPluginLoader *loader, uint status);
+    // v2：worker 完成动态库加载后回到主线程，先执行 initialized() 再调度 create
+    void onFactoryReady(DccPluginLoader *loader);
     void onHideModuleChanged(const QSet<QString> &hideModule);
 
 private:
@@ -72,9 +73,9 @@ private:
     QStringList m_pluginsToLoad;
     DccLoadTimer m_loadTimer;
     bool m_navigationFinished = false;
-    // 数据阶段是否已启动。首次由 DccManager::handleNavigationReady() 触发；
-    // 之后用于识别"模块已就绪但数据阶段尚未为它启动"的插件（加载时被判为隐藏、
-    // 随后才变为可见），为其补跑数据阶段。
+    // 数据阶段是否已启动。首次由 checkNavigationFinished() 在发现阶段结束时
+    // 置位并启动；之后用于识别"模块已就绪但数据阶段尚未为它启动"的插件
+    // （加载时被判为隐藏、随后才变为可见），为其补跑数据阶段。
     bool m_dataPhaseStarted = false;
     bool m_allLoadFinished = false;
     bool m_showOnNavigationReady;

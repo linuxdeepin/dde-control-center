@@ -202,6 +202,7 @@ DccManager::~DccManager()
     qCDebug(dccLog()) << "delete dccManger";
     clearData();
     delete m_plugins;
+    m_plugins = nullptr;
     qCDebug(dccLog()) << "delete dccManger end";
 }
 
