@@ -83,6 +83,7 @@ public Q_SLOTS:
 Q_SIGNALS:
     // 模块级变更通知，由 DCC_FULL_FACTORY_CLASS 转发到 DccFactory_v20
     void propertiesChanged(const QVariantMap &properties);
+    void dataReady();
 
 private:
     void startBackend();
