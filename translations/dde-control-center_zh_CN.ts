@@ -2410,6 +2410,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>输入设备</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation>智能降噪</translation>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3543,6 +3548,17 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>Error</source>
         <translation>错误提示</translation>
+    </message>
+</context>
+<context>
+    <name>SoundWorker</name>
+    <message>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
+        <translation>智能降噪开启失败，请稍后重试</translation>
+    </message>
+    <message>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation>智能降噪关闭失败，请稍后重试</translation>
     </message>
 </context>
 <context>
