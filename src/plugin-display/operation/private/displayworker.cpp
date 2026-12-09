@@ -697,15 +697,16 @@ void DisplayWorker::onOutputGroupManagerActive()
 void DisplayWorker::onGroupAdded(const QString &name)
 {
     Q_UNUSED(name)
-    updateOutputGroups();
-    updateTreelandDisplayMode();
+    onOutputGroupsChanged();
 }
 
 void DisplayWorker::onGroupRemoved(const QString &name)
 {
     Q_UNUSED(name)
-    updateOutputGroups();
-    updateTreelandDisplayMode();
+    // The group is already gone from the manager here, so the signature
+    // comparison sees the new layout. A removal that is not followed by a
+    // state/done event still has to discard the controls of the old layout.
+    onOutputGroupsChanged();
 }
 
 void DisplayWorker::onOutputGroupsChanged()
@@ -715,6 +716,43 @@ void DisplayWorker::onOutputGroupsChanged()
     // model the same way.
     updateOutputGroups();
     updateTreelandDisplayMode();
+
+    rebuildControlsForGroupLayout();
+}
+
+bool DisplayWorker::rebuildControlsForGroupLayout()
+{
+    // Entering or leaving copy mode changes which outputs are live: the
+    // picture control of an output that becomes a mirror is reported as
+    // invalid_output and stays inert. Rebuild the controls against the new
+    // output state so brightness keeps working after a mode switch. Only a
+    // real layout change does this, so a repeated event for the same groups
+    // cannot churn the objects.
+    QStringList signature;
+    if (m_outputGroupMgr) {
+        const auto groups = m_outputGroupMgr->groups();
+        for (auto it = groups.cbegin(); it != groups.cend(); ++it) {
+            QStringList entry { it.key(), it.value()->sourceUuid() };
+            entry += it.value()->mirrorUuids();
+            signature << entry.join(QLatin1Char('|'));
+        }
+    }
+    signature.sort();
+    if (signature == m_outputGroupSignature)
+        return false;
+    m_outputGroupSignature = signature;
+
+    const auto controls = m_control_monitors;
+    m_control_monitors.clear();
+    for (auto it(controls.cbegin()); it != controls.cend(); ++it) {
+        if (it.value().control)
+            it.value().control->deleteLater();
+    }
+    // The monitors survive the rebuild, so the brightness they requested
+    // while no control was usable is kept: the recreated control replays it
+    // as soon as the compositor reports the output as live.
+    updateControl();
+    return true;
 }
 
 void DisplayWorker::onUuidHeadMgrActive()
@@ -1083,13 +1121,17 @@ void DisplayWorker::setMonitorBrightness(Monitor *mon, const double brightness)
         gammaConfig->brightness = boundedBrightness;
         gammaEffect->setConfiguration(*gammaConfig);
 #else
-        for (auto it(m_control_monitors.cbegin()); it != m_control_monitors.cend(); ++it) {
-            if (it.key() == mon) {
-                if (it.value().control)
-                    it.value().control->setBrightness(boundedBrightness * 100.0);
-                break;
-            }
+        const auto ctxIt = m_control_monitors.constFind(mon);
+        if (ctxIt == m_control_monitors.cend() || !ctxIt.value().control) {
+            // No usable control right now (uuid not resolved yet, creation
+            // failed, or the compositor declared it inert). Keep the request:
+            // the next control created for this monitor replays it as soon as
+            // the compositor reports the output as live.
+            m_pendingBrightness.insert(mon, boundedBrightness);
+            return;
         }
+        m_pendingBrightness.remove(mon);
+        ctxIt.value().control->setBrightness(boundedBrightness * 100.0);
 #endif
     } else {
         m_displayInter->SetAndSaveBrightness(mon->name(), boundedBrightness).waitForFinished();
@@ -1497,6 +1539,8 @@ void DisplayWorker::clearAllMonitors()
 
     m_pendingMerge = false;
     m_pendingPrimaryName.clear();
+    m_pendingBrightness.clear();
+    m_outputGroupSignature.clear();
 
     // The uuid mappings are keyed by the head pointers we just dropped, and
     // pointers get recycled across compositor restarts. The manager clears
@@ -1536,6 +1580,8 @@ void DisplayWorker::wlMonitorRemoved(WQt::OutputHead *head)
     const auto controlContext = m_control_monitors.take(monitor);
     if (controlContext.control)
         controlContext.control->deleteLater();
+    // The monitor is gone: drop the brightness it was still waiting for.
+    m_pendingBrightness.remove(monitor);
 
     monitor->deleteLater();
 }
@@ -1575,32 +1621,76 @@ void DisplayWorker::updateControl()
         return;
 
     for (auto monIt(m_wl_monitors.cbegin()); monIt != m_wl_monitors.cend(); ++monIt) {
+        Monitor *monitor = monIt.key();
         auto *head = monIt.value()->get();
         QString uuid = m_uuidHeadMgr ? m_uuidHeadMgr->uuidForHead(head) : QString();
         if (uuid.isEmpty())
             continue;
 
-        if (!m_control_monitors.contains(monIt.key())) {
+        if (!m_control_monitors.contains(monitor)) {
             auto *control = m_treelandOutputMgr->getPictureControl(uuid);
-            if (control) {
-                Monitor *monitor = monIt.key();
-                connect(control, &WQt::ColorControl::brightnessChanged, this, [this, control](double brightness) {
-                    onBrightnessChanged(control, brightness);
-                });
-                connect(control, &WQt::ColorControl::colorTemperatureChanged, this, [this](uint32_t temperature) {
-                    m_model->setColorTemperature(toColorTempPos(temperature));
-                });
-                connect(control, &WQt::ColorControl::result, this, [this, monitor](uint32_t result) {
-                    if (result == 3) { // invalid_output — terminal state
-                        auto ctx = m_control_monitors.take(monitor);
-                        if (ctx.control)
-                            ctx.control->deleteLater();
+            if (!control)
+                continue;
+
+            connect(control, &WQt::ColorControl::brightnessChanged, this, [this, monitor, control](double brightness) {
+                // The protocol sends the current brightness right after the
+                // object is created for a live enabled output, so this event
+                // doubles as the readiness notification.
+                markControlReady(monitor, control);
+                onBrightnessChanged(control, brightness);
+            });
+            connect(control, &WQt::ColorControl::colorTemperatureChanged, this, [this, monitor, control](uint32_t temperature) {
+                markControlReady(monitor, control);
+                m_model->setColorTemperature(toColorTempPos(temperature));
+            });
+            connect(control, &WQt::ColorControl::result, this, [this, monitor, control](uint32_t result) {
+                switch (result) {
+                case TREELAND_OUTPUT_PICTURE_CONTROL_V2_COMMIT_RESULT_SUCCESS:
+                    markControlReady(monitor, control);
+                    break;
+                case TREELAND_OUTPUT_PICTURE_CONTROL_V2_COMMIT_RESULT_INVALID_OUTPUT: {
+                    // invalid_output is terminal for this object: the uuid no
+                    // longer identifies a live enabled output (it happens when
+                    // the control was created while the output was a mirror in
+                    // copy mode). Destroy it; the group/head events are what
+                    // create a new one once the output is live again.
+                    const auto ctxIt = m_control_monitors.constFind(monitor);
+                    if (ctxIt != m_control_monitors.cend() && ctxIt.value().control == control) {
+                        m_control_monitors.erase(ctxIt);
+                        control->deleteLater();
                     }
-                });
-                m_control_monitors.insert(monIt.key(), { control });
-            }
+                    break;
+                }
+                case TREELAND_OUTPUT_PICTURE_CONTROL_V2_COMMIT_RESULT_FAILED:
+                case TREELAND_OUTPUT_PICTURE_CONTROL_V2_COMMIT_RESULT_UNSUPPORTED:
+                    // The object stays valid; the settings were just not
+                    // applied. Nothing to recover here.
+                    break;
+                }
+            });
+            m_control_monitors.insert(monitor, { control });
         }
     }
+}
+
+void DisplayWorker::markControlReady(Monitor *monitor, WQt::ColorControl *control)
+{
+    if (!monitor || !control)
+        return;
+    // Only the registered object counts: a control replaced by a layout
+    // rebuild may still deliver a queued event.
+    const auto ctxIt = m_control_monitors.constFind(monitor);
+    if (ctxIt == m_control_monitors.cend() || ctxIt.value().control != control)
+        return;
+
+    // The output answered on a live object, so it is usable: replay the
+    // brightness that was requested while no control was available.
+    const auto pendingIt = m_pendingBrightness.constFind(monitor);
+    if (pendingIt == m_pendingBrightness.cend())
+        return;
+    const double pending = pendingIt.value();
+    m_pendingBrightness.erase(pendingIt);
+    control->setBrightness(pending * 100.0);
 }
 
 void DisplayWorker::onUuidChanged()
