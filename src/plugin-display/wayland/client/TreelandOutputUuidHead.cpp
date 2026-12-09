@@ -49,6 +49,9 @@ WQt::TreelandOutputUuidHead::TreelandOutputUuidHead(QObject *parent)
 
 WQt::TreelandOutputUuidHead::~TreelandOutputUuidHead()
 {
+    qDeleteAll(m_uuidObjects);
+    m_uuidObjects.clear();
+
     if (isInitialized())
         QtWayland::treeland_output_uuid_head_manager_v1::destroy();
 }
@@ -105,10 +108,25 @@ void WQt::TreelandOutputUuidHead::removeHead(struct zwlr_output_head_v1 *head)
     }
 }
 
+void WQt::TreelandOutputUuidHead::reset()
+{
+    // Every mapping points at a head the caller no longer tracks (compositor
+    // restart, or the owner discarding its heads). Drop them all so a later
+    // request starts from a clean slate instead of matching a stale head
+    // against a fresh one that happens to reuse the pointer.
+    qDeleteAll(m_uuidObjects);
+    m_uuidObjects.clear();
+    m_headToUuid.clear();
+    m_uuidToHead.clear();
+    m_pendingHeads.clear();
+}
+
 void WQt::TreelandOutputUuidHead::onActiveChanged()
 {
-    if (!isActive())
+    if (!isActive()) {
+        reset();
         return;
+    }
 
     // Retry all heads that were requested while the extension was inactive.
     auto pending = m_pendingHeads;
