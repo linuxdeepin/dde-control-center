@@ -148,11 +148,11 @@
     </message>
     <message>
         <source>I have read and agree to the</source>
-        <translation>Li e concordo com a</translation>
+        <translation>Li e concordo com o</translation>
     </message>
     <message>
         <source>Disclaimer</source>
-        <translation>Isenção de responsabilidade</translation>
+        <translation>Aviso legal</translation>
     </message>
     <message>
         <source>Next</source>
@@ -221,11 +221,11 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>I have read and agree to the</source>
-        <translation>Li e concordo com a</translation>
+        <translation>Li e concordo com o</translation>
     </message>
     <message>
         <source>Disclaimer</source>
-        <translation>Isenção de responsabilidade</translation>
+        <translation>Aviso legal</translation>
     </message>
     <message>
         <source>Next</source>
@@ -252,7 +252,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>I have read and agree to the</source>
-        <translation>Li e concordo com a</translation>
+        <translation>Li e concordo com o</translation>
     </message>
     <message>
         <source>Disclaimer</source>
@@ -1001,7 +1001,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>The Disclaimer of Developer Mode</source>
-        <translation>Isenção de responsabilidade do modo de desenvolvedor</translation>
+        <translation>Aviso legal do modo de desenvolvedor</translation>
     </message>
     <message>
         <source>Agree and Request Root Access</source>
