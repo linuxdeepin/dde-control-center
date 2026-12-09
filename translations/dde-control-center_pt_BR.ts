@@ -4343,7 +4343,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Fingerprint added</source>
-        <translation>Impressão digital adicionada</translation>
+        <translation>A Impressão digital foi cadastrada</translation>
     </message>
 </context>
 <context>
