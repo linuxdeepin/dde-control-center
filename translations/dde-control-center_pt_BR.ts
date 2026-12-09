@@ -183,10 +183,10 @@
 To ensure successful entry:
 1. Keep your facial features clearly visible and do not cover them (hats, sunglasses, masks, etc.).
 2. Ensure sufficient lighting and avoid direct sunlight.</source>
-        <translation>O reconhecimento facial não possui detecção de vivacidade, e o método de verificação pode apresentar riscos.
-Para garantir o acesso:
-1. Mantenha o rosto visível e não o cubra (chapéus, óculos escuros, máscaras e etc.).
-2. Garanta boa iluminação e evite luz solar direta.</translation>
+        <translation>O reconhecimento facial não oferece detecção de vivacidade, e esse método de autenticação pode apresentar riscos.
+Para garantir o reconhecimento:
+1. Mantenha o rosto totalmente visível, sem cobri-lo com acessórios (chapéus, óculos escuros, máscaras e etc.).
+2. Certifique-se de que o ambiente esteja bem iluminado e evite a luz solar direta.</translation>
     </message>
     <message>
         <source>&quot;Biometric authentication&quot; is a function for user identity authentication provided by UnionTech Software Technology Co., Ltd. Through &quot;biometric authentication&quot;, the biometric data collected will be compared with that stored in the device, and the user identity will be verified based on the comparison result.
