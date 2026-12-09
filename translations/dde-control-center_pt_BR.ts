@@ -707,7 +707,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Scan failed</source>
-        <translation>A leitura falhou</translation>
+        <translation>A leitura da impressão digital falhou</translation>
     </message>
     <message>
         <source>The fingerprint already exists</source>
@@ -723,7 +723,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Scan suspended</source>
-        <translation>Leitura suspensa</translation>
+        <translation>Leitura interrompida</translation>
     </message>
     <message>
         <source>Cannot recognize</source>
