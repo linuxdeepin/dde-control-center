@@ -318,7 +318,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Up to 5 facial data can be entered</source>
-        <translation>É possível cadastrar até 5 dados faciais</translation>
+        <translation>É possível cadastrar até 5 rostos</translation>
     </message>
     <message>
         <source>Fingerprint</source>
@@ -354,7 +354,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Add a new %1 ...</source>
-        <translation>Adicionar um novo %1 ...</translation>
+        <translation>Adicionar um(a) novo(a) %1...</translation>
     </message>
 </context>
 <context>
