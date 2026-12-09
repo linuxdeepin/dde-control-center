@@ -13,6 +13,7 @@
 #include <QMap>
 #include <QObject>
 #include <QPointer>
+#include <QStringList>
 #include <QTimer>
 
 #define GAMMA_SUPPORT false
@@ -132,6 +133,15 @@ private:
     void screenRemoved(QScreen *screen);
 
     void updateControl();
+    // Marks a control as usable once the compositor reports a live value on
+    // it, and replays the brightness that was requested while no control was
+    // available. No polling: the protocol sends the current brightness and
+    // color temperature right after creating an object for a live output, so
+    // those events are the readiness notification.
+    void markControlReady(Monitor *monitor, WQt::ColorControl *control);
+    // Rebuilds the controls when the output-group layout changed. Returns
+    // true when a rebuild was performed.
+    bool rebuildControlsForGroupLayout();
     void updatePrimaryOutput();
     void updateTreelandDisplayMode();
     bool createMergeGroup();
@@ -172,6 +182,12 @@ private:
     QMap<Monitor *, ColorControlContext> m_control_monitors;
     QString m_pendingPrimaryName;
     bool m_pendingMerge = false;
+    // Brightness requested while the monitor had no usable control; replayed
+    // as soon as the compositor reports the output as live.
+    QHash<Monitor *, double> m_pendingBrightness;
+    // Last observed output-group layout (group name/source/mirrors), used to
+    // rebuild controls only when copy mode actually changes something.
+    QStringList m_outputGroupSignature;
 #if GAMMA_SUPPORT
     QMap<Monitor *, DFL::GammaEffects *> *m_wl_gammaEffects;
     QMap<Monitor *, DFL::GammaEffectsConfig *> *m_wl_gammaConfig;
