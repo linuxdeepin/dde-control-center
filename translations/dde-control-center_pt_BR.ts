@@ -217,7 +217,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Place the finger to be entered into the fingerprint sensor and move it from bottom to top. After completing the action, please lift your finger.</source>
-        <translation>Coloque o dedo que será usado no sensor de impressão digital e mova-o de baixo para cima. Após concluir a ação, levante o dedo.</translation>
+        <translation>Posicione o dedo a ser cadastrado sobre o leitor de digitais e mova-o conforme as orientações.</translation>
     </message>
     <message>
         <source>I have read and agree to the</source>
