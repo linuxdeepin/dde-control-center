@@ -303,14 +303,14 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     <name>Authentication</name>
     <message>
         <source>Biometric Authentication</source>
-        <translation>Autenticação biométrica</translation>
+        <translation>Autenticação por biometria</translation>
     </message>
 </context>
 <context>
     <name>AuthenticationMain</name>
     <message>
         <source>Biometric Authentication</source>
-        <translation>Autenticação biométrica</translation>
+        <translation>Autenticação por biometria</translation>
     </message>
     <message>
         <source>Face</source>
