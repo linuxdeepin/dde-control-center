@@ -13,6 +13,7 @@
 #include <QMap>
 #include <QObject>
 #include <QPointer>
+#include <QStringList>
 #include <QTimer>
 
 #define GAMMA_SUPPORT false
@@ -132,6 +133,18 @@ private:
     void screenRemoved(QScreen *screen);
 
     void updateControl();
+    // Marks a control as usable once the compositor reports a live value on
+    // it. The caller has already folded the reported value into the model, so
+    // only the requests deferred while the control was unusable are replayed.
+    // No polling: the protocol sends the current brightness and color
+    // temperature right after creating an object for a live output, so those
+    // events are the readiness notification.
+    void markControlReady(Monitor *monitor, WQt::ColorControl *control);
+    // Rebuilds the controls when the output-group layout changed. Returns
+    // true when a rebuild was performed.
+    bool rebuildControlsForGroupLayout();
+    // Applies to ready controls, defers for the rest.
+    void applyColorTemperature(uint temp);
     void updatePrimaryOutput();
     void updateTreelandDisplayMode();
     bool createMergeGroup();
@@ -153,6 +166,13 @@ private:
     struct ColorControlContext
     {
         WQt::ColorControl *control = nullptr;
+        // False until the compositor reports a live value on this object.
+        // get_picture_control() for a uuid that does not identify a live
+        // enabled output still returns an object, but it has no server-side
+        // resource: committing a value on it asserts inside the compositor.
+        bool ready = false;
+        // Drop the pre-request value reported after a deferred replay.
+        bool ignoreNextColorTemperature = false;
     };
 
     DisplayModel *m_model;
@@ -172,6 +192,17 @@ private:
     QMap<Monitor *, ColorControlContext> m_control_monitors;
     QString m_pendingPrimaryName;
     bool m_pendingMerge = false;
+    // Brightness requested while the monitor had no usable control; replayed
+    // as soon as the compositor reports the output as live.
+    QHash<Monitor *, double> m_pendingBrightness;
+    // Color temperature requested while the monitor had no usable control.
+    // Unlike brightness there is no "current value" to echo: the model is
+    // seeded from the compositor and can be uninitialized, so only a request
+    // the user actually made is replayed.
+    QHash<Monitor *, uint> m_pendingColorTemperature;
+    // Last observed output-group layout (group name/source/mirrors), used to
+    // rebuild controls only when copy mode actually changes something.
+    QStringList m_outputGroupSignature;
 #if GAMMA_SUPPORT
     QMap<Monitor *, DFL::GammaEffects *> *m_wl_gammaEffects;
     QMap<Monitor *, DFL::GammaEffectsConfig *> *m_wl_gammaConfig;

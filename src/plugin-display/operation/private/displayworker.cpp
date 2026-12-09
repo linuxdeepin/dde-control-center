@@ -697,15 +697,16 @@ void DisplayWorker::onOutputGroupManagerActive()
 void DisplayWorker::onGroupAdded(const QString &name)
 {
     Q_UNUSED(name)
-    updateOutputGroups();
-    updateTreelandDisplayMode();
+    onOutputGroupsChanged();
 }
 
 void DisplayWorker::onGroupRemoved(const QString &name)
 {
     Q_UNUSED(name)
-    updateOutputGroups();
-    updateTreelandDisplayMode();
+    // The group is already gone from the manager here, so the signature
+    // comparison sees the new layout. A removal that is not followed by a
+    // state/done event still has to discard the controls of the old layout.
+    onOutputGroupsChanged();
 }
 
 void DisplayWorker::onOutputGroupsChanged()
@@ -715,6 +716,43 @@ void DisplayWorker::onOutputGroupsChanged()
     // model the same way.
     updateOutputGroups();
     updateTreelandDisplayMode();
+
+    rebuildControlsForGroupLayout();
+}
+
+bool DisplayWorker::rebuildControlsForGroupLayout()
+{
+    // Entering or leaving copy mode changes which outputs are live: the
+    // picture control of an output that becomes a mirror is reported as
+    // invalid_output and stays inert. Rebuild the controls against the new
+    // output state so brightness keeps working after a mode switch. Only a
+    // real layout change does this, so a repeated event for the same groups
+    // cannot churn the objects.
+    QStringList signature;
+    if (m_outputGroupMgr) {
+        const auto groups = m_outputGroupMgr->groups();
+        for (auto it = groups.cbegin(); it != groups.cend(); ++it) {
+            QStringList entry { it.key(), it.value()->sourceUuid() };
+            entry += it.value()->mirrorUuids();
+            signature << entry.join(QLatin1Char('|'));
+        }
+    }
+    signature.sort();
+    if (signature == m_outputGroupSignature)
+        return false;
+    m_outputGroupSignature = signature;
+
+    const auto controls = m_control_monitors;
+    m_control_monitors.clear();
+    for (auto it(controls.cbegin()); it != controls.cend(); ++it) {
+        if (it.value().control)
+            it.value().control->deleteLater();
+    }
+    // The monitors survive the rebuild, so the brightness they requested
+    // while no control was usable is kept: the recreated control replays it
+    // as soon as the compositor reports the output as live.
+    updateControl();
+    return true;
 }
 
 void DisplayWorker::onUuidHeadMgrActive()
@@ -723,7 +761,12 @@ void DisplayWorker::onUuidHeadMgrActive()
         return;
 
     // Retry uuid requests for all known heads now that the extension is active.
-    for (auto *head : m_outputMgr->heads())
+    // This may run before the output manager delivered its heads, in which case
+    // the list is empty and the later head events must request the uuids.
+    if (!m_outputMgr)
+        return;
+    const auto heads = m_outputMgr->heads();
+    for (auto *head : heads)
         m_uuidHeadMgr->requestUuid(head->get());
 }
 
@@ -955,11 +998,8 @@ void DisplayWorker::applyChanges()
 void DisplayWorker::setColorTemperatureEnabled(bool enabled)
 {
     if (WQt::Utils::isTreeland()) {
-        uint32_t temp = enabled ? toColorTemp(m_model->colorTemperature()) : toColorTemp(m_defaultMode);
-        for (auto it(m_control_monitors.cbegin()); it != m_control_monitors.cend(); ++it) {
-            if (it.value().control)
-                it.value().control->setColorTemperature(temp);
-        }
+        const uint32_t temp = enabled ? toColorTemp(m_model->colorTemperature()) : toColorTemp(m_defaultMode);
+        applyColorTemperature(temp);
     } else {
         m_displayInter->setColorTemperatureEnabled(enabled);
     }
@@ -968,14 +1008,23 @@ void DisplayWorker::setColorTemperatureEnabled(bool enabled)
 void DisplayWorker::setColorTemperature(int pos)
 {
     if (WQt::Utils::isTreeland()) {
-        uint32_t temp = toColorTemp(pos);
-        for (auto it(m_control_monitors.cbegin()); it != m_control_monitors.cend(); ++it) {
-            if (it.value().control) {
-                it.value().control->setColorTemperature(temp);
-            }
-        }
+        applyColorTemperature(toColorTemp(pos));
     } else {
         m_displayInter->SetColorTemperature(toColorTemp(pos)).waitForFinished();
+    }
+}
+
+void DisplayWorker::applyColorTemperature(uint temp)
+{
+    // Monitors without a ready control are remembered for replay.
+    for (auto *monitor : m_wl_monitors.keys()) {
+        const auto ctxIt = m_control_monitors.constFind(monitor);
+        if (ctxIt != m_control_monitors.cend() && ctxIt.value().control && ctxIt.value().ready) {
+            ctxIt.value().control->setColorTemperature(temp);
+            m_pendingColorTemperature.remove(monitor);
+        } else {
+            m_pendingColorTemperature.insert(monitor, temp);
+        }
     }
 }
 
@@ -1083,13 +1132,18 @@ void DisplayWorker::setMonitorBrightness(Monitor *mon, const double brightness)
         gammaConfig->brightness = boundedBrightness;
         gammaEffect->setConfiguration(*gammaConfig);
 #else
-        for (auto it(m_control_monitors.cbegin()); it != m_control_monitors.cend(); ++it) {
-            if (it.key() == mon) {
-                if (it.value().control)
-                    it.value().control->setBrightness(boundedBrightness * 100.0);
-                break;
-            }
+        const auto ctxIt = m_control_monitors.constFind(mon);
+        if (ctxIt == m_control_monitors.cend() || !ctxIt.value().control || !ctxIt.value().ready) {
+            // No usable control right now (uuid not resolved yet, creation
+            // failed, or the compositor has not confirmed the output is live).
+            // Keep the request: it is replayed once the control reports ready.
+            // Committing on an object that never reported a live value would
+            // make the compositor assert: it has no server-side resource.
+            m_pendingBrightness.insert(mon, boundedBrightness);
+            return;
         }
+        m_pendingBrightness.remove(mon);
+        ctxIt.value().control->setBrightness(boundedBrightness * 100.0);
 #endif
     } else {
         m_displayInter->SetAndSaveBrightness(mon->name(), boundedBrightness).waitForFinished();
@@ -1387,6 +1441,10 @@ void DisplayWorker::wlMonitorAdded(WQt::OutputHead *head)
         case WQt::OutputHead::Enabled:
             mon->setMonitorEnable(head->property(WQt::OutputHead::Enabled).toBool());
             updateTreelandDisplayMode();
+            // Re-enabling may outlive a terminal invalid_output control.
+            if (mon->enable()) {
+                updateControl();
+            }
             break;
         case WQt::OutputHead::Make:
             mon->setManufacturer(head->property(WQt::OutputHead::Make).toString());
@@ -1497,6 +1555,18 @@ void DisplayWorker::clearAllMonitors()
 
     m_pendingMerge = false;
     m_pendingPrimaryName.clear();
+    m_pendingBrightness.clear();
+    m_pendingColorTemperature.clear();
+    m_outputGroupSignature.clear();
+
+    // The QScreen→wl_output cache and the thumbnail waiters are keyed by
+    // objects the compositor just invalidated. Qt may reuse a QScreen for a
+    // fresh output after the restart, so keeping entries here would pair a new
+    // screen with a dead wl_output proxy. The thumbnail list holds QPointers
+    // that are already nulled by the monitor removals above; drop the entries
+    // so a later request starts a new generation.
+    m_screen_outputs.clear();
+    m_videoWallpaperMonitors.clear();
 
     // The uuid mappings are keyed by the head pointers we just dropped, and
     // pointers get recycled across compositor restarts. The manager clears
@@ -1536,8 +1606,17 @@ void DisplayWorker::wlMonitorRemoved(WQt::OutputHead *head)
     const auto controlContext = m_control_monitors.take(monitor);
     if (controlContext.control)
         controlContext.control->deleteLater();
+    // The monitor is gone: drop the requests it was still waiting for. The
+    // pending maps are keyed by Monitor*, so leaving an entry behind would
+    // never be replayed and would only leak.
+    m_pendingBrightness.remove(monitor);
+    m_pendingColorTemperature.remove(monitor);
 
     monitor->deleteLater();
+
+    // The head may have been a group source or mirror.
+    updateOutputGroups();
+    updateTreelandDisplayMode();
 }
 
 void DisplayWorker::screenAdded(QScreen *screen)
@@ -1575,32 +1654,112 @@ void DisplayWorker::updateControl()
         return;
 
     for (auto monIt(m_wl_monitors.cbegin()); monIt != m_wl_monitors.cend(); ++monIt) {
+        Monitor *monitor = monIt.key();
         auto *head = monIt.value()->get();
         QString uuid = m_uuidHeadMgr ? m_uuidHeadMgr->uuidForHead(head) : QString();
         if (uuid.isEmpty())
             continue;
 
-        if (!m_control_monitors.contains(monIt.key())) {
+        if (!m_control_monitors.contains(monitor)) {
             auto *control = m_treelandOutputMgr->getPictureControl(uuid);
-            if (control) {
-                Monitor *monitor = monIt.key();
-                connect(control, &WQt::ColorControl::brightnessChanged, this, [this, control](double brightness) {
-                    onBrightnessChanged(control, brightness);
-                });
-                connect(control, &WQt::ColorControl::colorTemperatureChanged, this, [this](uint32_t temperature) {
-                    m_model->setColorTemperature(toColorTempPos(temperature));
-                });
-                connect(control, &WQt::ColorControl::result, this, [this, monitor](uint32_t result) {
-                    if (result == 3) { // invalid_output — terminal state
-                        auto ctx = m_control_monitors.take(monitor);
-                        if (ctx.control)
-                            ctx.control->deleteLater();
+            if (!control)
+                continue;
+
+            connect(control, &WQt::ColorControl::brightnessChanged, this, [this, monitor, control](double brightness) {
+                // Fold the reported value into the model first, then mark the
+                // control ready so a replay never runs on a stale model.
+                onBrightnessChanged(control, brightness);
+                markControlReady(monitor, control);
+            });
+            connect(control, &WQt::ColorControl::colorTemperatureChanged, this, [this, monitor, control](uint32_t temperature) {
+                // Ignore queued events from a replaced control.
+                const auto ctxIt = m_control_monitors.find(monitor);
+                if (ctxIt == m_control_monitors.end() || ctxIt.value().control != control) {
+                    return;
+                }
+                if (ctxIt.value().ignoreNextColorTemperature) {
+                    // Pre-request value; a newer request is already in flight.
+                    ctxIt.value().ignoreNextColorTemperature = false;
+                    markControlReady(monitor, control);
+                    return;
+                }
+                // This event carries the output's authoritative color
+                // temperature, so update the model before declaring the
+                // control ready and do not replay the model back onto it.
+                m_model->setColorTemperature(toColorTempPos(temperature));
+                markControlReady(monitor, control);
+            });
+            connect(control, &WQt::ColorControl::result, this, [this, monitor, control](uint32_t result) {
+                switch (result) {
+                case TREELAND_OUTPUT_PICTURE_CONTROL_V2_COMMIT_RESULT_SUCCESS:
+                    markControlReady(monitor, control);
+                    break;
+                case TREELAND_OUTPUT_PICTURE_CONTROL_V2_COMMIT_RESULT_INVALID_OUTPUT: {
+                    // invalid_output is terminal for this object: the uuid no
+                    // longer identifies a live enabled output (it happens when
+                    // the control was created while the output was a mirror in
+                    // copy mode). Destroy it; the group/head events are what
+                    // create a new one once the output is live again.
+                    const auto ctxIt = m_control_monitors.constFind(monitor);
+                    if (ctxIt != m_control_monitors.cend() && ctxIt.value().control == control) {
+                        m_control_monitors.erase(ctxIt);
+                        control->deleteLater();
                     }
-                });
-                m_control_monitors.insert(monIt.key(), { control });
-            }
+                    break;
+                }
+                case TREELAND_OUTPUT_PICTURE_CONTROL_V2_COMMIT_RESULT_FAILED:
+                case TREELAND_OUTPUT_PICTURE_CONTROL_V2_COMMIT_RESULT_UNSUPPORTED:
+                    // The object stays valid but the value was not applied.
+                    qCWarning(DdcDisplayWorker) << "commit rejected for" << monitor->name()
+                                                << "kind"
+                                                << (result == TREELAND_OUTPUT_PICTURE_CONTROL_V2_COMMIT_RESULT_FAILED
+                                                            ? "failed"
+                                                            : "unsupported");
+                    break;
+                }
+            });
+            m_control_monitors.insert(monitor, { control });
         }
     }
+}
+
+void DisplayWorker::markControlReady(Monitor *monitor, WQt::ColorControl *control)
+{
+    if (!monitor || !control)
+        return;
+    // Only the registered object counts: a control replaced by a layout
+    // rebuild may still deliver a queued event.
+    const auto ctxIt = m_control_monitors.find(monitor);
+    if (ctxIt == m_control_monitors.end() || ctxIt.value().control != control)
+        return;
+
+    // A live event on the object means the compositor has it bound to an
+    // enabled output, so committing values on it is safe from now on.
+    if (ctxIt.value().ready)
+        return;
+    ctxIt.value().ready = true;
+
+    // Replay only what the user actually asked for while no control was
+    // usable. The model value is not echoed back: it is seeded from the
+    // compositor and can still be uninitialized (0) at this point.
+    const auto tempIt = m_pendingColorTemperature.constFind(monitor);
+    if (tempIt != m_pendingColorTemperature.cend()) {
+        const uint temp = tempIt.value();
+        m_pendingColorTemperature.erase(tempIt);
+        // Drop the pre-request value the compositor may still deliver.
+        ctxIt.value().ignoreNextColorTemperature = true;
+        control->setColorTemperature(temp);
+    }
+
+    // Brightness coming from the event is the compositor's current value, but
+    // a brightness the user requested while the control was unusable still
+    // has to be pushed.
+    const auto pendingIt = m_pendingBrightness.constFind(monitor);
+    if (pendingIt == m_pendingBrightness.cend())
+        return;
+    const double pending = pendingIt.value();
+    m_pendingBrightness.erase(pendingIt);
+    control->setBrightness(pending * 100.0);
 }
 
 void DisplayWorker::onUuidChanged()
@@ -1614,8 +1773,27 @@ void DisplayWorker::onUuidChanged()
 
     // A merge request was deferred because some uuid had not arrived yet;
     // retry it now that a new uuid has been received.
-    if (m_pendingMerge && createMergeGroup())
+    bool merged = false;
+    if (m_pendingMerge && createMergeGroup()) {
         m_pendingMerge = false;
+        merged = true;
+    }
+
+    if (merged)
+        return;
+
+    // Groups arrive before their uuids, so the group state could not be folded
+    // into monitor names and the mode could not be resolved when it was
+    // received. Recompute both now that one more uuid is known: the display
+    // mode depends on the group source resolving to a live monitor.
+    updateOutputGroups();
+    updateTreelandDisplayMode();
+
+    // A compositor restart drops every control object while the group layout
+    // stays identical, so the signature check below cannot notice it. Recreate
+    // unconditionally: updateControl() skips monitors that already have one.
+    updateControl();
+    rebuildControlsForGroupLayout();
 }
 
 QString DisplayWorker::uuidToMonitorName(const QString &uuid) const
