@@ -64,6 +64,12 @@ public:
     // Removes a head from the mappings (e.g. when the head is finished).
     void removeHead(struct zwlr_output_head_v1 *head);
 
+    // Drops every head↔uuid mapping and pending request. Called when the
+    // compositor goes away (the mappings point at dead heads) and when the
+    // owner discards the heads it knows about, so a later request starts from
+    // a clean slate instead of reusing an identity for a recycled head pointer.
+    void reset();
+
 Q_SIGNALS:
     void activeChanged();
     void uuidChanged(struct zwlr_output_head_v1 *head, const QString &uuid);

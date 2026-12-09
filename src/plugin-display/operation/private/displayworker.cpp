@@ -149,6 +149,13 @@ void DisplayWorker::initTreeland()
 
     m_outputGroupMgr = new WQt::OutputGroupManager(this);
     connect(m_outputGroupMgr, &WQt::OutputGroupManager::activeChanged, this, &DisplayWorker::onOutputGroupManagerActive);
+    // Push-based model: bind triggers group_added/groups_done automatically,
+    // no polling or getVirtualOutputList() needed. Bound once here rather than
+    // on activeChanged so a compositor reconnect cannot duplicate handlers.
+    connect(m_outputGroupMgr, &WQt::OutputGroupManager::groupAdded, this, &DisplayWorker::onGroupAdded, Qt::UniqueConnection);
+    connect(m_outputGroupMgr, &WQt::OutputGroupManager::groupsDone, this, &DisplayWorker::onOutputGroupsChanged);
+    connect(m_outputGroupMgr, &WQt::OutputGroupManager::groupRemoved, this, &DisplayWorker::onGroupRemoved, Qt::UniqueConnection);
+    connect(m_outputGroupMgr, &WQt::OutputGroupManager::groupStateChanged, this, &DisplayWorker::onOutputGroupsChanged);
 
     m_wallpaperMgr = new WQt::WallpaperManager(this);
     connect(m_wallpaperMgr, &WQt::WallpaperManager::activeChanged, this, &DisplayWorker::onWallpaperManagerActive);
@@ -487,6 +494,16 @@ void DisplayWorker::updateOutputGroups()
     if (!m_outputGroupMgr)
         return;
 
+    // Groups are published even while their uuids are unresolved: the names
+    // are filled in by the later update triggered from onUuidChanged. With no
+    // monitors tracked at all the group manager outlived the
+    // output-management global, so there is nothing to fold and the model must
+    // not keep a merged entry.
+    if (m_wl_monitors.isEmpty()) {
+        m_model->setVirtualOutput({});
+        return;
+    }
+
     const auto groups = m_outputGroupMgr->groups();
     QMap<QString, QStringList> virtualOutputMap;
     for (auto it = groups.cbegin(); it != groups.cend(); ++it) {
@@ -556,13 +573,18 @@ bool DisplayWorker::createMergeGroup()
 void DisplayWorker::updateTreelandDisplayMode()
 {
     if (m_outputGroupMgr) {
-        // Copy mode is engaged whenever a group holds at least two screens:
-        // a source plus one or more mirrors.
+        // Copy mode is engaged whenever a group folds at least two outputs: a
+        // source plus one or more mirrors. The group must still have a live
+        // source, otherwise the screens behind it are gone and the UI would
+        // stay in merge mode with nothing to merge (e.g. the group manager
+        // outliving the output-management global). Mirrors are counted from
+        // the group state rather than resolved back to monitors: in copy mode
+        // the compositor may stop exposing the mirrored outputs.
         const auto groups = m_outputGroupMgr->groups();
         for (auto *group : groups) {
             const int screenCount = group->mirrorUuids().size()
                 + (group->sourceUuid().isEmpty() ? 0 : 1);
-            if (screenCount >= 2) {
+            if (screenCount >= 2 && !uuidToMonitorName(group->sourceUuid()).isEmpty()) {
                 m_model->setDisplayMode(MERGE_MODE);
                 return;
             }
@@ -625,7 +647,13 @@ void DisplayWorker::onGetScreenScalesFinished(QDBusPendingCallWatcher *w)
 void DisplayWorker::onOutputManagerActive()
 {
     if (!m_outputMgr || !m_outputMgr->isActive()) {
-        qCCritical(DdcDisplayWorker) << "Unable to start the output manager";
+        // The wlr-output-management global just went inactive (compositor
+        // crash / restart). OutputManager has already destroyed its own heads
+        // without emitting finished, so the m_wl_monitors values are dangling
+        // pointers. Drop our per-monitor state too: a reconnect rebuilds the
+        // list from scratch instead of duplicating the stale screens.
+        qCCritical(DdcDisplayWorker) << "Unable to start the output manager, clearing stale monitors";
+        clearAllMonitors();
         return;
     }
 
@@ -657,32 +685,13 @@ void DisplayWorker::onOutputGroupManagerActive()
         return;
     }
 
-    // Push-based model: bind triggers group_added/groups_done automatically,
-    // no polling or getVirtualOutputList() needed.
-    connect(m_outputGroupMgr,
-            &WQt::OutputGroupManager::groupAdded,
-            this,
-            &DisplayWorker::onGroupAdded,
-            Qt::UniqueConnection);
-    connect(m_outputGroupMgr,
-            &WQt::OutputGroupManager::groupsDone,
-            this,
-            [this]() {
-                updateOutputGroups();
-                updateTreelandDisplayMode();
-            });
-    connect(m_outputGroupMgr,
-            &WQt::OutputGroupManager::groupRemoved,
-            this,
-            &DisplayWorker::onGroupRemoved,
-            Qt::UniqueConnection);
-    connect(m_outputGroupMgr,
-            &WQt::OutputGroupManager::groupStateChanged,
-            this,
-            [this]() {
-                updateOutputGroups();
-                updateTreelandDisplayMode();
-            });
+    // The signal plumbing lives in initTreeland(): binding it here would stack
+    // a new lambda on every compositor reconnect (lambdas cannot be unique
+    // connections) and rebuild the mirror groups several times per batch.
+    if (m_outputGroupMgr->groups().isEmpty()) {
+        updateOutputGroups();
+    }
+    updateTreelandDisplayMode();
 }
 
 void DisplayWorker::onGroupAdded(const QString &name)
@@ -695,6 +704,15 @@ void DisplayWorker::onGroupAdded(const QString &name)
 void DisplayWorker::onGroupRemoved(const QString &name)
 {
     Q_UNUSED(name)
+    updateOutputGroups();
+    updateTreelandDisplayMode();
+}
+
+void DisplayWorker::onOutputGroupsChanged()
+{
+    // groupsDone carries no payload and groupStateChanged's arguments are
+    // already folded into OutputGroupManager's own state, so both refresh the
+    // model the same way.
     updateOutputGroups();
     updateTreelandDisplayMode();
 }
@@ -1454,6 +1472,41 @@ void DisplayWorker::wlMonitorAdded(WQt::OutputHead *head)
     m_wl_gammaEffects->insert(mon, gammaEffect);
     m_wl_gammaConfig->insert(mon, effectsConfig);
 #endif
+}
+
+void DisplayWorker::clearAllMonitors()
+{
+    // The OutputManager already destroyed its OutputHead objects (clearHeads
+    // calls qDeleteAll without emitting finished), so we must not touch them
+    // here — only drop our own per-monitor state and the model's list.
+    const auto monitors = m_wl_monitors.keys();
+    m_wl_monitors.clear();
+
+    for (auto *monitor : monitors) {
+        if (!monitor)
+            continue;
+
+        m_model->monitorRemoved(monitor);
+
+        const auto controlContext = m_control_monitors.take(monitor);
+        if (controlContext.control)
+            controlContext.control->deleteLater();
+
+        monitor->deleteLater();
+    }
+
+    m_pendingMerge = false;
+    m_pendingPrimaryName.clear();
+
+    // The uuid mappings are keyed by the head pointers we just dropped, and
+    // pointers get recycled across compositor restarts. The manager clears
+    // itself when its own global goes inactive, but it can stay active while
+    // only the output-management global disappears.
+    if (m_uuidHeadMgr)
+        m_uuidHeadMgr->reset();
+
+    updateOutputGroups();
+    updateTreelandDisplayMode();
 }
 
 void DisplayWorker::wlMonitorRemoved(WQt::OutputHead *head)
