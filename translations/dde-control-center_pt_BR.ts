@@ -314,7 +314,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Face</source>
-        <translation>Rosto</translation>
+        <translation>Facial</translation>
     </message>
     <message>
         <source>Up to 5 facial data can be entered</source>
@@ -4292,7 +4292,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Face</source>
-        <translation>Rosto</translation>
+        <translation>Facial</translation>
     </message>
     <message>
         <source>Use your face to unlock the device and make settings later</source>
