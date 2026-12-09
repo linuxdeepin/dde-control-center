@@ -176,7 +176,7 @@
     </message>
     <message>
         <source>Retry Enroll</source>
-        <translation>Tentar cadastrar seu rosto novamente</translation>
+        <translation>Tentar novamente</translation>
     </message>
     <message>
         <source>Face recognition does not support liveness detection, and the verification method may carry risks.
@@ -233,7 +233,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Retry Enroll</source>
-        <translation>Tentar cadastrar novamente</translation>
+        <translation>Tentar novamente</translation>
     </message>
     <message>
         <source>&quot;Biometric authentication&quot; is a function for user identity authentication provided by UnionTech Software Technology Co., Ltd. Through &quot;biometric authentication&quot;, the biometric data collected will be compared with that stored in the device, and the user identity will be verified based on the comparison result.
@@ -272,7 +272,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Retry Enroll</source>
-        <translation>Tentar cadastrar novamente</translation>
+        <translation>Tentar novamente</translation>
     </message>
     <message>
         <source>Iris enrolled</source>
