@@ -4311,7 +4311,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Place your finger firmly on the sensor until you&apos;re asked to lift it</source>
-        <translation>Posicione o dedo firmemente no sensor até ser solicitado a levantá-lo</translation>
+        <translation>Mantenha o dedo firmemente posicionado sobre o leitor até que seja solicitado a retirá-lo</translation>
     </message>
     <message>
         <source>Lift your finger</source>
