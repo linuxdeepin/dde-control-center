@@ -177,17 +177,37 @@ WQt::OutputGroupManager::OutputGroupManager(QObject *parent)
     : QWaylandClientExtensionTemplate<WQt::OutputGroupManager>(1)
 {
     setParent(parent);
+    connect(this, &WQt::OutputGroupManager::activeChanged, this, &WQt::OutputGroupManager::onActiveChanged);
 }
 
 WQt::OutputGroupManager::~OutputGroupManager()
 {
-    for (auto *group : mGroups) {
-        disconnect(group, &QObject::destroyed, this, nullptr);
-    }
-    qDeleteAll(mGroups);
+    clearGroups();
 
     if (isInitialized() && QtWayland::treeland_output_group_manager_v1::version() >= 1)
         QtWayland::treeland_output_group_manager_v1::destroy();
+}
+
+void WQt::OutputGroupManager::onActiveChanged()
+{
+    if (isActive())
+        return;
+
+    clearGroups();
+    // Let the UI drop the merged-screen view; without a re-emit the model
+    // would keep pointing at groups that no longer exist.
+    Q_EMIT groupsDone();
+}
+
+void WQt::OutputGroupManager::clearGroups()
+{
+    // The compositor global went inactive (crash / restart): every group proxy
+    // is dead. Drop them so a reconnect rebuilds the state from the
+    // group_added/groups_done batch instead of keeping stale groups.
+    for (auto *group : mGroups)
+        disconnect(group, &QObject::destroyed, this, nullptr);
+    qDeleteAll(mGroups);
+    mGroups.clear();
 }
 
 WQt::OutputGroup *WQt::OutputGroupManager::createGroup(const QString &sourceUuid)
