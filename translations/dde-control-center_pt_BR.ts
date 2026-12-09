@@ -35,7 +35,7 @@
     </message>
     <message>
         <source>done</source>
-        <translation>Feito</translation>
+        <translation>Concluído</translation>
     </message>
     <message>
         <source>Group name</source>
@@ -168,7 +168,7 @@
     </message>
     <message>
         <source>Done</source>
-        <translation>Feito</translation>
+        <translation>Concluído</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -4296,7 +4296,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Use your face to unlock the device and make settings later</source>
-        <translation>Use seu rosto para desbloquear o dispositivo e configurar depois</translation>
+        <translation>Use seu rosto para desbloquear o dispositivo</translation>
     </message>
 </context>
 <context>
