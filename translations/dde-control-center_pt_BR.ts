@@ -164,7 +164,7 @@
     </message>
     <message>
         <source>Failed to enroll your face</source>
-        <translation>Falha ao cadastrar seu rosto</translation>
+        <translation>Falha ao cadastrar o rosto</translation>
     </message>
     <message>
         <source>Done</source>
