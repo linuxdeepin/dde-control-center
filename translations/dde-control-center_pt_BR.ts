@@ -148,7 +148,7 @@
     </message>
     <message>
         <source>I have read and agree to the</source>
-        <translation>Li e concordo com os termos</translation>
+        <translation>Li e concordo com a</translation>
     </message>
     <message>
         <source>Disclaimer</source>
@@ -221,7 +221,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>I have read and agree to the</source>
-        <translation>Li e concordo com os termos</translation>
+        <translation>Li e concordo com a</translation>
     </message>
     <message>
         <source>Disclaimer</source>
@@ -252,7 +252,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>I have read and agree to the</source>
-        <translation>Li e concordo com os</translation>
+        <translation>Li e concordo com a</translation>
     </message>
     <message>
         <source>Disclaimer</source>
