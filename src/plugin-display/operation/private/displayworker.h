@@ -100,6 +100,7 @@ private Q_SLOTS:
     void onUuidHeadMgrActive();
     void onGroupAdded(const QString &name);
     void onGroupRemoved(const QString &name);
+    void onOutputGroupsChanged();
     void onWlOutputManagerDone();
     void onWlMonitorListChanged();
     void updateWallpaper();
@@ -120,6 +121,12 @@ private:
     // for wlroots-based compositors
     void wlMonitorAdded(WQt::OutputHead *head);
     void wlMonitorRemoved(WQt::OutputHead *head);
+    // Tears down every known monitor + control context without touching the
+    // (already invalid) OutputHead objects. Used when the compositor crashes
+    // and the wlr-output-management global goes inactive, so that a later
+    // reconnect rebuilds the screen list from scratch instead of duplicating
+    // the stale monitors.
+    void clearAllMonitors();
 
     void screenAdded(QScreen *screen);
     void screenRemoved(QScreen *screen);
