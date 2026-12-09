@@ -303,14 +303,14 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     <name>Authentication</name>
     <message>
         <source>Biometric Authentication</source>
-        <translation>Autenticação por biometria</translation>
+        <translation>Biometria</translation>
     </message>
 </context>
 <context>
     <name>AuthenticationMain</name>
     <message>
         <source>Biometric Authentication</source>
-        <translation>Autenticação por biometria</translation>
+        <translation>Biometria</translation>
     </message>
     <message>
         <source>Face</source>
@@ -2344,7 +2344,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>LoginMethod</name>
     <message>
         <source>Login method</source>
-        <translation>Método de login</translation>
+        <translation>Métodos de autenticação</translation>
     </message>
     <message>
         <source>Password, wechat, biometric authentication, security key</source>
