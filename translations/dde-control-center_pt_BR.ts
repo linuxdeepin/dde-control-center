@@ -326,7 +326,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Identifying user identity through scanning fingerprints</source>
-        <translation>Identificando o usuário por meio da leitura de impressões digitais</translation>
+        <translation>Identificação do usuário por meio da leitura de impressões digitais</translation>
     </message>
     <message>
         <source>Iris</source>
