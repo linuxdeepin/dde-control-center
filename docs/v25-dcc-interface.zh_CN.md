@@ -32,11 +32,14 @@ Q_SIGNALS:
 
 #### 能力声明（`pluginmeta.json`）
 
-插件使用 `DCC_FACTORY_CLASS` / `DCC_FULL_FACTORY_CLASS` 注册时，**必须**在宏所在
-源文件目录提供 `pluginmeta.json`：宏内部通过 `Q_PLUGIN_METADATA(... FILE "pluginmeta.json")`
+需要声明能力位的插件使用 `DCC_FULL_FACTORY_CLASS`，**必须**在宏所在源文件目录提供
+`pluginmeta.json`：宏内部通过 `Q_PLUGIN_METADATA(... FILE "pluginmeta.json")`
 把它内联进 .so 的元数据段，文件缺失会直接导致编译失败。该文件是能力位的唯一事实来源，
 未列出的能力一律视为不支持；直接实现 `DccFactory_v20`、不经过宏的插件，
 若元数据中没有声明 `get`/`set`，同样按不支持处理。
+
+`DCC_FACTORY_CLASS` 是兼容旧插件的接入方式，只实现 `create()`、不声明任何能力位，
+其元数据段为空，**不需要** `pluginmeta.json`。设置进程据此按“无数据能力”跳过它。
 
 ```json
 {
