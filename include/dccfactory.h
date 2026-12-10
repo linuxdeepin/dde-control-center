@@ -32,8 +32,8 @@ struct DataReply
     QVariantMap value;
     QString message;
 };
-// 插件能力位。唯一事实来源是插件目录下的 pluginmeta.json（见文件末尾说明），
-// 框架在 dlopen 后解析该文件得到能力位；此类枚举仅用于在内存中表达解析结果，
+// 插件能力位。由 DCC_FULL_FACTORY_CLASS 内联的 pluginmeta.json 声明（见文件末尾说明），
+// 框架在 dlopen 后读取该文件的解析结果得到能力位；此类枚举仅用于在内存中表达解析结果，
 // 不再有对应的虚函数。
 enum class DccCapability : quint8 {
     None = 0,
@@ -96,9 +96,11 @@ Q_DECLARE_INTERFACE(dccV25::DccFactory_v20, DccFactory_iid)
 
 // ==== 插件元数据 pluginmeta.json ====
 //
-// 每个插件必须在代码目录下提供 pluginmeta.json（固定文件名），
-// 由下面的 DCC_FACTORY_CLASS / DCC_FULL_FACTORY_CLASS 宏通过
-// Q_PLUGIN_METADATA(... FILE "pluginmeta.json") 内联进 .so 的元数据段。
+// 需要声明能力位的插件用 DCC_FULL_FACTORY_CLASS，在代码目录下提供 pluginmeta.json
+// （固定文件名），由该宏通过 Q_PLUGIN_METADATA(... FILE "pluginmeta.json")
+// 内联进 .so 的元数据段。
+// DCC_FACTORY_CLASS 是兼容旧插件的接入方式：只实现 create()、不声明任何能力位，
+// 不内联该文件，因此没有 pluginmeta.json 也能正常编译。
 //
 // 框架读取方式：
 //   QPluginLoader loader(soPath);
@@ -134,15 +136,14 @@ Q_DECLARE_INTERFACE(dccV25::DccFactory_v20, DccFactory_iid)
 // 注意：能力位的唯一事实来源就是这个文件。
 // （声明了 get/set 但未实现，Get/Set 会走到基类默认实现并返回 NotSupported）。
 
-// 基础接入：每次 create() 新建后端对象。
-// 每个插件在代码目录下提供一个同名 pluginmeta.json，声明能力位；
-// 框架用 QPluginLoader::metaData() 读取（不 dlopen 即可判定数据能力）。
+// 基础接入（兼容旧插件）：每次 create() 新建后端对象。
+// 不声明能力位，元数据段为空，设置进程不会把它当作数据模块。
 #define DCC_FACTORY_CLASS(classname)                                          \
     namespace {                                                               \
     class Q_DECL_EXPORT classname##DccFactory : public dccV25::DccFactory_v20 \
     {                                                                         \
         Q_OBJECT                                                              \
-        Q_PLUGIN_METADATA(IID DccFactory_iid FILE "pluginmeta.json")          \
+        Q_PLUGIN_METADATA(IID DccFactory_iid)                                 \
         Q_INTERFACES(dccV25::DccFactory_v20)                                  \
     public:                                                                   \
         using dccV25::DccFactory_v20::DccFactory_v20;                         \
