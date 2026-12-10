@@ -1,3 +1,12 @@
+dde-control-center (6.1.113.1003+pajil) unstable; urgency=medium
+
+  * fix: fix blurry UOS ID avatar by scaling sourceSize with DPR
+  * fix: keep domain password error dialog centered
+  * fix(log-config): match control-center journal logs by real executable
+  * fix: skip unchanged password check for domain users
+
+ -- chenyuanbo <chenyuanbo@uniontech.com>  Wed, 10 Dec 2026 12:10:00 +0800
+
 dde-control-center (6.1.113.1002+pajil) unstable; urgency=medium
 
   * fix(accounts): hide password validity for domain users
