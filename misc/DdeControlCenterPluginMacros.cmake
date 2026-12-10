@@ -101,7 +101,8 @@ macro(dcc_build_plugin)
         # avoid warning when `DCC_FACTORY_CLASS` used in .cpp
         set_property(TARGET ${_config_TARGET} APPEND PROPERTY AUTOMOC_MACRO_NAMES "DCC_FACTORY_CLASS")
         set_property(TARGET ${_config_TARGET} APPEND PROPERTY AUTOMOC_MACRO_NAMES "DCC_FULL_FACTORY_CLASS")
-        # 插件工厂元数据：Q_PLUGIN_METADATA(... FILE "pluginmeta.json")
+        # 插件工厂元数据：DCC_FULL_FACTORY_CLASS 通过
+        # Q_PLUGIN_METADATA(... FILE "pluginmeta.json") 内联该 json。
         # 该 json 由 moc 内联进 .so 的元数据段。moc 以源文件目录为基准解析 FILE，
         # 所以固定放在 operation/ 下。
         #
