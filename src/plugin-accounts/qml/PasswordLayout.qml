@@ -295,22 +295,25 @@ ColumnLayout {
                 return false
             }
 
-            // password notchanged test
-            if (edit0.text.length < 1 || (currentPwd.visible && currentPwd.edit.text === edit0.text)) {
-                edit0.showAlertText(qsTr("New password should differ from the current one"))
-                focusAndSelectAll(edit0)
-                return false
-            }
-
             if (edit0.text === pwdLayout.currentName && pwdLayout.currentName.length > 0) {
                 edit0.showAlertText(qsTr("The password cannot be the same as the username."))
                 focusAndSelectAll(edit0)
                 return false
             }
 
+            let isDomainUser = dccData.isDomainUser(pwdLayout.userId)
+
+            // Domain password policy is validated by the domain, so skip this local check for domain users.
+            if (!isDomainUser
+                    && (edit0.text.length < 1 || (currentPwd.visible && currentPwd.edit.text === edit0.text))) {
+                edit0.showAlertText(qsTr("New password should differ from the current one"))
+                focusAndSelectAll(edit0)
+                return false
+            }
+
             let alertText = ""
             // pwcheck verifyPassword
-            if (!dccData.isDomainUser(pwdLayout.userId))
+            if (!isDomainUser)
                 alertText = dccData.checkPassword(pwdLayout.currentName, edit0.text)
             if (alertText.length > 0) {
                 edit0.showAlertText(alertText)
