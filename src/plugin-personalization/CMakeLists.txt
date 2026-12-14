@@ -3,9 +3,6 @@ set(LIB_NAME personalization)
 
 
 find_package(Qt6 REQUIRED COMPONENTS WaylandClient Concurrent)
-if(Qt6_VERSION VERSION_GREATER_EQUAL 6.10)
-  find_package(Qt6 COMPONENTS WaylandClientPrivate REQUIRED)
-endif()
 
 if (Enable_TreelandSupport)
 find_package(TreelandProtocols 0.7.0 REQUIRED)
@@ -42,7 +39,8 @@ set(Personalization_Libraries
     ${DTK_NS}::Gui
     ${QT_NS}::DBus
     ${QT_NS}::Qml
-    ${QT_NS}::WaylandClientPrivate
+    ${QT_NS}::WaylandClient
+    ${QT_NS}::GuiPrivate
     ${QT_NS}::Concurrent
     dcc-wallpaper-utils
 )

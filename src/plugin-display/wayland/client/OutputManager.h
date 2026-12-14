@@ -8,8 +8,10 @@
 
 #include <QMap>
 #include <QObject>
-#include <QRect>
+#include <QPoint>
+#include <QSize>
 #include <QString>
+#include <QVariant>
 #include <QtWaylandClient/QWaylandClientExtension>
 
 namespace WQt {
@@ -37,7 +39,7 @@ public:
     ::zwlr_output_manager_v1 *get();
 
 protected:
-    void zwlr_output_manager_v1_head(zwlr_output_head_v1 *id) override;
+    void zwlr_output_manager_v1_head(struct ::zwlr_output_head_v1 *head) override;
     void zwlr_output_manager_v1_done(uint32_t serial) override;
     void zwlr_output_manager_v1_finished() override;
 
@@ -46,16 +48,15 @@ private:
 
     uint32_t mSerial = 0;
     QList<WQt::OutputHead *> mHeads;
-    bool mIsDone = false;
 
 Q_SIGNALS:
     void headAttached(WQt::OutputHead *);
     void done();
 };
 
-class WQt::OutputHead : public QObject
+class WQt::OutputHead : public QObject, public QtWayland::zwlr_output_head_v1
 {
-    Q_OBJECT;
+    Q_OBJECT
 
 public:
     enum Property {
@@ -73,70 +74,64 @@ public:
         SerialNumber,
     };
 
-    OutputHead(QObject *parent = nullptr);
-    OutputHead(zwlr_output_head_v1 *obj, QObject *parent = nullptr);
-    OutputHead(const WQt::OutputHead &);
-    ~OutputHead();
+    OutputHead(struct ::zwlr_output_head_v1 *obj, QObject *parent = nullptr);
+    ~OutputHead() override;
 
-    QVariant property(WQt::OutputHead::Property);
-    zwlr_output_head_v1 *get();
+    QVariant property(OutputHead::Property);
+    ::zwlr_output_head_v1 *get();
+
+protected:
+    void zwlr_output_head_v1_name(const QString &name) override;
+    void zwlr_output_head_v1_description(const QString &description) override;
+    void zwlr_output_head_v1_physical_size(int32_t width, int32_t height) override;
+    void zwlr_output_head_v1_mode(struct ::zwlr_output_mode_v1 *mode) override;
+    void zwlr_output_head_v1_enabled(int32_t enabled) override;
+    void zwlr_output_head_v1_current_mode(struct ::zwlr_output_mode_v1 *mode) override;
+    void zwlr_output_head_v1_position(int32_t x, int32_t y) override;
+    void zwlr_output_head_v1_transform(int32_t transform) override;
+    void zwlr_output_head_v1_scale(wl_fixed_t scale) override;
+    void zwlr_output_head_v1_finished() override;
+    void zwlr_output_head_v1_make(const QString &make) override;
+    void zwlr_output_head_v1_model(const QString &model) override;
+    void zwlr_output_head_v1_serial_number(const QString &serial_number) override;
+    void zwlr_output_head_v1_adaptive_sync(uint32_t state) override;
 
 private:
-    zwlr_output_head_v1 *mObj = nullptr;
     QMap<int, QVariant> mPropsMap;
     QList<WQt::OutputMode *> mModes;
     WQt::OutputMode *mCurrentMode = nullptr;
-
-    void setupListeners();
-
-    static void handleName(void *, zwlr_output_head_v1 *, const char *);
-    static void handleDescription(void *, zwlr_output_head_v1 *, const char *);
-    static void handlePhysicalSize(void *, zwlr_output_head_v1 *, int32_t, int32_t);
-    static void handleMode(void *, zwlr_output_head_v1 *, zwlr_output_mode_v1 *);
-    static void handleEnabled(void *, zwlr_output_head_v1 *, int32_t);
-    static void handleCurrentMode(void *, zwlr_output_head_v1 *, zwlr_output_mode_v1 *);
-    static void handlePosition(void *, zwlr_output_head_v1 *, int32_t, int32_t);
-    static void handleTransform(void *, zwlr_output_head_v1 *, int32_t);
-    static void handleScale(void *, zwlr_output_head_v1 *, wl_fixed_t);
-    static void handleFinished(void *, zwlr_output_head_v1 *);
-    static void handleMake(void *, zwlr_output_head_v1 *, const char *);
-    static void handleModel(void *, zwlr_output_head_v1 *, const char *);
-    static void handleSerialNumber(void *, zwlr_output_head_v1 *, const char *);
-    static void handleAdaptiveSync(void *, zwlr_output_head_v1 *, uint32_t);
+    bool mFinished = false;
 
 Q_SIGNALS:
     void changed(WQt::OutputHead::Property);
     void finished();
 };
 
-class WQt::OutputMode : public QObject
+class WQt::OutputMode : public QObject, public QtWayland::zwlr_output_mode_v1
 {
-    Q_OBJECT;
+    Q_OBJECT
 
 public:
-    OutputMode(QObject *parent = nullptr);
-    OutputMode(zwlr_output_mode_v1 *obj, QObject *parent = nullptr);
-    OutputMode(const WQt::OutputMode &);
-    ~OutputMode();
+    OutputMode(struct ::zwlr_output_mode_v1 *obj, QObject *parent = nullptr);
+    ~OutputMode() override;
 
     QSize size();
     int32_t refreshRate();
     bool isPreferred();
 
-    zwlr_output_mode_v1 *get();
+    ::zwlr_output_mode_v1 *get();
+
+protected:
+    void zwlr_output_mode_v1_size(int32_t width, int32_t height) override;
+    void zwlr_output_mode_v1_refresh(int32_t refresh) override;
+    void zwlr_output_mode_v1_preferred() override;
+    void zwlr_output_mode_v1_finished() override;
 
 private:
-    zwlr_output_mode_v1 *mObj = nullptr;
     QSize mSize{ 0, 0 };
     int32_t mRefreshRate{ 0 };
     bool mIsPreferred{ false };
-
-    void setupListeners();
-
-    static void handleSize(void *, zwlr_output_mode_v1 *, int32_t, int32_t);
-    static void handleRefreshRate(void *, zwlr_output_mode_v1 *, int32_t);
-    static void handlePreferred(void *, zwlr_output_mode_v1 *);
-    static void handleFinished(void *, zwlr_output_mode_v1 *);
+    bool mFinished = false;
 
 Q_SIGNALS:
     void sizeChanged(QSize);
@@ -147,7 +142,7 @@ Q_SIGNALS:
 
 class WQt::OutputConfiguration : public QObject, public QtWayland::zwlr_output_configuration_v1
 {
-    Q_OBJECT;
+    Q_OBJECT
 
 public:
     enum Error {
@@ -175,9 +170,9 @@ Q_SIGNALS:
     void canceled();
 };
 
-class WQt::OutputConfigurationHead : public QObject
+class WQt::OutputConfigurationHead : public QObject, public QtWayland::zwlr_output_configuration_head_v1
 {
-    Q_OBJECT;
+    Q_OBJECT
 
 public:
     enum Error {
@@ -188,20 +183,15 @@ public:
         InvalidScale = 5,
     };
 
-    OutputConfigurationHead(zwlr_output_configuration_head_v1 *obj, QObject *parent = nullptr);
-    ~OutputConfigurationHead();
+    OutputConfigurationHead(struct ::zwlr_output_configuration_head_v1 *obj, QObject *parent = nullptr);
+    ~OutputConfigurationHead() override;
 
     void setMode(WQt::OutputMode *);
     void setCustomMode(QSize, int32_t);
     void setPosition(QPoint);
     void setTransform(int32_t);
     void setScale(qreal);
-
-private:
-    zwlr_output_configuration_head_v1 *mObj = nullptr;
 };
 
-Q_DECLARE_METATYPE(WQt::OutputHead);
-Q_DECLARE_METATYPE(WQt::OutputMode);
 Q_DECLARE_METATYPE(QList<WQt::OutputMode *>);
 Q_DECLARE_METATYPE(QList<WQt::OutputHead *>);

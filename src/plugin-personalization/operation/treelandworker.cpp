@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include <QtWaylandClient/private/qwaylandsurface_p.h>
-#include <QtWaylandClient/private/qwaylandwindow_p.h>
 #include <QGuiApplication>
 #include <QFile>
 #include <QJsonDocument>
@@ -18,9 +16,6 @@
 
 #include "utils.hpp"
 #include <qpa/qplatformnativeinterface.h>
-#include <private/qguiapplication_p.h>
-#include <private/qwaylandintegration_p.h>
-#include <private/qwaylandwindow_p.h>
 #include "treelandworker.h"
 #include "operation/personalizationworker.h"
 #include "operation/model/thememodel.h"
@@ -642,113 +637,25 @@ void TreeLandWorker::active()
 TreelandAppearanceManager::TreelandAppearanceManager(QObject *parent)
     : QWaylandClientExtensionTemplate<TreelandAppearanceManager>(1)
 {
-    QtWaylandClient::QWaylandIntegration *waylandIntegration = static_cast<QtWaylandClient::QWaylandIntegration *>(QGuiApplicationPrivate::platformIntegration());
-    if (!waylandIntegration) {
-        qWarning() << "waylandIntegration is nullptr!!!";
-        return;
-    }
-    m_waylandDisplay = waylandIntegration->display();
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!!!";
-        return;
-    }
-
-    addListener();
     setParent(parent);
 }
 
 TreelandAppearanceManager::~TreelandAppearanceManager()
 {
-    removeListener();
     if (isInitialized())
         QtWayland::treeland_appearance_manager_v1::destroy();
-}
-
-void TreelandAppearanceManager::addListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip addListener";
-        return;
-    }
-    m_waylandDisplay->addRegistryListener(&handleListenerGlobal, this);
-}
-
-void TreelandAppearanceManager::removeListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip removeListener";
-        return;
-    }
-    m_waylandDisplay->removeListener(&handleListenerGlobal, this);
-}
-
-void TreelandAppearanceManager::handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version)
-{
-    if (interface == treeland_appearance_manager_v1_interface.name) {
-        TreelandAppearanceManager *integration = static_cast<TreelandAppearanceManager *>(data);
-        if (!integration) {
-            qWarning() << "integration is nullptr!!!";
-            return;
-        }
-
-        integration->init(registry, id, version);
-    }
 }
 
 TreelandAppearance::TreelandAppearance(PersonalizationModel *model)
     : QWaylandClientExtensionTemplate<TreelandAppearance>(1)
     , m_model(model)
 {
-    QtWaylandClient::QWaylandIntegration *waylandIntegration = static_cast<QtWaylandClient::QWaylandIntegration *>(QGuiApplicationPrivate::platformIntegration());
-    if (!waylandIntegration) {
-        qWarning() << "waylandIntegration is nullptr!!!";
-        return;
-    }
-    m_waylandDisplay = waylandIntegration->display();
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!!!";
-        return;
-    }
-
-    addListener();
 }
 
 TreelandAppearance::~TreelandAppearance()
 {
-    removeListener();
     if (isInitialized())
         QtWayland::treeland_appearance_v1::destroy();
-}
-
-void TreelandAppearance::addListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip addListener";
-        return;
-    }
-    m_waylandDisplay->addRegistryListener(&handleListenerGlobal, this);
-}
-
-void TreelandAppearance::removeListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip removeListener";
-        return;
-    }
-    m_waylandDisplay->removeListener(&handleListenerGlobal, this);
-}
-
-void TreelandAppearance::handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version)
-{
-    if (interface == treeland_appearance_v1_interface.name) {
-        TreelandAppearance *integration = static_cast<TreelandAppearance *>(data);
-        if (!integration) {
-            qWarning() << "integration is nullptr!!!";
-            return;
-        }
-
-        integration->init(registry, id, version);
-    }
 }
 
 void TreelandAppearance::treeland_appearance_v1_cursor_theme(const QString &)
@@ -802,57 +709,13 @@ void TreelandAppearance::treeland_appearance_v1_corner_radius(uint32_t radius)
 WallpaperManager::WallpaperManager(QObject *parent)
     : QWaylandClientExtensionTemplate<WallpaperManager>(1)
 {
-    QtWaylandClient::QWaylandIntegration *waylandIntegration = static_cast<QtWaylandClient::QWaylandIntegration *>(QGuiApplicationPrivate::platformIntegration());
-    if (!waylandIntegration) {
-        qWarning() << "waylandIntegration is nullptr!!!";
-        return;
-    }
-    m_waylandDisplay = waylandIntegration->display();
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!!!";
-        return;
-    }
-
-    addListener();
     setParent(parent);
 }
 
 WallpaperManager::~WallpaperManager()
 {
-    removeListener();
     if (isInitialized())
         QtWayland::treeland_wallpaper_manager_v1::destroy();
-}
-
-void WallpaperManager::addListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip addListener";
-        return;
-    }
-    m_waylandDisplay->addRegistryListener(&handleListenerGlobal, this);
-}
-
-void WallpaperManager::removeListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip removeListener";
-        return;
-    }
-    m_waylandDisplay->removeListener(&handleListenerGlobal, this);
-}
-
-void WallpaperManager::handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version)
-{
-    if (interface == treeland_wallpaper_manager_v1_interface.name) {
-        WallpaperManager *manager = static_cast<WallpaperManager *>(data);
-        if (!manager) {
-            qWarning() << "WallpaperManager is nullptr!!!";
-            return;
-        }
-
-        manager->init(registry, id, version);
-    }
 }
 
 WallpaperContext::WallpaperContext(struct ::treeland_wallpaper_v1 *context)
