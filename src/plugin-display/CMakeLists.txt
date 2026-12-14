@@ -50,15 +50,12 @@ set_source_files_properties(
 target_include_directories(display-wayland-client
     PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/wayland/client"
-    PRIVATE
-        ${Qt6Gui_PRIVATE_INCLUDE_DIRS}
 )
 
 target_link_libraries(display-wayland-client
     PUBLIC
     ${QT_NS}::Core
     ${QT_NS}::Gui
-    ${QT_NS}::GuiPrivate
     ${QT_NS}::WaylandClient
     PkgConfig::WaylandClient
 )
@@ -83,6 +80,7 @@ set(Display_Libraries
     ${QT_NS}::Quick
     ${QT_NS}::Concurrent
     ${DTK_NS}::Core
+    ${QT_NS}::WaylandClient
     dcc-wallpaper-utils
 )
 
