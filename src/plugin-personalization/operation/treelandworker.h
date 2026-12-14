@@ -8,17 +8,13 @@
 #include <QWaylandClientExtension>
 #include <dtkgui_global.h>
 
-#include <private/qwaylanddisplay_p.h>
-
 #include "operation/personalizationexport.hpp"
 #include "operation/personalizationmodel.h"
 #include "personalizationworker.h"
 
 #ifdef Enable_Treeland
-#include "wayland-treeland-appearance-manager-unstable-v1-client-protocol.h"
 #include "qwayland-treeland-appearance-manager-unstable-v1.h"
 #include "qwayland-treeland-appearance-unstable-v1.h"
-#include "wayland-treeland-wallpaper-manager-unstable-v1-client-protocol.h"
 #include "qwayland-treeland-wallpaper-manager-unstable-v1.h"
 #include "keyfile.h"
 #endif
@@ -147,15 +143,6 @@ class TreelandAppearanceManager: public QWaylandClientExtensionTemplate<Treeland
 public:
     explicit TreelandAppearanceManager(QObject *parent = nullptr);
     ~TreelandAppearanceManager() override;
-
-private:
-    void addListener();
-    void removeListener();
-
-    static void handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version);
-
-private:
-    QtWaylandClient::QWaylandDisplay *m_waylandDisplay = nullptr;
 };
 
 class TreelandAppearance : public QWaylandClientExtensionTemplate<TreelandAppearance>,
@@ -183,13 +170,6 @@ signals:
     void colorSchemeChanged(uint32_t scheme);
 
 private:
-    void addListener();
-    void removeListener();
-
-    static void handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version);
-
-private:
-    QtWaylandClient::QWaylandDisplay *m_waylandDisplay = nullptr;
     PersonalizationModel *m_model;
 };
 
@@ -200,15 +180,6 @@ class WallpaperManager : public QWaylandClientExtensionTemplate<WallpaperManager
 public:
     explicit WallpaperManager(QObject *parent = nullptr);
     ~WallpaperManager() override;
-
-private:
-    void addListener();
-    void removeListener();
-
-    static void handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version);
-
-private:
-    QtWaylandClient::QWaylandDisplay *m_waylandDisplay = nullptr;
 };
 
 class WallpaperContext : public QWaylandClientExtensionTemplate<WallpaperContext>,
