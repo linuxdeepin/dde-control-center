@@ -7,11 +7,8 @@
 
 #include <QObject>
 #include <QtWaylandClient/QWaylandClientExtension>
-#include <QWaylandClientExtension>
-#include <private/qwaylanddisplay_p.h>
 
 #ifdef Enable_Treeland
-#include "wayland-treeland-appearance-manager-unstable-v1-client-protocol.h"
 #include "qwayland-treeland-appearance-manager-unstable-v1.h"
 #endif
 
@@ -41,15 +38,6 @@ class TreelandAppearanceManager: public QWaylandClientExtensionTemplate<Treeland
 public:
     explicit TreelandAppearanceManager(QObject *parent = nullptr);
     ~TreelandAppearanceManager() override;
-
-private:
-    void addListener();
-    void removeListener();
-
-    static void handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version);
-
-private:
-    QtWaylandClient::QWaylandDisplay *m_waylandDisplay = nullptr;
 };
 #endif
 }
