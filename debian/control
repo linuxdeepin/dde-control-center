@@ -28,7 +28,7 @@ Build-Depends:
  qml6-module-qt-labs-qmlmodels,
  qt6-wayland-dev,
  qt6-wayland-private-dev,
- qt6-wayland-dev-tools,
+ qt6-base-dev-tools (>= 6.10.2~) | qt6-wayland-dev-tools,
  wlr-protocols,
  treeland-protocols (>= 0.6.0),
  systemd,
