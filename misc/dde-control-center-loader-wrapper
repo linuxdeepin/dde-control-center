@@ -21,12 +21,13 @@ log_to_journal() {
 log_to_journal "dde-control-center launched with args: $*"
 
 # Check if loader is available and has proper capabilities
-if [ -x "$LOADER" ] && [ -x "$LOADER_EXEC" ]; then
-    if getcap "$LOADER_EXEC" 2>/dev/null | grep -q cap_setgid; then
-        # Launch via loader with authorization groups
-        log_to_journal "Using deepin-security-loader with authorization groups"
-        exec "$LOADER" --group deepin-daemon -- "$REAL_BINARY" "$@"
-    fi
+GETCAP="$(command -v getcap 2>/dev/null)" || GETCAP=/usr/sbin/getcap
+
+if [ -x "$LOADER" ] && [ -x "$LOADER_EXEC" ] \
+    && "$GETCAP" "$LOADER_EXEC" 2>/dev/null | grep -q cap_setgid; then
+    # Launch via loader with authorization groups
+    log_to_journal "Using deepin-security-loader with authorization groups"
+    exec "$LOADER" --group deepin-daemon -- "$REAL_BINARY" "$@"
 fi
 
 # Fallback: direct launch without loader (no polkit-free authorization)
