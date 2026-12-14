@@ -1,0 +1,44 @@
+// SPDX-FileCopyrightText: 2025 - 2026 UnionTech Software Technology Co., Ltd.
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#ifndef TREELANDWORKER_H
+#define TREELANDWORKER_H
+
+#include <QObject>
+#include <QtWaylandClient/QWaylandClientExtension>
+
+#ifdef Enable_Treeland
+#include "qwayland-treeland-appearance-manager-unstable-v1.h"
+#endif
+
+namespace DCC_MOUSE {
+
+class TreelandAppearanceManager;
+
+class TreeLandWorker : public QObject
+{
+    Q_OBJECT
+public:
+    explicit TreeLandWorker(QObject *parent);
+    void active();
+    void setCursorSize(int size);
+private:
+#ifdef Enable_Treeland
+    QScopedPointer<TreelandAppearanceManager> m_appearanceManager;
+#endif
+};
+
+#ifdef Enable_Treeland
+
+class TreelandAppearanceManager: public QWaylandClientExtensionTemplate<TreelandAppearanceManager>,
+                                  public QtWayland::treeland_appearance_manager_v1
+{
+    Q_OBJECT
+public:
+    explicit TreelandAppearanceManager(QObject *parent = nullptr);
+    ~TreelandAppearanceManager() override;
+};
+#endif
+}
+#endif
