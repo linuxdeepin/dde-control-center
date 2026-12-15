@@ -5,6 +5,7 @@
 #define USERMODEL_H
 
 #include <QObject>
+#include <QHash>
 #include <QMap>
 
 #include "user.h"
@@ -97,6 +98,8 @@ Q_SIGNALS:
     void isCancelChanged();
     void adminCntChange(const int adminCnt);
     void hideUserlistForNonadminChanged(bool hide);
+    void securityQuestionsSetFinished(const QString &userId, const QString &error);
+    void securityQuestionsCheckReplied(const QString &userId, const QList<int> &questions);
 
 private:
     bool m_autoLoginVisable;
@@ -105,6 +108,7 @@ private:
     bool m_noPassWordLoginVisable;
     bool m_bCreateUserValid;
     QMap<QString, User *> m_userList;
+    QHash<QString, bool> m_domainUserCache;
     QStringList m_allGroups;
     QStringList m_presetGroups;
     QString m_currentUserName;

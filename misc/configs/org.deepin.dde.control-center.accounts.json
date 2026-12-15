@@ -34,6 +34,17 @@
             "description[zh_CN]": "开启后非管理员用户在账户列表中只能看到自己，管理员不受影响。",
             "permissions": "readwrite",
             "visibility": "private"
+        },
+        "securityQuestions": {
+            "value": "Enabled",
+            "serial": 0,
+            "flags": ["global"],
+            "name": "securityQuestions",
+            "name[zh_CN]": "通过安全问题找回密码",
+            "description": "Controls how the security questions password reset entry is shown. Enabled: shown; Disabled: greyed out; Hidden: not shown at all.",
+            "description[zh_CN]": "控制账户模块中'通过安全问题找回密码'功能的显示状态。\n功能：允许用户设置和验证安全问题，用于忘记密码时找回密码。\n值含义：\n- Enabled：正常显示安全问题设置功能\n- Disabled：置灰显示，用户无法操作\n- Hidden：完全隐藏该功能",
+            "permissions": "readwrite",
+            "visibility": "private"
         }
     }
   }

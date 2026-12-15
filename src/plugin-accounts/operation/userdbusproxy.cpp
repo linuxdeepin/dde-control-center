@@ -1,4 +1,4 @@
-//SPDX-FileCopyrightText: 2018 - 2023 UnionTech Software Technology Co., Ltd.
+//SPDX-FileCopyrightText: 2018 - 2026 UnionTech Software Technology Co., Ltd.
 //
 //SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -158,10 +158,10 @@ QDBusPendingReply<QList<int>> UserDBusProxy::GetSecretQuestions()
     return m_dBusAccountsUserInter->call(QStringLiteral("GetSecretQuestions"));
 }
 
-QDBusPendingReply<> UserDBusProxy::SetSecretQuestions(const QMap<int, QByteArray> &securityQuestions)
+QDBusPendingReply<> UserDBusProxy::SetSecretQuestions(const QDBusUnixFileDescriptor &fd)
 {
     QList<QVariant> argumentList;
-    argumentList << QVariant::fromValue(securityQuestions);
+    argumentList << QVariant::fromValue(fd);
     return m_dBusAccountsUserInter->asyncCallWithArgumentList(QStringLiteral("SetSecretQuestions"), argumentList);
 }
 
