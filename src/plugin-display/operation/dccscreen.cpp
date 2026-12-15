@@ -44,9 +44,6 @@ double DccScreenItem::brightness() const
 
 void DccScreenItem::setBrightness(const double brightness)
 {
-    if (this->brightness() == brightness) {
-        return;
-    }
     DccScreen *screen = static_cast<DccScreen *>(parent());
     DccScreenPrivate *ptr = DccScreenPrivate::Private(screen);
     ptr->worker()->setMonitorBrightness(d_ptrDccScreenItem->m_monitor, brightness);
