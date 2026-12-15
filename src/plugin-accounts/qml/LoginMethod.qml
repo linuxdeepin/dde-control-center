@@ -13,10 +13,19 @@ import org.deepin.dtk.style 1.0 as DS
 DccTitleObject {
     id: loginMethodTitle
     property string userId
+    property bool sqAuthPending: false
+    property bool isDomainUser: false
     name: "loginMethodTitle"
     // parentName: ""
     displayName: qsTr("Login method")
     weight: 38
+
+    function refreshDomainUserState() {
+        isDomainUser = userId ? dccData.isDomainUser(userId) : false
+    }
+
+    Component.onCompleted: refreshDomainUserState()
+    onUserIdChanged: refreshDomainUserState()
 
     DccObject {
         name: loginMethodTitle.parentName + "loginMethod"
@@ -83,10 +92,10 @@ DccTitleObject {
                     backgroundType: DccObject.ClickStyle
                     weight: 12
                     // 域账号在未开启"允许修改本地密码"配置时不显示入口
-                    visible: !(dccData.isDomainUser(loginMethodTitle.userId) && !dccData.domainUserModifyPasswordEnable)
+                    visible: !(loginMethodTitle.isDomainUser && !dccData.domainUserModifyPasswordEnable)
                     // 域账号仅支持当前登录账户修改密码
                     enabled: (dccData.currentUserId() === loginMethodTitle.userId || (dccData.curUserIsSysAdmin() && !dccData.isOnline(loginMethodTitle.userId)))
-                             && (!dccData.isDomainUser(loginMethodTitle.userId)
+                             && (!loginMethodTitle.isDomainUser
                                  || (dccData.domainUserModifyPasswordEnable && dccData.currentUserId() === loginMethodTitle.userId))
                     pageType: DccObject.Editor
                     page: D.IconLabel {
@@ -223,6 +232,82 @@ DccTitleObject {
                     }
                 }
             }
+
+            DccObject {
+                id: securityQuestionGroupView
+                name: loginMethodTitle.parentName + "SecurityQuestionGroupView"
+                parentName: loginMethodTitle.parentName + "loginMethodItem" + "password"
+                canSearch: loginMethodTitle.canSearch
+                weight: 30
+                pageType: DccObject.Item
+                page: DccGroupView {}
+
+                DccObject {
+                    id: securityQuestionsEntry
+                    name: loginMethodTitle.parentName + "SecurityQuestions"
+                    parentName: securityQuestionGroupView.name
+                    displayName: qsTr("Password Reset Settings")
+                    description: qsTr("For logging in when you forget your password")
+                    canSearch: loginMethodTitle.canSearch
+                    weight: 10
+                    // Hidden when the DConfig disables the feature, for domain
+                    // users, or when the daemon does not support it.
+                    visible: dccData.securityQuestionsStatus !== "Hidden"
+                             && !loginMethodTitle.isDomainUser
+                             && dccData.hasSecretKeyInterface
+                    // Greyed out when disabled; only the current user can edit.
+                    enabled: dccData.securityQuestionsStatus !== "Disabled"
+                             && dccData.currentUserId() === loginMethodTitle.userId
+                    pageType: DccObject.Editor
+                    page: D.Button {
+                        text: qsTr("Settings")
+                        onClicked: {
+                            if (!securityQuestionsEntry.visibleToApp
+                                    || !securityQuestionsEntry.enabledToApp)
+                                return
+                            if (loginMethodTitle.sqAuthPending)
+                                return
+                            loginMethodTitle.sqAuthPending = true
+                            if (!dccData.requestSecurityQuestionsAuth())
+                                loginMethodTitle.sqAuthPending = false
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Connections {
+        target: dccData
+        function onGroupsChanged(changedUserId) {
+            if (changedUserId === loginMethodTitle.userId)
+                loginMethodTitle.refreshDomainUserState()
+        }
+        function onSecurityQuestionsAuthFinished(success, error) {
+            if (!loginMethodTitle.sqAuthPending)
+                return
+            loginMethodTitle.sqAuthPending = false
+            if (success) {
+                sqDialogLoader.active = true
+            } else {
+                console.warn("Security questions auth failed:", error)
+            }
+        }
+    }
+
+    Loader {
+        id: sqDialogLoader
+        active: false
+        sourceComponent: SecurityQuestionsDialog {
+            userId: loginMethodTitle.userId
+            onClosing: function (close) {
+                dccData.cancelSecurityQuestions()
+                sqDialogLoader.active = false
+            }
+        }
+        onLoaded: function () {
+            dccData.asyncSecurityQuestionsCheck(loginMethodTitle.userId)
+            sqDialogLoader.item.show()
         }
     }
 }

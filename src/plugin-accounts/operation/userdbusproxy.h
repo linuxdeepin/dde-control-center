@@ -1,4 +1,4 @@
-//SPDX-FileCopyrightText: 2018 - 2023 UnionTech Software Technology Co., Ltd.
+//SPDX-FileCopyrightText: 2018 - 2026 UnionTech Software Technology Co., Ltd.
 //
 //SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -7,6 +7,7 @@
 
 #include <QObject>
 #include <QDBusPendingReply>
+#include <QDBusUnixFileDescriptor>
 
 class QDBusInterface;
 class QDBusMessage;
@@ -190,7 +191,7 @@ public slots:
     QDBusPendingReply<> SetPasswordHint(const QString &hint);
     QDBusPendingReply<> SetShell(const QString &shell);
     QDBusPendingReply<QList<int>> GetSecretQuestions();
-    QDBusPendingReply<> SetSecretQuestions(const QMap<int, QByteArray> &securityQuestions);
+    QDBusPendingReply<> SetSecretQuestions(const QDBusUnixFileDescriptor &fd);
     QDBusPendingReply<> SetQuickLogin(bool enabled);
     QDBusPendingReply<> EnableWechatAuth(bool enabled);
 

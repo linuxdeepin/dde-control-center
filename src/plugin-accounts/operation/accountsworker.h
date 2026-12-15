@@ -62,6 +62,10 @@ Q_SIGNALS:
     void updateGroupFinished(OperateType operation, bool successfully, const QString& groupName = QString());
     void updateGroupFailed(const QString& groupName = QString());
     void createGroupFailed(const QString& groupName = QString());
+    void checkAuthSuccess(const QString &action);
+    void checkAuthError(const QString &error, const QString &action);
+    void hasSecretKeyInterfaceAvailable(bool available);
+    void securityQuestionsStatusChanged();
 public Q_SLOTS:
     void randomUserIcon(User *user);
     void createAccount(const User *user);
@@ -91,7 +95,13 @@ public Q_SLOTS:
     void removeUser(const QString &userPath);
     void setGroups(User *user, const QStringList &usrGroups);
     void setPasswordHint(User *user, const QString &passwordHint);
-    void setSecurityQuestions(User *user, const QMap<int, QByteArray> &securityQuestions);
+    void setSecurityQuestions(User *user, const QList<SecretQuestionItem> &securityQuestions);
+    bool requestSecurityQuestionsAuth();
+    void cancelSecurityQuestions();
+    void checkHasSecretKeyInterface();
+    bool hasSecretKeyInterface() const;
+    // Encrypt a security question answer with the configured password algorithm.
+    QString encryptSecurityAnswer(const QString &answer) { return cryptUserPassword(answer); }
     void deleteGroup(const QString &group);
     void createGroup(const QString &group, uint32_t gid, bool isSystem);
     void modifyGroup(const QString &oldGroup, const QString &newGroup, uint32_t gid);
@@ -99,6 +109,7 @@ public Q_SLOTS:
 
     bool hasOpenSecurity();
     SecurityLever getSecUserLeverbyname(QString userName);
+    QString securityQuestionsStatus() const;
     void checkPwdLimitLevel(int level);
     void showDefender();
     void playSystemSound(int soundType);
@@ -122,7 +133,6 @@ private:
     QString cryptUserPassword(const QString &password);
     QString tryEncryptPassword(const QString &password, const QString &algorithm);
     BindCheckResult checkLocalBind(const QString &uosid, const QString &uuid);
-    QList<int> securityQuestionsCheck();
     // 检查网络连接状态，不保证 AD 服务可达。
     bool getNetworkState();
     // 加载系统语言对应的外部 AD 翻译文件。
@@ -145,6 +155,16 @@ private:
     Dtk::Core::DConfig *m_accountCfg;
     Dtk::Core::DConfig *m_sessionUiCfg;
     QMap<QString, QString> m_adDomainErrorDetailMap;
+    // Write end of the pipe handed to SetSecretQuestions while a security
+    // question dialog is open; -1 when no session is pending.
+    int m_sqWriteFd = -1;
+    // Whether a SetSecretQuestions authentication request is in flight.
+    bool m_sqAuthPending = false;
+    // Incremented to invalidate callbacks of cancelled/superseded requests.
+    quint64 m_sqAuthRequestId = 0;
+    // Whether the daemon exposes HasSecretKey, i.e. supports security
+    // question based password reset.
+    bool m_hasSecretKeyInterface = true;
 };
 
 }   // namespace dccV25

@@ -20,6 +20,11 @@
 #include <QPainterPath>
 #include <QBuffer>
 #include <QTimer>
+#include <QDBusMessage>
+#include <QDBusConnection>
+#include <QDBusPendingCall>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
 
 #include <DSysInfo>
 
@@ -116,6 +121,30 @@ AccountsController::AccountsController(QObject *parent)
     });
 
     connect(m_model, &UserModel::quickLoginVisibleChanged, this, &AccountsController::quickLoginVisibleChanged);
+
+    connect(m_worker, &AccountsWorker::hasSecretKeyInterfaceAvailable,
+            this, &AccountsController::hasSecretKeyInterfaceChanged);
+
+    connect(m_worker, &AccountsWorker::checkAuthSuccess, this, [this](const QString &) {
+        Q_EMIT securityQuestionsAuthFinished(true, QString());
+    });
+    connect(m_worker, &AccountsWorker::checkAuthError, this, [this](const QString &error, const QString &) {
+        Q_EMIT securityQuestionsAuthFinished(false, error);
+    });
+
+    connect(m_worker, &AccountsWorker::securityQuestionsStatusChanged,
+            this, &AccountsController::securityQuestionsStatusChanged);
+
+    connect(m_model, &UserModel::securityQuestionsSetFinished, this, [this](const QString &, const QString &error) {
+        Q_EMIT securityQuestionsSetFinished(error);
+    });
+    connect(m_model, &UserModel::securityQuestionsCheckReplied, this,
+            [this](const QString &userId, const QList<int> &questions) {
+        QVariantList list;
+        for (int question : questions)
+            list.append(question);
+        Q_EMIT securityQuestionsCheckReplied(userId, list);
+    });
 
     QMetaObject::invokeMethod(m_worker, "active", Qt::QueuedConnection);
 }
@@ -653,6 +682,7 @@ void AccountsController::addUser(const QVariantMap &info)
     user->setPassword(pwd);
     user->setRepeatPassword(pwdRepeat);
     user->setPasswordHint(pwdHint);
+    user->setSecurityQuestions(convertSecurityQuestions(info["securityQuestions"].toList()));
 
     /* 设置用户组 */
     if (type == 1) {
@@ -694,6 +724,66 @@ void AccountsController::setPasswordHint(const QString &id, const QString &pwdHi
         if (!pwdHint.simplified().isEmpty())
             m_worker->setPasswordHint(user, pwdHint);
     }
+}
+
+bool AccountsController::requestSecurityQuestionsAuth()
+{
+    if (!m_worker) {
+        Q_EMIT securityQuestionsAuthFinished(false, QStringLiteral("worker is null"));
+        return false;
+    }
+    return m_worker->requestSecurityQuestionsAuth();
+}
+
+void AccountsController::cancelSecurityQuestions()
+{
+    if (m_worker)
+        m_worker->cancelSecurityQuestions();
+}
+
+void AccountsController::setSecurityQuestions(const QString &id, const QVariantList &questions)
+{
+    User *user = m_model->getUser(id);
+    if (!user || !m_worker)
+        return;
+
+    m_worker->setSecurityQuestions(user, convertSecurityQuestions(questions));
+}
+
+QString AccountsController::encryptSecurityAnswer(const QString &answer)
+{
+    return m_worker ? m_worker->encryptSecurityAnswer(answer) : QString();
+}
+
+void AccountsController::asyncSecurityQuestionsCheck(const QString &id)
+{
+    User *user = m_model->getUser(id);
+    if (user && m_worker)
+        m_worker->asyncSecurityQuestionsCheck(user);
+}
+
+bool AccountsController::hasSecretKeyInterface() const
+{
+    return m_worker ? m_worker->hasSecretKeyInterface() : true;
+}
+
+QString AccountsController::securityQuestionsStatus() const
+{
+    return m_worker ? m_worker->securityQuestionsStatus() : QStringLiteral("Enabled");
+}
+
+QList<SecretQuestionItem> AccountsController::convertSecurityQuestions(const QVariantList &questions) const
+{
+    QList<SecretQuestionItem> items;
+    items.reserve(questions.size());
+    for (const QVariant &value : questions) {
+        const QVariantMap map = value.toMap();
+        SecretQuestionItem item;
+        item.id = map.value("id").toInt();
+        item.encryptedAnswer = map.value("encryptedAnswer").toByteArray();
+        items.append(item);
+    }
+    return items;
 }
 
 int AccountsController::passwordAge(const QString &id) const

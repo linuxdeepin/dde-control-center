@@ -52,6 +52,7 @@ void UserModel::addUser(const QString &id, User *user)
     Q_ASSERT(!m_userList.contains(id));
 
     m_userList[id] = user;
+    m_domainUserCache.remove(user->name());
     connect(user, &User::currentAvatarChanged, this, [this, user](const QString &avatar){
         Q_EMIT avatarChanged(user->id(), avatar);
     });
@@ -65,6 +66,7 @@ void UserModel::addUser(const QString &id, User *user)
         Q_EMIT nopasswdLoginChanged(user->id(), enable);
     });
     connect(user, &User::groupsChanged, this, [this, user](const QStringList &groups){
+        m_domainUserCache.remove(user->name());
         Q_EMIT groupsChanged(user->id(), groups);
     });
     connect(user, &User::passwordModifyFinished, this, [this, user](const int exitCode, const bool domainUser, const QString &errorTxt){
@@ -85,6 +87,12 @@ void UserModel::addUser(const QString &id, User *user)
     connect(user, &User::passwordAgeChanged, this, [this, user](const int age){
         Q_EMIT passwordAgeChanged(user->id(), age);
     });
+    connect(user, &User::setSecurityQuestionsReplied, this, [this, user](const QString &error){
+        Q_EMIT securityQuestionsSetFinished(user->id(), error);
+    });
+    connect(user, &User::startSecurityQuestionsCheckReplied, this, [this, user](const QList<int> &questions){
+        Q_EMIT securityQuestionsCheckReplied(user->id(), questions);
+    });
 
     Q_EMIT userAdded(user);
 }
@@ -94,6 +102,7 @@ void UserModel::removeUser(const QString &id)
     Q_ASSERT(m_userList.contains(id));
 
     User *user = m_userList[id];
+    m_domainUserCache.remove(user->name());
     m_userList.remove(id);
 
     Q_EMIT userRemoved(user);
@@ -289,28 +298,34 @@ void UserModel::setADUserLogind(bool isADUserLogind)
 
 bool UserModel::isDomainUser(const QString &userName)
 {
+    const auto it = m_domainUserCache.constFind(userName);
+    if (it != m_domainUserCache.constEnd())
+        return it.value();
+
     // LDAP域账户
     for (const auto &user : userList()) {
         if (user->name() == userName && user->groups().contains("domain users")) {
+            m_domainUserCache.insert(userName, true);
             return true;
         }
     }
-    
+
+    bool isDomain = false;
     QDBusInterface interface("com.deepin.udcp.iam",
                              "/com/deepin/udcp/iam",
                              "com.deepin.udcp.iam",
                              QDBusConnection::systemBus());
-    if (!interface.isValid()) {
-        return false;
+    if (interface.isValid()) {
+        // 调用域管接口获取用户组，不为空则为域管用户
+        QDBusReply<QStringList> reply = interface.call("GetUserGroups", userName);
+        if (reply.error().type() == QDBusError::NoError) {
+            isDomain = !reply.value().isEmpty();
+            // 仅在查询成功时缓存，避免服务异常时把域用户误判为非域用户。
+            m_domainUserCache.insert(userName, isDomain);
+        }
     }
 
-    // 调用域管接口获取用户组，不为空则为域管用户
-    QDBusReply<QStringList> reply = interface.call("GetUserGroups", userName);
-    if (reply.error().type() == QDBusError::NoError && !reply.value().isEmpty()) {
-        return true;
-    }
-
-    return false;
+    return isDomain;
 }
 
 void UserModel::setDomainUserModifyPasswordEnable(bool enable)

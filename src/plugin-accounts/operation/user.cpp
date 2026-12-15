@@ -1,4 +1,4 @@
-//SPDX-FileCopyrightText: 2018 - 2023 UnionTech Software Technology Co., Ltd.
+//SPDX-FileCopyrightText: 2018 - 2026 UnionTech Software Technology Co., Ltd.
 //
 //SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -105,6 +105,11 @@ void User::setRepeatPassword(const QString &repeatPassword)
 void User::setPasswordHint(const QString &passwordHint)
 {
     m_passwordHint = passwordHint;
+}
+
+void User::setSecurityQuestions(const QList<SecretQuestionItem> &securityQuestions)
+{
+    m_securityQuestions = securityQuestions;
 }
 
 void User::setOnline(bool online)
