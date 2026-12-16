@@ -258,6 +258,7 @@ add_subdirectory(src/dcc-settings)
 add_subdirectory(src/shared-utils)
 #--------------------------plugins--------------------------
 add_subdirectory(src/plugin-accounts)
+add_subdirectory(src/security-question-helper)
 if (NOT DISABLE_AUTHENTICATION)
     add_subdirectory(src/plugin-authentication)
 endif()
