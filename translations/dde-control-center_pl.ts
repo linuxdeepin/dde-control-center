@@ -4173,11 +4173,11 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Show application menu in the title bar</source>
-        <translation type="unfinished"/>
+        <translation>Pokaż menu aplikacji na pasku tytułu</translation>
     </message>
     <message>
         <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
-        <translation type="unfinished"/>
+        <translation>Tylko dla aplikacji, których pasek tytułu jest rysowany przez menedżera okien. Uruchom ponownie aplikację, aby zastosować zmiany.</translation>
     </message>
     <message>
         <source>Extremely small</source>
