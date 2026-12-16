@@ -4172,7 +4172,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
-        <translation type="unfinished"/>
+        <translation>Disponível apenas para barras de título de janelas de aplicativos desenhadas pelo gerenciador de janelas. Reinicie o aplicativo para aplicar as alterações.</translation>
     </message>
     <message>
         <source>Extremely small</source>
