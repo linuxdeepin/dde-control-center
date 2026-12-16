@@ -859,7 +859,7 @@ void DisplayWorker::setMonitorRotate(Monitor *mon, const quint16 rotate)
                 continue;
             }
             auto *cfgHead = opCfg->enableHead(it.value());
-            if (m_model->displayMode() == MERGE_MODE || it.key() == mon) {
+            if (it.key() == mon) {
                 cfgHead->setTransform(dccRotate2wl(rotate));
             }
         }
