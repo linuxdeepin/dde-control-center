@@ -224,53 +224,82 @@ DccObject {
     }
 
     DccObject {
-        accessibleId: "PersonalizationTitleBarHeight"
-        name: "titleBarHeight"
+        name: "titleBarGroup"
         parentName: "personalization/windowEffect"
-        displayName: qsTr("Title Bar Height")
-        description: qsTr("Only suitable for application window title bars drawn by the window manager.")
         weight: 700
-        backgroundType: DccObject.Normal
-        pageType: DccObject.Editor
-        page: D.ComboBox {
-            Accessible.id: "WindowEffectPage_ComboBox"
-            flat: true
-            currentIndex: indexOfValue(dccData.model.titleBarHeight)
-            model: [
-                {
-                    text: qsTr("Extremely small"),
-                    value: 24
-                },
-                {
-                    text: qsTr("Small"),
-                    value: 32
-                },
-                {
-                    text: qsTr("Medium", "describe height of window title bar"),
-                    value: 40
-                },
-                {
-                    text: qsTr("Large"),
-                    value: 50
+        pageType: DccObject.Item
+        page: DccGroupView {}
+
+        DccObject {
+            accessibleId: "PersonalizationTitleBarHeight"
+            name: "titleBarHeight"
+            parentName: "personalization/windowEffect/titleBarGroup"
+            displayName: qsTr("Title Bar Height")
+            description: qsTr("Only suitable for application window title bars drawn by the window manager.")
+            weight: 1
+            backgroundType: DccObject.Normal
+            pageType: DccObject.Editor
+            page: D.ComboBox {
+                Accessible.id: "WindowEffectPage_ComboBox"
+                flat: true
+                currentIndex: indexOfValue(dccData.model.titleBarHeight)
+                model: [
+                    {
+                        text: qsTr("Extremely small"),
+                        value: 24
+                    },
+                    {
+                        text: qsTr("Small"),
+                        value: 32
+                    },
+                    {
+                        text: qsTr("Medium", "describe height of window title bar"),
+                        value: 40
+                    },
+                    {
+                        text: qsTr("Large"),
+                        value: 50
+                    }
+                ]
+
+                textRole: "text"
+                valueRole: "value"
+
+                onCurrentIndexChanged: {
+                    var selectedValue = model[currentIndex][valueRole]
+                    dccData.worker.setDiabledCompactToTitleHeight()
+                    dccData.worker.setTitleBarHeight(selectedValue)
                 }
-            ]
 
-            textRole: "text"
-            valueRole: "value"
-
-            onCurrentIndexChanged: {
-                var selectedValue = model[currentIndex][valueRole]
-                dccData.worker.setDiabledCompactToTitleHeight()
-                dccData.worker.setTitleBarHeight(selectedValue)
+                function indexOfValue(value) {
+                    for (var i = 0; i < model.length; i++) {
+                        if (model[i][valueRole] === value) {
+                            return i
+                        }
+                    }
+                    return -1
+                }
             }
+        }
 
-            function indexOfValue(value) {
-                for (var i = 0; i < model.length; i++) {
-                    if (model[i][valueRole] === value) {
-                        return i
+        DccObject {
+            accessibleId: "PersonalizationGlobalMenu"
+            name: "globalMenu"
+            parentName: "personalization/windowEffect/titleBarGroup"
+            displayName: qsTr("Show application menu in the title bar")
+            description: qsTr("Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.")
+            visible: dccData.model.globalMenuSupported
+            weight: 2
+            backgroundType: DccObject.Normal
+            pageType: DccObject.Editor
+            page: D.Switch {
+                Accessible.id: "WindowEffectPage_GlobalMenuSwitch"
+                checked: dccData.model.globalMenu
+                onCheckedChanged: {
+                    if (checked !== dccData.model.globalMenu) {
+                        dccData.worker.setGlobalMenu(checked)
                     }
                 }
-                return -1
             }
         }
     }

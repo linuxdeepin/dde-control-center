@@ -403,6 +403,11 @@ void PersonalizationWorker::setTitleBarHeight(int)
 
 }
 
+void PersonalizationWorker::setGlobalMenu(bool)
+{
+
+}
+
 void PersonalizationWorker::setDiabledCompactToTitleHeight()
 {
     if (m_personalizationConfig->value(TITLE_BAR_HEIGHT_SUPPORT_COMPACT_DISPLAY).toBool()) {

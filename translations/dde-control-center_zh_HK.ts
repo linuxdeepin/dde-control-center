@@ -4150,6 +4150,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>僅適用於窗口管理器繪製的應用標題欄</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation>標題欄顯示應用菜單</translation>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation>僅適用於窗口管理器繪製的應用標題欄，重啓應用生效</translation>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>極小</translation>
     </message>
@@ -4452,7 +4460,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>無</translation>
     </message>
 </context>
-
 <context>
     <name>SoundWorker</name>
     <message>
