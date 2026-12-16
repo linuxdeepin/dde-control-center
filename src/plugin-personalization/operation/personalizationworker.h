@@ -68,6 +68,7 @@ public Q_SLOTS:
     virtual void setActiveColor(const QString &hexColor);
     virtual void setWindowRadius(int radius);
     virtual void setTitleBarHeight(int value);
+    virtual void setGlobalMenu(bool value);
     virtual void setGlobalTheme(const QString &themeId);
     virtual void setAppearanceTheme(const QString &id, bool keepAuto = false);
     virtual void setIconTheme(const QString &id);

@@ -126,6 +126,22 @@ void PersonalizationModel::setTitleBarHeight(int titleBarHeight)
     Q_EMIT titleBarHeightChanged(titleBarHeight);
 }
 
+void PersonalizationModel::setGlobalMenu(bool globalMenu)
+{
+    if (m_globalMenu == globalMenu)
+        return;
+    m_globalMenu = globalMenu;
+    Q_EMIT globalMenuChanged(globalMenu);
+}
+
+void PersonalizationModel::setGlobalMenuSupported(bool supported)
+{
+    if (m_globalMenuSupported == supported)
+        return;
+    m_globalMenuSupported = supported;
+    Q_EMIT globalMenuSupportedChanged(supported);
+}
+
 void PersonalizationModel::setIsMoveWindow(bool value)
 {
     if (m_isMoveWindow != value) {
