@@ -4169,6 +4169,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>仅适用于窗口管理器绘制的应用标题栏</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation>标题栏显示应用菜单</translation>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation>仅适用于窗口管理器绘制的应用标题栏，重启应用生效</translation>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>极小</translation>
     </message>
