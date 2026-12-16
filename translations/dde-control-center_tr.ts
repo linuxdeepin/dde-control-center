@@ -4171,6 +4171,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>Sadece pencere yöneticisi tarafından çizilen uygulama penceresi başlık çubukları için uygundur.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Son derece küçük</translation>
     </message>
