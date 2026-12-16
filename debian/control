@@ -34,6 +34,7 @@ Build-Depends:
  systemd,
  libdareader-dev,
  libdeepin-pw-check-dev,
+ libcrypt-dev,
  libicu-dev,
  libwayland-dev,
  libxcursor-dev,
