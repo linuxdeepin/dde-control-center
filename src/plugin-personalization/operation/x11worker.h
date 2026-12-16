@@ -16,6 +16,7 @@ public:
 
 public Q_SLOTS:
     void setTitleBarHeight(int value) override;
+    void setGlobalMenu(bool value) override;
     void setWindowEffect(int value) override;
     void setMovedWindowOpacity(bool value) override;
     void setMiniEffect(int effect) override;
@@ -29,9 +30,11 @@ private Q_SLOTS:
 private:
     void onKWinConfigChanged(const QString &key);
     void onTitleHeightChanged();
+    void onGlobalMenuChanged();
     void loadSupportedEffects();
 
 private:
     Dtk::Core::DConfig *m_kwinTitleBarConfig = nullptr;
+    Dtk::Core::DConfig *m_kwinAppMenuConfig = nullptr;
     Dtk::Core::DConfig *m_kwinCompositingConfig = nullptr;
 };
