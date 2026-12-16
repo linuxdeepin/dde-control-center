@@ -11,13 +11,16 @@
 #include <QDBusPendingReply>
 #include <QTimer>
 #include <DConfig>
+#include <DGuiApplicationHelper>
 
 DCORE_USE_NAMESPACE
 Q_LOGGING_CATEGORY(DdcPersonnalizationX11Worker, "dcc-personalization-X11-woker")
 
 constexpr auto ORG_KDE_KWIN_DECORATION = "org.kde.kwin.decoration";
 constexpr auto ORG_KDE_KWIN_DECORATION_TITLEBAR = "org.kde.kwin.decoration.titlebar";
+constexpr auto ORG_KDE_KWIN_DECORATION_APPMENU = "org.kde.kwin.decoration.appmenu";
 constexpr auto TITLE_BAR_HEIGHT_KEY = "titlebarHeight";
+constexpr auto GLOBAL_MENU_KEY = "global-menu";
 constexpr auto DEFAULT_TITLE_BAR_HEIGHT_KEY = "defaultTitlebarHeight";
 constexpr auto WINDOW_EFFECT_TYPE_KEY = "user_type";
 constexpr auto ORG_KDE_KWIN = "org.kde.kwin";
@@ -34,12 +37,31 @@ X11Worker::X11Worker(PersonalizationModel *model, QObject *parent)
 {
     connect(m_kwinTitleBarConfig, &DConfig::valueChanged, this, &X11Worker::onKWinConfigChanged);
     connect(m_kwinCompositingConfig, &DConfig::valueChanged, this, &X11Worker::onKWinConfigChanged);
+
+    if (Dtk::Gui::DGuiApplicationHelper::isXWindowPlatform()) {
+        m_kwinAppMenuConfig = DConfig::create(ORG_KDE_KWIN_DECORATION, ORG_KDE_KWIN_DECORATION_APPMENU, "", this);
+        if (m_kwinAppMenuConfig && m_kwinAppMenuConfig->isValid()) {
+            qCDebug(DdcPersonnalizationX11Worker) << "KWin appmenu DConfig is valid";
+            connect(m_kwinAppMenuConfig, &DConfig::valueChanged, this, &X11Worker::onKWinConfigChanged);
+        } else {
+            delete m_kwinAppMenuConfig;
+            m_kwinAppMenuConfig = nullptr;
+            qCWarning(DdcPersonnalizationX11Worker) << "KWin appmenu DConfig is invalid, hide global menu setting:"
+                                                   << ORG_KDE_KWIN_DECORATION << ORG_KDE_KWIN_DECORATION_APPMENU;
+        }
+    } else {
+        qCDebug(DdcPersonnalizationX11Worker) << "Skip KWin appmenu DConfig initialization on non-X11 platform";
+    }
+    m_model->setGlobalMenuSupported(m_kwinAppMenuConfig != nullptr);
 }
 
 void X11Worker::active()
 {
     PersonalizationWorker::active();
     onTitleHeightChanged();
+    if (m_kwinAppMenuConfig) {
+        onGlobalMenuChanged();
+    }
     int windowEffectType = m_kwinCompositingConfig->value(WINDOW_EFFECT_TYPE_KEY).toInt();
     m_model->setWindowEffectType(windowEffectType);
     m_personalizationDBusProxy->isEffectLoaded(EffectMiniLampArg, this, SLOT(onMiniEffectChanged(bool)));
@@ -80,6 +102,18 @@ void X11Worker::setTitleBarHeight(int value)
     }
 }
 
+void X11Worker::setGlobalMenu(bool value)
+{
+    if (!m_kwinAppMenuConfig) {
+        qCWarning(DdcPersonnalizationX11Worker) << "Ignore setGlobalMenu because KWin appmenu DConfig is invalid:" << value;
+        return;
+    }
+    qCDebug(DdcPersonnalizationX11Worker) << "setGlobalMenu:" << value;
+    if (m_kwinAppMenuConfig->value(GLOBAL_MENU_KEY).toBool() != value) {
+        m_kwinAppMenuConfig->setValue(GLOBAL_MENU_KEY, value);
+    }
+}
+
 void X11Worker::setWindowEffect(int value)
 {
     qCDebug(DdcPersonnalizationX11Worker) << "windowSwitchWM switch to: " << value;
@@ -90,6 +124,8 @@ void X11Worker::onKWinConfigChanged(const QString &key)
 {
     if (key == TITLE_BAR_HEIGHT_KEY) {
         onTitleHeightChanged();
+    } else if (key == GLOBAL_MENU_KEY) {
+        onGlobalMenuChanged();
     } else if (key == WINDOW_EFFECT_TYPE_KEY) {
         int value = m_kwinCompositingConfig->value(key).toInt();
         m_model->setWindowEffectType(value);
@@ -103,6 +139,13 @@ void X11Worker::onTitleHeightChanged()
         titleBarHight = m_kwinTitleBarConfig->value(DEFAULT_TITLE_BAR_HEIGHT_KEY).toInt();
     }
     m_model->setTitleBarHeight(titleBarHight);
+}
+
+void X11Worker::onGlobalMenuChanged()
+{
+    const bool enabled = m_kwinAppMenuConfig->value(GLOBAL_MENU_KEY).toBool();
+    qCDebug(DdcPersonnalizationX11Worker) << "KWin global-menu changed:" << enabled;
+    m_model->setGlobalMenu(enabled);
 }
 
 void X11Worker::onMiniEffectChanged(bool value)

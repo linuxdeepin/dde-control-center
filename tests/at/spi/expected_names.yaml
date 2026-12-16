@@ -3073,77 +3073,91 @@ qml_elements:
   accessible_role: ''
   source_file: src/plugin-personalization/qml/WindowEffectPage.qml
   parent_type: ''
-  line: 122
+  line: 126
 - element_type: D.Switch
   id: minimizeEffectObject
   accessible_id: WindowEffectPage_Switch
   accessible_role: ''
   source_file: src/plugin-personalization/qml/WindowEffectPage.qml
   parent_type: ''
-  line: 132
+  line: 136
 - element_type: DccObject
   id: minimizeEffectObject
   accessible_id: PersonalizationMinimizeEffect
   accessible_role: ''
   source_file: src/plugin-personalization/qml/WindowEffectPage.qml
   parent_type: ''
-  line: 141
+  line: 145
 - element_type: CustomComboBox
   id: ''
   accessible_id: PersonalizationMinimizeEffectBox
   accessible_role: ''
   source_file: src/plugin-personalization/qml/WindowEffectPage.qml
   parent_type: ''
-  line: 153
+  line: 157
 - element_type: DccObject
   id: ''
   accessible_id: PersonalizationComputerSuspendsAfter
   accessible_role: ''
   source_file: src/plugin-personalization/qml/WindowEffectPage.qml
   parent_type: ''
-  line: 171
+  line: 175
 - element_type: DccObject
   id: ''
   accessible_id: PersonalizationTitleBarHeight
   accessible_role: ''
   source_file: src/plugin-personalization/qml/WindowEffectPage.qml
   parent_type: ''
-  line: 223
+  line: 234
 - element_type: D.ComboBox
   id: ''
   accessible_id: WindowEffectPage_ComboBox
   accessible_role: ''
   source_file: src/plugin-personalization/qml/WindowEffectPage.qml
   parent_type: ''
-  line: 232
+  line: 243
+- element_type: DccObject
+  id: ''
+  accessible_id: PersonalizationGlobalMenu
+  accessible_role: ''
+  source_file: src/plugin-personalization/qml/WindowEffectPage.qml
+  parent_type: ''
+  line: 286
+- element_type: D.Switch
+  id: ''
+  accessible_id: WindowEffectPage_GlobalMenuSwitch
+  accessible_role: ''
+  source_file: src/plugin-personalization/qml/WindowEffectPage.qml
+  parent_type: ''
+  line: 296
 - element_type: DccObject
   id: scrollBarObject
   accessible_id: PersonalizationScrollBar
   accessible_role: ''
   source_file: src/plugin-personalization/qml/WindowEffectPage.qml
   parent_type: ''
-  line: 275
+  line: 308
 - element_type: D.ComboBox
   id: ''
   accessible_id: WindowEffectPage_ComboBox_2
   accessible_role: ''
   source_file: src/plugin-personalization/qml/WindowEffectPage.qml
   parent_type: ''
-  line: 286
+  line: 319
 - element_type: DccObject
   id: ''
   accessible_id: PersonalizationCompact
   accessible_role: ''
   source_file: src/plugin-personalization/qml/WindowEffectPage.qml
   parent_type: ''
-  line: 310
+  line: 343
 - element_type: D.Switch
   id: ''
   accessible_id: WindowEffectPage_Switch_2
   accessible_role: ''
   source_file: src/plugin-personalization/qml/WindowEffectPage.qml
   parent_type: ''
-  line: 320
+  line: 353
 - element_type: DccObject
   id: ''
   accessible_id: PowerTurnOffTheMonitorAfter
