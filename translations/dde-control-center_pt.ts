@@ -4174,6 +4174,14 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
         <translation>Apenas adequado para aplicação nas barras de título das janelas desenhadas pelo gestor de janelas.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Extremamente pequeno</translation>
     </message>
