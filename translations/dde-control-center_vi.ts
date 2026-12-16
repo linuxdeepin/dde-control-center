@@ -4163,6 +4163,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>Chỉ phù hợp cho thanh tiêu đề cửa sổ của ứng dụng được vẽ bởi quản lý cửa sổ.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Rất nhỏ</translation>
     </message>
