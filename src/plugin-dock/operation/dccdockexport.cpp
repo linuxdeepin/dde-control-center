@@ -197,7 +197,7 @@ void DccDockExport::initDisplayModeConnection()
 
 void DccDockExport::initTreelandDisplayConnection()
 {
-    m_outputManager = new WQt::OutputManager(this);
+    m_outputManager = WQt::OutputManager::instance();
     m_outputGroupManager = new WQt::OutputGroupManager(this);
 
     connect(m_outputManager, &WQt::OutputManager::headAttached, this, [this](WQt::OutputHead *head) {

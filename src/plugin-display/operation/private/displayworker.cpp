@@ -136,7 +136,7 @@ void DisplayWorker::initTreeland()
     // treeland协议需要在主线程中初始化
     // 这些扩展通过 Qt Wayland 平台插件已有的 wl_registry 绑定，
     // 控制中心不再自建 registry
-    m_outputMgr = new WQt::OutputManager(this);
+    m_outputMgr = WQt::OutputManager::instance();
     connect(m_outputMgr, &WQt::OutputManager::activeChanged, this, &DisplayWorker::onOutputManagerActive);
 
     m_treelandOutputMgr = new WQt::TreeLandOutputManager(this);
@@ -217,11 +217,15 @@ void DisplayWorker::active()
 
 void DisplayWorker::saveChanges()
 {
-    clearBackup();
-    m_displayInter->Save().waitForFinished();
-    if (m_updateScale)
-        setUiScale(m_currentScale);
-    m_updateScale = false;
+    if (WQt::Utils::isTreeland()) {
+        m_treelandBackup.clear();
+    } else {
+        clearBackup();
+        m_displayInter->Save().waitForFinished();
+        if (m_updateScale)
+            setUiScale(m_currentScale);
+        m_updateScale = false;
+    }
 }
 
 void DisplayWorker::switchMode(const int mode, const QString &name)
@@ -990,6 +994,12 @@ void DisplayWorker::setMonitorEnable(Monitor *monitor, const bool enable)
 
 void DisplayWorker::applyChanges()
 {
+    if (WQt::Utils::isTreeland()) {
+        // Treeland applies configurations immediately through
+        // wlr-output-management; the delayed ApplyChanges/Save cycle used by
+        // the X11 daemon is not applicable here.
+        return;
+    }
     if (!m_timer->isActive()) {
         m_timer->start();
     }
@@ -1055,7 +1065,44 @@ void DisplayWorker::setCurrentFillMode(Monitor *mon, const QString fillMode)
 
 void DisplayWorker::backupConfig()
 {
-    m_displayConfig = m_displayInter->GetConfig();
+    if (WQt::Utils::isTreeland()) {
+        m_treelandBackup.clear();
+        for (auto it(m_wl_monitors.cbegin()); it != m_wl_monitors.cend(); ++it) {
+            Monitor *mon = it.key();
+            WQt::OutputHead *head = it.value();
+            TreelandBackupState state;
+            state.enabled = head->property(WQt::OutputHead::Enabled).toBool();
+            auto *mode = head->property(WQt::OutputHead::CurrentMode).value<WQt::OutputMode *>();
+            if (mode) {
+                state.modeWidth = mode->size().width();
+                state.modeHeight = mode->size().height();
+                state.modeRefresh = mode->refreshRate();
+            } else {
+                // CurrentMode may be transiently unavailable while the
+                // compositor is updating the head; fall back to the state
+                // cached by the Monitor model.
+                const Resolution current = mon->currentMode();
+                state.modeWidth = current.width();
+                state.modeHeight = current.height();
+                state.modeRefresh = qRound(current.rate() * 1000.0);
+            }
+            state.position = head->property(WQt::OutputHead::Position).toPoint();
+            state.scale = head->property(WQt::OutputHead::Scale).toDouble();
+            state.transform = head->property(WQt::OutputHead::Transform).toInt();
+            m_treelandBackup.insert(head, state);
+            qCDebug(DdcDisplayWorker) << "backupConfig treeland: head" << mon->name()
+                                      << "enabled" << state.enabled
+                                      << "mode" << state.modeWidth << "x" << state.modeHeight
+                                      << "@" << state.modeRefresh << "mHz"
+                                      << "currentMode" << mode
+                                      << "position" << state.position
+                                      << "scale" << state.scale
+                                      << "transform" << state.transform;
+        }
+        qCDebug(DdcDisplayWorker) << "backupConfig treeland: saved" << m_treelandBackup.size() << "heads";
+    } else {
+        m_displayConfig = m_displayInter->GetConfig();
+    }
 }
 
 void DisplayWorker::clearBackup()
@@ -1065,23 +1112,102 @@ void DisplayWorker::clearBackup()
 
 void DisplayWorker::resetBackup()
 {
-    // TODO: can't use in treeland
-    if (!m_displayConfig.isEmpty()) {
+    if (WQt::Utils::isTreeland()) {
+        qCDebug(DdcDisplayWorker) << "resetBackup treeland: backup heads" << m_treelandBackup.size();
+        if (m_treelandBackup.isEmpty()) {
+            qCWarning(DdcDisplayWorker) << "resetBackup treeland: no backup state to restore";
+            return;
+        }
 
-        QJsonDocument doc = QJsonDocument::fromJson(m_displayConfig.toLatin1());
-        QJsonObject jsonObj = doc.object();
+        auto *opCfg = m_outputMgr ? m_outputMgr->createConfiguration() : nullptr;
+        if (!opCfg) {
+            qCWarning(DdcDisplayWorker) << "resetBackup treeland: failed to create configuration";
+            return;
+        }
 
-        QDateTime time = QDateTime::currentDateTime();
-        int offset = time.offsetFromUtc() / 60;
-        bool negative = offset < 0;
-        if (negative)
-            offset = -offset;
+        for (auto it(m_treelandBackup.cbegin()); it != m_treelandBackup.cend(); ++it) {
+            WQt::OutputHead *head = it.key();
+            const TreelandBackupState &state = it.value();
+            if (!m_wl_monitors.values().contains(head)) {
+                qCWarning(DdcDisplayWorker) << "resetBackup treeland: skip removed head" << head;
+                continue;
+            }
+            const QString headName = head->property(WQt::OutputHead::Name).toString();
+            qCDebug(DdcDisplayWorker) << "resetBackup treeland: restoring head" << head
+                                      << headName << "enabled" << state.enabled
+                                      << "mode" << state.modeWidth << "x" << state.modeHeight
+                                      << "@" << state.modeRefresh << "mHz";
+            if (!state.enabled) {
+                opCfg->disableHead(head);
+                continue;
+            }
+            auto *cfgHead = opCfg->enableHead(head);
+            if (!cfgHead) {
+                qCWarning(DdcDisplayWorker) << "resetBackup treeland: failed to enable head" << headName;
+                continue;
+            }
 
-        jsonObj.insert("UpdateAt", QString("%1%2%3:%4").arg(time.toString("yyyy-MM-ddThh:mm:ss.zzz000000")).arg(negative ? '-' : '+').arg(offset / 60, 2, 10, QChar('0')).arg(offset % 60, 2, 10, QChar('0')));
-        doc.setObject(jsonObj);
+            if (state.modeWidth > 0 && state.modeHeight > 0) {
+                WQt::OutputMode *mode = nullptr;
+                for (auto *candidate : head->property(WQt::OutputHead::Modes).value<QList<WQt::OutputMode *>>()) {
+                    if (candidate->size().width() != state.modeWidth || candidate->size().height() != state.modeHeight)
+                        continue;
+                    if (state.modeRefresh > 0 && qAbs(candidate->refreshRate() - state.modeRefresh) > 1)
+                        continue;
+                    mode = candidate;
+                    break;
+                }
+                if (mode) {
+                    qCDebug(DdcDisplayWorker) << "resetBackup treeland: setMode" << mode
+                                              << mode->size() << mode->refreshRate();
+                    cfgHead->setMode(mode);
+                } else {
+                    // The old mode object may have disappeared or been
+                    // updated in place; restore the mode by its spec.
+                    qCDebug(DdcDisplayWorker) << "resetBackup treeland: no matching mode, setCustomMode"
+                                              << state.modeWidth << state.modeHeight << state.modeRefresh;
+                    cfgHead->setCustomMode(QSize(state.modeWidth, state.modeHeight), state.modeRefresh);
+                }
+            } else {
+                qCWarning(DdcDisplayWorker) << "resetBackup treeland: backup has no mode for head" << headName;
+            }
+            cfgHead->setPosition(state.position);
+            cfgHead->setScale(state.scale);
+            cfgHead->setTransform(state.transform);
+        }
+        connect(opCfg, &WQt::OutputConfiguration::succeeded, opCfg, [opCfg]() {
+            qCDebug(DdcDisplayWorker) << "resetBackup treeland: configuration succeeded";
+            opCfg->deleteLater();
+        });
+        connect(opCfg, &WQt::OutputConfiguration::failed, opCfg, [opCfg]() {
+            qCWarning(DdcDisplayWorker) << "resetBackup treeland: configuration failed";
+            opCfg->deleteLater();
+        });
+        connect(opCfg, &WQt::OutputConfiguration::canceled, opCfg, [opCfg]() {
+            qCWarning(DdcDisplayWorker) << "resetBackup treeland: configuration canceled";
+            opCfg->deleteLater();
+        });
+        qCDebug(DdcDisplayWorker) << "resetBackup treeland: applying configuration";
+        opCfg->apply();
+        m_treelandBackup.clear();
+    } else {
+        if (!m_displayConfig.isEmpty()) {
 
-        m_displayInter->SetConfig(doc.toJson(QJsonDocument::Compact));
-        clearBackup();
+            QJsonDocument doc = QJsonDocument::fromJson(m_displayConfig.toLatin1());
+            QJsonObject jsonObj = doc.object();
+
+            QDateTime time = QDateTime::currentDateTime();
+            int offset = time.offsetFromUtc() / 60;
+            bool negative = offset < 0;
+            if (negative)
+                offset = -offset;
+
+            jsonObj.insert("UpdateAt", QString("%1%2%3:%4").arg(time.toString("yyyy-MM-ddThh:mm:ss.zzz000000")).arg(negative ? '-' : '+').arg(offset / 60, 2, 10, QChar('0')).arg(offset % 60, 2, 10, QChar('0')));
+            doc.setObject(jsonObj);
+
+            m_displayInter->SetConfig(doc.toJson(QJsonDocument::Compact));
+            clearBackup();
+        }
     }
 }
 
@@ -1090,12 +1216,17 @@ void DisplayWorker::setMonitorResolution(Monitor *mon, const int mode)
     m_model->setmodeChanging(true);
     if (WQt::Utils::isTreeland()) {
         auto *opCfg = m_outputMgr ? m_outputMgr->createConfiguration() : nullptr;
-        if (!opCfg)
+        if (!opCfg) {
+            qCWarning(DdcDisplayWorker) << "setMonitorResolution: failed to create configuration";
             return;
+        }
 
         auto res = mon->getResolutionById(mode);
-        if (!res.has_value())
+        if (!res.has_value()) {
+            qCWarning(DdcDisplayWorker) << "setMonitorResolution: invalid mode id" << mode;
+            opCfg->deleteLater();
             return;
+        }
 
         for (auto it(m_wl_monitors.cbegin()); it != m_wl_monitors.cend(); ++it) {
             if (!it.key()->enable()) {
@@ -1104,14 +1235,34 @@ void DisplayWorker::setMonitorResolution(Monitor *mon, const int mode)
             }
             auto *cfgHead = opCfg->enableHead(it.value());
             if (it.key() == mon) {
+                bool modeSet = false;
                 for (auto *mode : it.value()->property(WQt::OutputHead::Modes).value<QList<WQt::OutputMode *>>()) {
                     if (mode->size().width() == res.value().width() && mode->size().height() == res.value().height() && qFuzzyCompare(mode->refreshRate() * 0.001, res.value().rate())) {
+                        qCDebug(DdcDisplayWorker) << "setMonitorResolution: setMode" << mode << mode->size() << mode->refreshRate();
                         cfgHead->setMode(mode);
+                        modeSet = true;
                         break;
                     }
                 }
+                if (!modeSet) {
+                    qCWarning(DdcDisplayWorker) << "setMonitorResolution: no matching mode for"
+                                                << res.value().width() << "x" << res.value().height()
+                                                << "@" << res.value().rate() << "on" << it.key()->name();
+                }
             }
         }
+        connect(opCfg, &WQt::OutputConfiguration::succeeded, opCfg, [opCfg]() {
+            qCDebug(DdcDisplayWorker) << "setMonitorResolution: configuration succeeded";
+            opCfg->deleteLater();
+        });
+        connect(opCfg, &WQt::OutputConfiguration::failed, opCfg, [opCfg]() {
+            qCWarning(DdcDisplayWorker) << "setMonitorResolution: configuration failed";
+            opCfg->deleteLater();
+        });
+        connect(opCfg, &WQt::OutputConfiguration::canceled, opCfg, [opCfg]() {
+            qCWarning(DdcDisplayWorker) << "setMonitorResolution: configuration canceled";
+            opCfg->deleteLater();
+        });
         opCfg->apply();
     } else {
         MonitorDBusProxy *inter = m_monitors.value(mon);
@@ -1417,9 +1568,11 @@ void DisplayWorker::wlMonitorAdded(WQt::OutputHead *head)
         }
         case WQt::OutputHead::CurrentMode: {
             Resolution currentRes = createResolutionFromMode(head->property(WQt::OutputHead::CurrentMode).value<WQt::OutputMode *>());
-            mon->setCurrentMode(currentRes);
-            mon->setW(currentRes.width());
-            mon->setH(currentRes.height());
+            if (currentRes.id() != 0) {
+                mon->setCurrentMode(currentRes);
+                mon->setW(currentRes.width());
+                mon->setH(currentRes.height());
+            }
 
             ResolutionList resolutionList;
             for (auto *mode : head->property(WQt::OutputHead::Modes).value<QList<WQt::OutputMode *>>()) {
@@ -1539,6 +1692,7 @@ void DisplayWorker::clearAllMonitors()
     // here — only drop our own per-monitor state and the model's list.
     const auto monitors = m_wl_monitors.keys();
     m_wl_monitors.clear();
+    m_treelandBackup.clear();
 
     for (auto *monitor : monitors) {
         if (!monitor)
@@ -1600,6 +1754,7 @@ void DisplayWorker::wlMonitorRemoved(WQt::OutputHead *head)
 #endif
     if (m_uuidHeadMgr)
         m_uuidHeadMgr->removeHead(head->get());
+    m_treelandBackup.remove(head);
     head->deleteLater();
 
     m_wl_monitors.remove(monitor);
