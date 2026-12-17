@@ -31,6 +31,8 @@ public:
     OutputManager(QObject *parent = nullptr);
     ~OutputManager() override;
 
+    static OutputManager *instance();
+
     WQt::OutputConfiguration *createConfiguration();
     QList<WQt::OutputHead *> heads();
 

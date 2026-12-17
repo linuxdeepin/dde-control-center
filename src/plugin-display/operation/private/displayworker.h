@@ -43,6 +43,21 @@ class ColorControl;
 
 namespace dccV25 {
 class DisplayModel;
+
+// Snapshot of one OutputHead's state, used for Treeland backup/revert.
+struct TreelandBackupState {
+    bool enabled = false;
+    // Store the mode specification instead of a WQt::OutputMode pointer.
+    // Mode objects can be destroyed/replaced while switching modes and their
+    // properties may be updated in place, so the pointer captured at backup
+    // time is not a reliable snapshot.
+    int modeWidth = 0;
+    int modeHeight = 0;
+    int modeRefresh = 0; // mHz
+    QPoint position;
+    double scale = 1.0;
+    int transform = 0;
+};
 class DisplayWorker : public QObject
 {
     Q_OBJECT
@@ -219,6 +234,9 @@ private:
     int m_tcMinValue;
     int m_defaultMode;
     QMap<QString, QList<QPointer<Monitor>>> m_videoWallpaperMonitors;
+
+    // Treeland backup snapshot: maps each OutputHead to its pre-change state.
+    QMap<WQt::OutputHead *, TreelandBackupState> m_treelandBackup;
 };
 }
 

@@ -757,9 +757,7 @@ DccObject {
                         return
                     }
                     screen.currentResolution = currentValue
-                    if (dccData.isX11) {
-                        dialogDelayTimer.showDelayed(this, getControlCenterScreen())
-                    }
+                    dialogDelayTimer.showDelayed(this, getControlCenterScreen())
                 }
             }
         }
@@ -845,9 +843,7 @@ DccObject {
                         return
                     }
                     screen.currentFillMode = currentValue
-                    if (dccData.isX11) {
-                        dialogDelayTimer.showDelayed(this, getControlCenterScreen())
-                    }
+                    dialogDelayTimer.showDelayed(this, getControlCenterScreen())
                 }
             }
         }
@@ -880,9 +876,7 @@ DccObject {
                         return
                     }
                     screen.currentRate = currentValue
-                    if (dccData.isX11) {
-                        dialogDelayTimer.showDelayed(this, getControlCenterScreen())
-                    }
+                    dialogDelayTimer.showDelayed(this, getControlCenterScreen())
                 }
             }
         }
@@ -926,9 +920,7 @@ DccObject {
                 onActivated: {
                     if (screen.rotate !== currentValue) {
                         screen.rotate = currentValue
-                        if (dccData.isX11) {
-                            dialogDelayTimer.showDelayed(this, getControlCenterScreen())
-                        }
+                        dialogDelayTimer.showDelayed(this, getControlCenterScreen())
                     }
                 }
             }

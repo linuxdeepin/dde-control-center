@@ -8,8 +8,10 @@
 
 #include <wayland-client.h>
 
+#include <QCoreApplication>
 #include <QDebug>
 #include <QLoggingCategory>
+#include <QPointer>
 
 /**
  * Output Manager
@@ -30,6 +32,15 @@ WQt::OutputManager::OutputManager(QObject *parent)
 WQt::OutputManager::~OutputManager()
 {
     clearHeads();
+}
+
+WQt::OutputManager *WQt::OutputManager::instance()
+{
+    static QPointer<OutputManager> s_instance;
+    if (!s_instance) {
+        s_instance = new OutputManager(QCoreApplication::instance());
+    }
+    return s_instance;
 }
 
 QList<WQt::OutputHead *> WQt::OutputManager::heads()
@@ -183,6 +194,14 @@ void WQt::OutputHead::zwlr_output_head_v1_current_mode(struct ::zwlr_output_mode
             mCurrentMode = m;
             break;
         }
+    }
+    qCDebug(DccWayQt) << "OutputHead current_mode:" << this << "raw:" << mode
+                      << "resolved:" << mCurrentMode << "mModes:" << mModes.size()
+                      << "size:" << (mCurrentMode ? mCurrentMode->size() : QSize())
+                      << "refresh:" << (mCurrentMode ? mCurrentMode->refreshRate() : 0);
+    if (!mCurrentMode) {
+        qCWarning(DccWayQt) << "OutputHead current_mode unresolved for raw mode" << mode
+                            << "on head" << this;
     }
 
     Q_EMIT changed(WQt::OutputHead::CurrentMode);
