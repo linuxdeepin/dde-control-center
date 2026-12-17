@@ -1094,7 +1094,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
 
     <message>
         <source>Set Up Security Questions for Password Reset</source>
-        <translation type="unfinished"/>
+        <translation>設定安全問題用於重置密碼</translation>
     </message>
 </context>
 <context>
@@ -2377,15 +2377,15 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>重置密碼設定</translation>
     </message>
     <message>
         <source>For logging in when you forget your password</source>
-        <translation type="unfinished"/>
+        <translation>用於忘記密碼時登錄</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"/>
+        <translation>去設定</translation>
     </message>
 </context>
 <context>
@@ -3127,63 +3127,63 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>What is the name of the city where you were born?</source>
-        <translation type="unfinished"/>
+        <translation>你出生的城市的名稱是什麼？</translation>
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"/>
+        <translation>你的母校名稱是什麼？</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
-        <translation type="unfinished"/>
+        <translation>你最愛的人是誰？</translation>
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation type="unfinished"/>
+        <translation>你最喜歡的動物是什麼？</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
-        <translation type="unfinished"/>
+        <translation>你最喜歡的音樂是什麼？</translation>
     </message>
     <message>
         <source>What is your nickname?</source>
-        <translation type="unfinished"/>
+        <translation>你的暱稱叫什麼？</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>重置密碼</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>取消連接</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <source>Confirm</source>
-        <translation>確認</translation>
+        <translation>確定</translation>
     </message>
     <message>
         <source>Answer %1 (Required)</source>
-        <translation type="unfinished"/>
+        <translation>答案%1（必填）</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>內容不能為空</translation>
     </message>
     <message>
         <source>Remaining attempts: %1</source>
-        <translation type="unfinished"/>
+        <translation>剩餘嘗試次數：%1</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>嘗試次數過多，請稍後再試。</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"/>
+        <translation>嘗試次數過多，請在 %1 分鐘後重試。</translation>
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"/>
+        <translation>一個或多個答案不正確，還可以嘗試%1次！</translation>
     </message>
     <message>
         <source>It cannot be empty</source>
@@ -4562,168 +4562,168 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SecurityQuestionVerificationDialog</name>
     <message>
         <source>Remaining attempts: %1</source>
-        <translation type="unfinished"/>
+        <translation>剩餘嘗試次數：%1</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"/>
+        <translation>嘗試次數過多，請在 %1 分鐘後重試。</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>內容不能為空</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>重置密碼</translation>
     </message>
     <message>
         <source>Please answer the following security questions to reset your password</source>
-        <translation type="unfinished"/>
+        <translation>請回答以下安全問題，重置您的密碼</translation>
     </message>
     <message>
         <source>question%1</source>
-        <translation type="unfinished"/>
+        <translation>問題%1</translation>
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>答案%1</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>必填</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>嘗試次數過多，請稍後再試。</translation>
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"/>
+        <translation>一個或多個答案不正確，還可以嘗試%1次！</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>取消</translation>
     </message>
     <message>
         <source>Confirm</source>
-        <translation type="unfinished"/>
+        <translation>確定</translation>
     </message>
 </context>
 <context>
     <name>PasswordResetDialog</name>
     <message>
         <source>Password cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>密碼不能為空</translation>
     </message>
     <message>
         <source>Passwords do not match</source>
-        <translation type="unfinished"/>
+        <translation>密碼不一致</translation>
     </message>
     <message>
         <source>The hint is visible to all users. Do not include the password here.</source>
-        <translation type="unfinished"/>
+        <translation>密碼提示對所有人可見，切勿包含具體密碼資訊</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>重置密碼</translation>
     </message>
     <message>
         <source>Resetting the password will clear the data stored in the keyring.</source>
-        <translation type="unfinished"/>
+        <translation>重設密碼將會清除金鑰環內已儲存的資料</translation>
     </message>
     <message>
         <source>New password</source>
-        <translation type="unfinished"/>
+        <translation>新密碼</translation>
     </message>
     <message>
         <source>Repeat Password</source>
-        <translation type="unfinished"/>
+        <translation>重複密碼</translation>
     </message>
     <message>
         <source>Password hint</source>
-        <translation type="unfinished"/>
+        <translation>密碼提示</translation>
     </message>
     <message>
         <source>Failed to reset password, please try again.</source>
-        <translation type="unfinished"/>
+        <translation>重置密碼失敗，請重試</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>取消</translation>
     </message>
 </context>
 <context>
     <name>SecurityQuestionsLayout</name>
     <message>
         <source>What is the name of the city where you were born?</source>
-        <translation type="unfinished"/>
+        <translation>你出生的城市的名稱是什麼？</translation>
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"/>
+        <translation>你的母校名稱是什麼？</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
-        <translation type="unfinished"/>
+        <translation>你最愛的人是誰？</translation>
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation type="unfinished"/>
+        <translation>你最喜歡的動物是什麼？</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
-        <translation type="unfinished"/>
+        <translation>你最喜歡的音樂是什麼？</translation>
     </message>
     <message>
         <source>What is your nickname?</source>
-        <translation type="unfinished"/>
+        <translation>你的暱稱叫什麼？</translation>
     </message>
     <message>
         <source>Please select question%1</source>
-        <translation type="unfinished"/>
+        <translation>請選擇安全問題%1</translation>
     </message>
     <message>
         <source>Please select a security question first</source>
-        <translation type="unfinished"/>
+        <translation>請先選擇安全問題</translation>
     </message>
     <message>
         <source>This field is required</source>
-        <translation type="unfinished"/>
+        <translation>此欄位必填</translation>
     </message>
     <message>
         <source>question%1</source>
-        <translation type="unfinished"/>
+        <translation>問題%1</translation>
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>答案%1</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>必填</translation>
     </message>
     <message>
         <source>Answer cannot exceed 30 characters</source>
-        <translation type="unfinished"/>
+        <translation>答案不能超過30個字元</translation>
     </message>
 </context>
 <context>
     <name>SecurityQuestionsDialog</name>
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>重置密碼設定</translation>
     </message>
     <message>
         <source>If you forget your password, you can reset it via the following security questions</source>
-        <translation type="unfinished"/>
+        <translation>如果忘記密碼，可通過驗證以下安全問題重置密碼</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>取消</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"/>
+        <translation>儲存</translation>
     </message>
 </context>
 <context>
@@ -4754,7 +4754,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>The hint is visible to all users. Do not include the password here.</source>
-        <translation>密碼提示對所有人可見，切勿包含具體密碼訊息</translation>
+        <translation>密碼提示對所有人可見，切勿包含具體密碼資訊</translation>
     </message>
 </context>
 <context>
