@@ -4647,15 +4647,15 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     </message>
     <message>
         <source>Password hint</source>
-        <translation type="unfinished"/>
+        <translation>Pista de la contrasenya</translation>
     </message>
     <message>
         <source>Failed to reset password, please try again.</source>
-        <translation type="unfinished"/>
+        <translation>Ha fallat restablir la contrasenya. Si us plau, torneu-ho a intentar.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Cancel·la</translation>
     </message>
 </context>
 <context>
