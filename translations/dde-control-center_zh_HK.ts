@@ -2384,8 +2384,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation>智能降噪</translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>噪音抑制</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2407,6 +2407,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>輸入設備</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation>智能降噪</translation>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
