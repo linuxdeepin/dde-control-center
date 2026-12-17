@@ -4712,7 +4712,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SecurityQuestionsDialog</name>
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>Configurações de redefinição de senha</translation>
     </message>
     <message>
         <source>If you forget your password, you can reset it via the following security questions</source>
