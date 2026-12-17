@@ -1096,7 +1096,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
 
     <message>
         <source>Set Up Security Questions for Password Reset</source>
-        <translation type="unfinished"/>
+        <translation>Configurar perguntas de segurança para redefinir a senha</translation>
     </message>
 </context>
 <context>
@@ -2378,11 +2378,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>Configurações de redefinição de senha</translation>
     </message>
     <message>
         <source>For logging in when you forget your password</source>
-        <translation type="unfinished"/>
+        <translation>Para fazer login caso esqueça sua senha</translation>
     </message>
     <message>
         <source>Settings</source>
