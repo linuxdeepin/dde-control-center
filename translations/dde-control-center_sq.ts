@@ -4706,30 +4706,30 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>E domosdoshme</translation>
     </message>
     <message>
         <source>Answer cannot exceed 30 characters</source>
-        <translation type="unfinished"/>
+        <translation>Përgjigja s’mund të tejkalojë 30 shenja</translation>
     </message>
 </context>
 <context>
     <name>SecurityQuestionsDialog</name>
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>Rregullime Ricaktimi Fjalëkalimi</translation>
     </message>
     <message>
         <source>If you forget your password, you can reset it via the following security questions</source>
-        <translation type="unfinished"/>
+        <translation>Nëse harroni fjalëkalimin tuaj, mund ta ricaktoni përmes pyetjeve vijuese të sigurisë</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Anuloje</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"/>
+        <translation>Ruaje</translation>
     </message>
 </context>
 <context>
