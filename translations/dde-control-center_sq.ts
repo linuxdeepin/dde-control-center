@@ -1100,7 +1100,7 @@ UnionTech Software Technology Co., Ltd. është e përkushtuar të studiojë dhe
 
     <message>
         <source>Set Up Security Questions for Password Reset</source>
-        <translation type="unfinished"/>
+        <translation>Ujdisni Pyetje Sigurie për Ricaktim Fjalëkalimi</translation>
     </message>
 </context>
 <context>
@@ -2383,15 +2383,15 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
 
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>Rregullime Ricaktimi Fjalëkalimi</translation>
     </message>
     <message>
         <source>For logging in when you forget your password</source>
-        <translation type="unfinished"/>
+        <translation>Për hyrje kur harroni fjalëkalimin tuaj</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"/>
+        <translation>Rregullime</translation>
     </message>
 </context>
 <context>
@@ -3133,11 +3133,11 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>What is the name of the city where you were born?</source>
-        <translation type="unfinished"/>
+        <translation>Cili është emri i qytetit ku u lindët?</translation>
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"/>
+        <translation>Cili është emri i shkollës tuaj?</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
