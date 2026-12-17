@@ -3132,7 +3132,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"/>
+        <translation>Em qual escola você estudou?</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
