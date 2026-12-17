@@ -3137,19 +3137,19 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"/>
+        <translation>Com es deia l&apos;institut o la facultat on vau anar?</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
-        <translation type="unfinished"/>
+        <translation>Qui és la persona que més estimeu?</translation>
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation type="unfinished"/>
+        <translation>Quin és el vostre animal favorit?</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
-        <translation type="unfinished"/>
+        <translation>Quina és la música preferida?</translation>
     </message>
     <message>
         <source>What is your nickname?</source>
