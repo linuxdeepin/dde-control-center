@@ -4717,19 +4717,19 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     <name>SecurityQuestionsDialog</name>
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>Configuració del restabliment de la contrasenya</translation>
     </message>
     <message>
         <source>If you forget your password, you can reset it via the following security questions</source>
-        <translation type="unfinished"/>
+        <translation>Si oblideu la contrasenya, la podeu restablir mitjançant les preguntes de seguretat següents:</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Cancel·la</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"/>
+        <translation>Desa</translation>
     </message>
 </context>
 <context>
