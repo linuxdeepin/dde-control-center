@@ -4646,7 +4646,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Failed to reset password, please try again.</source>
-        <translation type="unfinished"/>
+        <translation>Não foi possível redefinir a senha. Tente novamente.</translation>
     </message>
     <message>
         <source>Cancel</source>
