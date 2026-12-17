@@ -3153,11 +3153,11 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     </message>
     <message>
         <source>What is your nickname?</source>
-        <translation type="unfinished"/>
+        <translation>Quin sobrenom teniu?</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>Restableix la contrasenya</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -3169,7 +3169,7 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     </message>
     <message>
         <source>Answer %1 (Required)</source>
-        <translation type="unfinished"/>
+        <translation>Resposta %1 (Cal)</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
