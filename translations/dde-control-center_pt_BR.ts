@@ -4677,11 +4677,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>What is your nickname?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é o seu apelido?</translation>
     </message>
     <message>
         <source>Please select question%1</source>
-        <translation type="unfinished"/>
+        <translation>Selecione a pergunta %1</translation>
     </message>
     <message>
         <source>Please select a security question first</source>
