@@ -4686,31 +4686,31 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     </message>
     <message>
         <source>Please select question%1</source>
-        <translation type="unfinished"/>
+        <translation>Seleccioneu la pregunta %1</translation>
     </message>
     <message>
         <source>Please select a security question first</source>
-        <translation type="unfinished"/>
+        <translation>Si us plau, seleccioneu primer una pregunta de seguretat.</translation>
     </message>
     <message>
         <source>This field is required</source>
-        <translation type="unfinished"/>
+        <translation>Cal aquest camp.</translation>
     </message>
     <message>
         <source>question%1</source>
-        <translation type="unfinished"/>
+        <translation>pregunta %1</translation>
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>resposta %1</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>Cal</translation>
     </message>
     <message>
         <source>Answer cannot exceed 30 characters</source>
-        <translation type="unfinished"/>
+        <translation>La resposta no pot superar els 30 caràcters.</translation>
     </message>
 </context>
 <context>
