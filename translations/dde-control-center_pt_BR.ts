@@ -3164,7 +3164,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Answer %1 (Required)</source>
-        <translation type="unfinished"/>
+        <translation>Resposta para %1 (obrigatório)</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
