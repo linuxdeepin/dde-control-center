@@ -3168,7 +3168,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>O conteúdo não pode ficar vazio</translation>
     </message>
     <message>
         <source>Remaining attempts: %1</source>
