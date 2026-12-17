@@ -4650,26 +4650,26 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Cancelar</translation>
     </message>
 </context>
 <context>
     <name>SecurityQuestionsLayout</name>
     <message>
         <source>What is the name of the city where you were born?</source>
-        <translation type="unfinished"/>
+        <translation>Em qual cidade você nasceu?</translation>
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"/>
+        <translation>Em qual escola você estudou?</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
-        <translation type="unfinished"/>
+        <translation>Quem é a pessoa que você mais ama?</translation>
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é o seu animal favorito?</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
