@@ -4614,11 +4614,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>PasswordResetDialog</name>
     <message>
         <source>Password cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>A senha não pode ficar vazia</translation>
     </message>
     <message>
         <source>Passwords do not match</source>
-        <translation type="unfinished"/>
+        <translation>As senhas não coincidem</translation>
     </message>
     <message>
         <source>The hint is visible to all users. Do not include the password here.</source>
