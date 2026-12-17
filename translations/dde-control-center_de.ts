@@ -1511,7 +1511,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Subject to your local laws and regulations, it is currently unavailable in your region.</source>
-        <translation type="unfinished"/>
+        <translation>Aufgrund ihrer örtlichen Gesetze und Beschränkungen ist es in ihrer Region nicht verfügbar.</translation>
     </message>
 </context>
 <context>
