@@ -3545,7 +3545,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"/>
+        <translation>Intelligente Rauschen-Entfernung konnte nicht abgeschaltet werden, bitte später erneut versuchen.</translation>
     </message>
 </context>
 <context>
@@ -4157,7 +4157,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Show application menu in the title bar</source>
-        <translation type="unfinished"/>
+        <translation>Programm-Menü in der Titelzeile anzeigen</translation>
     </message>
     <message>
         <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
