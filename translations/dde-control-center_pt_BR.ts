@@ -3144,7 +3144,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>What is your favorite music?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é a sua música favorita?</translation>
     </message>
     <message>
         <source>What is your nickname?</source>
