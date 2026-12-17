@@ -3173,19 +3173,19 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>Lënda s’mund të jetë e zbrazët</translation>
     </message>
     <message>
         <source>Remaining attempts: %1</source>
-        <translation type="unfinished"/>
+        <translation>Përpjekje të mbetura: %1</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>Shumë përpjekje të dështuara. Ju lutemi, riprovoni më vonë.</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"/>
+        <translation>Shumë përpjekje të dështuara. Ju lutemi, riprovoni pas %1 minutash.</translation>
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
