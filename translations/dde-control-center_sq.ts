@@ -3189,7 +3189,7 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"/>
+        <translation>Një ose më tepër përgjigje janë të pasakta/ Mund të provoni edhe %1 herë.</translation>
     </message>
     <message>
         <source>It cannot be empty</source>
@@ -4568,23 +4568,23 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     <name>SecurityQuestionVerificationDialog</name>
     <message>
         <source>Remaining attempts: %1</source>
-        <translation type="unfinished"/>
+        <translation>Përpjekje të mbetura: %1</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"/>
+        <translation>Shumë përpjekje të dështuara. Ju lutemi, riprovoni pas %1 minutash.</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>Lënda s’mund të jetë e zbrazët</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>Ricaktoni Fjalëkalimin</translation>
     </message>
     <message>
         <source>Please answer the following security questions to reset your password</source>
-        <translation type="unfinished"/>
+        <translation>Që të ricaktoni fjalëkalimin tuaj, ju lutemi, përgjigjuni pyetjeve vijuese të sigurisë</translation>
     </message>
     <message>
         <source>question%1</source>
