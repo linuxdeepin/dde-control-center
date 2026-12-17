@@ -2198,7 +2198,7 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     </message>
     <message>
         <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
-        <translation type="unfinished"/>
+        <translation>Redueix el consum d&apos;energia d&apos;alguns dispositius d&apos;emmagatzematge USB, PCIe i SATA inactius quan es funciona amb bateria per allargar-ne la durada. Pot afectar la capacitat de resposta o l&apos;estabilitat del dispositiu.</translation>
     </message>
 </context>
 <context>
@@ -2390,8 +2390,8 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Supressió automàtica del soroll</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2413,6 +2413,11 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
         <source>Input Device</source>
         <translation>Dispositiu d&apos;entrada</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation>Reducció intel·ligent de soroll</translation>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3552,11 +3557,11 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ha fallat activar la reducció intel·ligent de soroll. Torneu-ho a intentar més tard.</translation>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ha fallat desactivar la reducció intel·ligent de soroll. Torneu-ho a intentar més tard.</translation>
     </message>
 </context>
 <context>
@@ -4165,6 +4170,14 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     <message>
         <source>Only suitable for application window title bars drawn by the window manager.</source>
         <translation>Només apte per a les barres de títol de la finestra traçades pel gestor de finestres.</translation>
+    </message>
+    <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Extremely small</source>
