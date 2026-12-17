@@ -4685,27 +4685,27 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Please select a security question first</source>
-        <translation type="unfinished"/>
+        <translation>Selecione uma pergunta de segurança</translation>
     </message>
     <message>
         <source>This field is required</source>
-        <translation type="unfinished"/>
+        <translation>Este campo é obrigatório</translation>
     </message>
     <message>
         <source>question%1</source>
-        <translation type="unfinished"/>
+        <translation>Pergunta %1</translation>
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>Resposta %1</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>Obrigatório</translation>
     </message>
     <message>
         <source>Answer cannot exceed 30 characters</source>
-        <translation type="unfinished"/>
+        <translation>A resposta não pode exceder 30 caracteres</translation>
     </message>
 </context>
 <context>
