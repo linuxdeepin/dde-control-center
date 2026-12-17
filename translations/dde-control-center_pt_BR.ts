@@ -637,7 +637,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Repeat password:</source>
-        <translation>Repetir senha:</translation>
+        <translation>Confirmar senha:</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -2680,7 +2680,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Repeat Password</source>
-        <translation>Repetir senha</translation>
+        <translation>Confirmar senha</translation>
     </message>
     <message>
         <source>Password hint</source>
@@ -3265,7 +3265,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Repeat the password</source>
-        <translation>Repetir senha</translation>
+        <translation>Confirmar senha</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -4638,11 +4638,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Repeat Password</source>
-        <translation>Repetir senha</translation>
+        <translation>Confirmar senha</translation>
     </message>
     <message>
         <source>Password hint</source>
-        <translation type="unfinished"/>
+        <translation>Dica de senha</translation>
     </message>
     <message>
         <source>Failed to reset password, please try again.</source>
@@ -4735,7 +4735,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Repeat Password</source>
-        <translation>Repetir senha</translation>
+        <translation>Confirmar senha</translation>
     </message>
     <message>
         <source>Password Hint</source>
