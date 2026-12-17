@@ -2387,11 +2387,11 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     </message>
     <message>
         <source>For logging in when you forget your password</source>
-        <translation type="unfinished"/>
+        <translation>Per iniciar sessió quan no recordeu la contrasenya</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"/>
+        <translation>Configuració</translation>
     </message>
 </context>
 <context>
@@ -3133,7 +3133,7 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     </message>
     <message>
         <source>What is the name of the city where you were born?</source>
-        <translation type="unfinished"/>
+        <translation>Com es deia la ciutat on vau néixer?</translation>
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
