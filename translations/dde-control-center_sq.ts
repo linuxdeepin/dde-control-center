@@ -3141,23 +3141,23 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>Who is the person you love the most?</source>
-        <translation type="unfinished"/>
+        <translation>Cili është personi që doni më shumë?</translation>
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation type="unfinished"/>
+        <translation>Cila është kafsha juaj e parapëlqyer?</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
-        <translation type="unfinished"/>
+        <translation>Cila është muzika juaj e parapëlqyer?</translation>
     </message>
     <message>
         <source>What is your nickname?</source>
-        <translation type="unfinished"/>
+        <translation>Cila është nofka juaj?</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>Ricaktoni Fjalëkalimin</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -3169,7 +3169,7 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>Answer %1 (Required)</source>
-        <translation type="unfinished"/>
+        <translation>Përgjigja %1 (E domosdoshme)</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
