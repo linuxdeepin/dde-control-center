@@ -1100,7 +1100,7 @@ UnionTech Software Technology Co., Ltd. es compromet a investigar i millorar la 
 
     <message>
         <source>Set Up Security Questions for Password Reset</source>
-        <translation type="unfinished"/>
+        <translation>Configureu preguntes de seguretat per restablir la contrasenya.</translation>
     </message>
 </context>
 <context>
@@ -2383,7 +2383,7 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
 
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>Configuració del restabliment de la contrasenya</translation>
     </message>
     <message>
         <source>For logging in when you forget your password</source>
