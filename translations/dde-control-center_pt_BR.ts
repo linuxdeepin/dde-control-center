@@ -4563,19 +4563,19 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SecurityQuestionVerificationDialog</name>
     <message>
         <source>Remaining attempts: %1</source>
-        <translation type="unfinished"/>
+        <translation>Tentativas restantes: %1</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"/>
+        <translation>Muitas tentativas malsucedidas. Tente novamente em %1 minutos.</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>O conteúdo não pode ficar vazio</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>Redefinir senha</translation>
     </message>
     <message>
         <source>Please answer the following security questions to reset your password</source>
