@@ -3189,7 +3189,7 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"/>
+        <translation>Una o més respostes són incorrectes. Podeu tornar-ho a intentar %1 vegades més.</translation>
     </message>
     <message>
         <source>It cannot be empty</source>
@@ -4255,11 +4255,11 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     </message>
     <message>
         <source>Show application menu in the title bar</source>
-        <translation type="unfinished"/>
+        <translation>Mostra el menú de l&apos;aplicació a la barra de títol</translation>
     </message>
     <message>
         <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
-        <translation type="unfinished"/>
+        <translation>Només és aplicable a les barres de títol de les finestres de les aplicacions dibuixades pel gestor de finestres. Reinicieu l&apos;aplicació perquè els canvis tinguin efecte.</translation>
     </message>
     <message>
         <source>Extremely small</source>
@@ -4568,11 +4568,11 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     <name>SecurityQuestionVerificationDialog</name>
     <message>
         <source>Remaining attempts: %1</source>
-        <translation type="unfinished"/>
+        <translation>Intents restants: %1</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"/>
+        <translation>Massa intents fallits. Si us plau, torneu-ho a provar d&apos;aquí a %1 minuts.</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
