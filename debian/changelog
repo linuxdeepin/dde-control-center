@@ -1,3 +1,20 @@
+dde-control-center (6.3.1) unstable; urgency=medium
+
+  * refactor(wayland): use Qt Wayland wrappers instead of hand-written
+    listeners
+  * fix(wrapper): fallback getcap lookup
+  * fix: use ListModel for incremental avatar updates to prevent flicker
+  * feat(display): allow per-screen settings in Treeland copy mode
+  * feat(personalization): add title bar app menu
+  * i18n: Updates for project Deepin Desktop Environment (#3762)
+  * fix(display): recover brightness on treeland after copy/extend
+    toggle
+  * feat(accounts): add security question setup UI
+  * feat(accounts): add security question reset helper window
+  * i18n(accounts): add security question reset translations
+
+ -- Fangxun Zhao <zhaofangxun@uniontech.com>  Thu, 17 Dec 2026 18:54:46 +0800
+
 dde-control-center (6.3.0) unstable; urgency=medium
 
   * fix(accounts): remove fixed implicitHeight for font size adaptation
