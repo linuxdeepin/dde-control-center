@@ -525,28 +525,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
 </context>
 <context>
-    <name>BluetoothAdapterItem</name>
-    <message>
-        <source>My Devices</source>
-        <translation>Mano įrenginiai</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothApplet</name>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Bluetooth nustatymai</translation>
-    </message>
-    <message>
-        <source>Disable [Airplane Mode](#) first if you want to connect to a Bluetooth</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Išjungta</translation>
-    </message>
-</context>
-<context>
     <name>BluetoothCtl</name>
     <message>
         <source>Edit</source>
@@ -573,61 +551,11 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <name>BluetoothDeviceModel</name>
     <message>
         <source>Connected</source>
-        <translation type="unfinished"/>
+        <translation>Prisijungta</translation>
     </message>
     <message>
         <source>Not connected</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>BluetoothItem</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>Išjungti</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>Įjungti</translation>
-    </message>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation>Bluetooth nustatymai</translation>
-    </message>
-    <message>
-        <source>%1 connected</source>
-        <translation>%1 prisijungęs</translation>
-    </message>
-    <message>
-        <source>Connected %1</source>
-        <translation>Prisijungęs %1</translation>
-    </message>
-    <message>
-        <source>Connecting...</source>
-        <translation>Jungiamasi...</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>Neprisijungęs</translation>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation>Išjungta</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Išjungta</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothPlugin</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
+        <translation>Neprijungta</translation>
     </message>
 </context>
 <context>
@@ -718,31 +646,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
 </context>
 <context>
-    <name>BrightnessApplet</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Ryškumas</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Ekrano nustatymai</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessItem</name>
-    <message>
-        <source>Display settings</source>
-        <translation>Ekrano nustatymai</translation>
-    </message>
-</context>
-<context>
-    <name>BrightnessPlugin</name>
-    <message>
-        <source>Brightness</source>
-        <translation>Ryškumas</translation>
-    </message>
-</context>
-<context>
     <name>Camera</name>
     <message>
         <source>Allow below apps to access your camera:</source>
@@ -753,71 +656,71 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <name>CharaMangerModel</name>
     <message>
         <source>Fingerprint1</source>
-        <translation type="unfinished"/>
+        <translation>Atspindys1</translation>
     </message>
     <message>
         <source>Fingerprint2</source>
-        <translation type="unfinished"/>
+        <translation>Atspindys2</translation>
     </message>
     <message>
         <source>Fingerprint3</source>
-        <translation type="unfinished"/>
+        <translation>Atspindys3</translation>
     </message>
     <message>
         <source>Fingerprint4</source>
-        <translation type="unfinished"/>
+        <translation>Atspindys4</translation>
     </message>
     <message>
         <source>Fingerprint5</source>
-        <translation type="unfinished"/>
+        <translation>Atspindys5</translation>
     </message>
     <message>
         <source>Fingerprint6</source>
-        <translation type="unfinished"/>
+        <translation>Atspindys6</translation>
     </message>
     <message>
         <source>Fingerprint7</source>
-        <translation type="unfinished"/>
+        <translation>Atspindys7</translation>
     </message>
     <message>
         <source>Fingerprint8</source>
-        <translation type="unfinished"/>
+        <translation>Atspindys8</translation>
     </message>
     <message>
         <source>Fingerprint9</source>
-        <translation type="unfinished"/>
+        <translation>Atspindys9</translation>
     </message>
     <message>
         <source>Fingerprint10</source>
-        <translation type="unfinished"/>
+        <translation>Atspindys10</translation>
     </message>
     <message>
         <source>Scan failed</source>
-        <translation type="unfinished"/>
+        <translation>Skeneravimas nepavyko</translation>
     </message>
     <message>
         <source>The fingerprint already exists</source>
-        <translation type="unfinished"/>
+        <translation>Atspindys jau yra</translation>
     </message>
     <message>
         <source>Please scan other fingers</source>
-        <translation type="unfinished"/>
+        <translation>Išbandykite skeneruoti kitus atspindius</translation>
     </message>
     <message>
         <source>Unknown error</source>
-        <translation type="unfinished"/>
+        <translation>Nežinoma klaida</translation>
     </message>
     <message>
         <source>Scan suspended</source>
-        <translation type="unfinished"/>
+        <translation>Skeneravimas sustabdytas</translation>
     </message>
     <message>
         <source>Cannot recognize</source>
-        <translation type="unfinished"/>
+        <translation>Negaliu priskirti</translation>
     </message>
     <message>
         <source>Moved too fast</source>
-        <translation type="unfinished"/>
+        <translation>Per greitai dėlde</translation>
     </message>
     <message>
         <source>Finger moved too fast, please do not lift until prompted</source>
@@ -1377,7 +1280,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <name>DatetimeWorker</name>
     <message>
         <source>Authentication is required to change NTP server</source>
-        <translation type="unfinished"/>
+        <translation>Norint pakeisti NTP serverį, reikalingas tapatybės nustatymas</translation>
     </message>
     <message>
         <source>Authentication is required to set the system timezone</source>
@@ -1800,13 +1703,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>DeviceControlWidget</name>
-    <message>
-        <source>Other Devices</source>
-        <translation>Kiti įrenginiai</translation>
-    </message>
-</context>
-<context>
     <name>DisclaimerControl</name>
     <message>
         <source>Disclaimer</source>
@@ -2161,100 +2057,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>EyeComfortModeItem</name>
-    <message>
-        <source>Eye Comfort</source>
-        <translation>Vidinės tarmybė</translation>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation>Vidutinio nustatymai</translation>
-    </message>
-    <message>
-        <source>Eye comfort</source>
-        <translation>Vidinė tarmybė</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Apipavidalinimas</translation>
-    </message>
-    <message>
-        <source>On</source>
-        <translation> Įjungta</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Išjungta</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>Lielė</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Tamsus</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automatiškai</translation>
-    </message>
-    <message>
-        <source>Disable eye comfort</source>
-        <translation>Išjunkite vidinės tarmybės funkciją</translation>
-    </message>
-    <message>
-        <source>Enable eye comfort</source>
-        <translation>Įjunkite vidinės tarmybės funkciją</translation>
-    </message>
-    <message>
-        <source>Display Settings</source>
-        <translation>Vidutinio nustatymai</translation>
-    </message>
-    <message>
-        <source>Eye comfort enabled</source>
-        <translation>Vidinė tarmybė įjungta</translation>
-    </message>
-    <message>
-        <source>Eye comfort disabled</source>
-        <translation>Vidinė tarmybė išjungta</translation>
-    </message>
-    <message>
-        <source>Theme: Light</source>
-        <translation>Apipavidalinimas: Šviesus</translation>
-    </message>
-    <message>
-        <source>Theme: Dark</source>
-        <translation>Apipavidalinimas: Tamsus</translation>
-    </message>
-    <message>
-        <source>Theme: Auto</source>
-        <translation>Apipavidalinimas: Automatinis</translation>
-    </message>
-    <message>
-        <source>Visual effect</source>
-        <translation>Žiūrovos efektas</translation>
-    </message>
-</context>
-<context>
-    <name>EyeComfortmodeApplet</name>
-    <message>
-        <source>Light</source>
-        <translation>Viltis</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Tamsi</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automatiškai</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Apipavidalinimas</translation>
-    </message>
-</context>
-<context>
     <name>FileAndFolder</name>
     <message>
         <source>Allow below apps to access these files and folders:</source>
@@ -2379,7 +2181,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Reduce the power consumption of idle USB, PCIe and SATA storage devices when using battery to extend battery life. May affect device response speed or stability.</source>
+        <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -2572,16 +2374,16 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Input Volume</source>
-        <translation type="unfinished"/>
+        <translation>Įvesties garsis</translation>
     </message>
     <message>
         <source>Input Level</source>
-        <translation type="unfinished"/>
+        <translation>Įvesties lygis</translation>
     </message>
     <message>
         <source>Input</source>
@@ -2595,17 +2397,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation type="unfinished"/>
     </message>
-</context>
-<context>
-    <name>MonitorItemWidget</name>
     <message>
-        <source>Connecting</source>
+        <source>Intelligent Noise Reduction</source>
         <translation type="unfinished"/>
     </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"/>
-    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -2986,7 +2782,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>PersonalizationWorker</name>
     <message>
         <source>Custom</source>
-        <translation type="unfinished"/>
+        <translation>Pasirinktinas</translation>
     </message>
     <message>
         <source>Light</source>
@@ -3009,13 +2805,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Select which icons appear in the Dock</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>PluginItemWidget</name>
-    <message>
-        <source>Disconnect</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -3210,82 +2999,95 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Password must have at least %1 characters</source>
-        <translation type="unfinished"/>
+        <translation>Slaptažodis turi tapti bent %1 simboliais</translation>
     </message>
     <message>
         <source>Password must be no more than %1 characters</source>
-        <translation type="unfinished"/>
+        <translation>Slaptažodis privalo būti neilgesnis nei %1 simboliai</translation>
     </message>
     <message>
         <source>Password can only contain English letters (case-sensitive), numbers or special symbols (~`!@#$%^&amp;*()-_+=|\{}[]:&quot;&apos;&lt;&gt;,.?/)</source>
-        <translation type="unfinished"/>
+        <translation>Slaptažodžius galima naudoti tik anglų kalbos raidės (didžiosios ir mažosios raidės skirtimos), skaičiai ar specialūs simboliai (~`!@#$%^&amp;*()-_+=|{}[]:&quot;&apos;&lt;&gt;,.?/)
+</translation>
     </message>
     <message>
         <source>No more than %1 palindrome characters please</source>
-        <translation type="unfinished"/>
+        <translation>Neturi būti daugiau nei %1 simbolių, kurie atspindi savęs (palindromas)
+</translation>
     </message>
     <message>
         <source>No more than %1 monotonic characters please</source>
-        <translation type="unfinished"/>
+        <translation>Neturi būti daugiau nei %1 sesinės raidės (monotonios raidės)
+</translation>
     </message>
     <message>
         <source>No more than %1 repeating characters please</source>
-        <translation type="unfinished"/>
+        <translation>Neturi būti daugiau nei %1 atitinkančių raidžių (atsakomų raidžių)
+</translation>
     </message>
     <message>
         <source>Password must contain uppercase letters, lowercase letters, numbers and symbols (~`!@#$%^&amp;*()-_+=|\{}[]:&quot;&apos;&lt;&gt;,.?/)</source>
-        <translation type="unfinished"/>
+        <translation>Slaptažodžius turi turėti didžiosios ir mažosios raides, skaičius ir specialūs simboliai (~`!@#$%^&amp;*()-_+=|{}[]:&quot;&apos;&lt;&gt;,.?/)
+</translation>
     </message>
     <message>
         <source>Password must not contain more than 4 palindrome characters</source>
-        <translation type="unfinished"/>
+        <translation>Slaptažodžiuos galima naudoti net daugiau nei 4 simbolių, kurie atspindi savęs (palindromas)
+</translation>
     </message>
     <message>
         <source>Do not use common words and combinations as password</source>
-        <translation type="unfinished"/>
+        <translation>Ne naudokite įprastų žodžių arba kombinacijų kaip slaptažodį
+</translation>
     </message>
     <message>
         <source>Create a strong password please</source>
-        <translation type="unfinished"/>
+        <translation>Sukurkite gerą slaptažodį
+</translation>
     </message>
     <message>
         <source>It does not meet password rules</source>
-        <translation type="unfinished"/>
+        <translation>Slaptažodis neatitinka slaptažodžio taisyklių
+</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
         <source>Control Center</source>
-        <translation type="unfinished"/>
+        <translation>Valdymo centras</translation>
     </message>
     <message>
         <source>Activated</source>
-        <translation type="unfinished"/>
+        <translation>Aktyvuotas</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished"/>
+        <translation>Žiūrėti</translation>
     </message>
     <message>
         <source>To be activated</source>
-        <translation type="unfinished"/>
+        <translation>Aktyvuoti
+</translation>
     </message>
     <message>
         <source>Activate</source>
-        <translation type="unfinished"/>
+        <translation>Aktyvuoti</translation>
     </message>
     <message>
         <source>Expired</source>
-        <translation type="unfinished"/>
+        <translation>Išeista
+</translation>
     </message>
     <message>
         <source>In trial period</source>
-        <translation type="unfinished"/>
+        <translation>Probavimo periodas
+</translation>
     </message>
     <message>
         <source>Trial expired</source>
-        <translation type="unfinished"/>
+        <translation>Probavimo periodas baigėsi
+</translation>
     </message>
     <message>
         <source>dde-control-center</source>
@@ -3293,11 +3095,13 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Touch Screen Settings</source>
-        <translation type="unfinished"/>
+        <translation>Naudotojo plaukio parametrai
+</translation>
     </message>
     <message>
         <source>The settings of touch screen changed</source>
-        <translation type="unfinished"/>
+        <translation>Naudotojo plaukio parametrai buvo pakeisti
+</translation>
     </message>
     <message>
         <source>This system wallpaper is locked. Please contact your admin.</source>
@@ -3645,21 +3449,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundApplet</name>
-    <message>
-        <source>Volume</source>
-        <translation>Garsis</translation>
-    </message>
-    <message>
-        <source>Output</source>
-        <translation>Išvestis</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Garso nustatymai</translation>
-    </message>
-</context>
-<context>
     <name>SoundDevicemanagesPage</name>
     <message>
         <source>Output Devices</source>
@@ -3678,7 +3467,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundEffectsPage</name>
     <message>
         <source>Sound Effects</source>
-        <translation type="unfinished"/>
+        <translation>Garso efektai</translation>
     </message>
 </context>
 <context>
@@ -3708,11 +3497,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundModel</name>
     <message>
         <source>Boot up</source>
-        <translation type="unfinished"/>
+        <translation>Paleisti</translation>
     </message>
     <message>
         <source>Shut down</source>
-        <translation type="unfinished"/>
+        <translation>Išjungti</translation>
     </message>
     <message>
         <source>Log out</source>
@@ -3720,31 +3509,31 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Wake up</source>
-        <translation type="unfinished"/>
+        <translation>Atsikelti</translation>
     </message>
     <message>
         <source>Volume +/-</source>
-        <translation type="unfinished"/>
+        <translation>Garsis +/-</translation>
     </message>
     <message>
         <source>Notification</source>
-        <translation type="unfinished"/>
+        <translation>Pranešimai</translation>
     </message>
     <message>
         <source>Low battery</source>
-        <translation type="unfinished"/>
+        <translation>Žema baterijos įkrova</translation>
     </message>
     <message>
         <source>Send icon in Launcher to Desktop</source>
-        <translation type="unfinished"/>
+        <translation>Siųsti piktogramą iš leistuko į darbalaukį</translation>
     </message>
     <message>
         <source>Empty Trash</source>
-        <translation type="unfinished"/>
+        <translation>Išvalyti šiukšlinę</translation>
     </message>
     <message>
         <source>Plug in</source>
-        <translation type="unfinished"/>
+        <translation>Prijungti</translation>
     </message>
     <message>
         <source>Plug out</source>
@@ -3752,72 +3541,53 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Removable device connected</source>
-        <translation type="unfinished"/>
+        <translation>Keičiamasis įrenginys prijungtas</translation>
     </message>
     <message>
         <source>Removable device removed</source>
-        <translation type="unfinished"/>
+        <translation>Keičiamasis įrenginys pašalintas</translation>
     </message>
     <message>
         <source>Error</source>
+        <translation>Klaida</translation>
+    </message>
+</context>
+<context>
+    <name>SoundWorker</name>
+    <message>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
         <translation type="unfinished"/>
     </message>
-</context>
-<context>
-    <name>SoundPlugin</name>
     <message>
-        <source>Sound</source>
-        <translation>Garsas</translation>
-    </message>
-</context>
-<context>
-    <name>SoundView</name>
-    <message>
-        <source>Unmute</source>
-        <translation>Įjungti garsą</translation>
-    </message>
-    <message>
-        <source>Mute</source>
-        <translation>Nutildyti</translation>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation>Garso nustatymai</translation>
-    </message>
-    <message>
-        <source>No output devices</source>
-        <translation>Nėra išvesties įrenginių</translation>
-    </message>
-    <message>
-        <source>Volume %1</source>
-        <translation>Garsis %1</translation>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
     <name>SpeakerPage</name>
     <message>
         <source>Mode</source>
-        <translation type="unfinished"/>
+        <translation>Veiksena</translation>
     </message>
     <message>
         <source>Output Volume</source>
-        <translation type="unfinished"/>
+        <translation>Išvesties garsis</translation>
     </message>
     <message>
         <source>Volume Boost</source>
-        <translation type="unfinished"/>
+        <translation>Garsio plėtimas</translation>
     </message>
     <message>
         <source>If the volume is louder than 100%, it may distort audio and be harmful to output devices</source>
-        <translation type="unfinished"/>
+        <translation>Jeigu garso lygis yra daugiau nei 100%, tai gali paskarpti audiją ir gali būti skausmingas išvestiniams įrenginiams</translation>
     </message>
     <message>
         <source>Left</source>
-        <translation type="unfinished"/>
+        <translation>Kairė</translation>
     </message>
     <message>
         <source>Right</source>
-        <translation type="unfinished"/>
+        <translation>Dešinė</translation>
     </message>
     <message>
         <source>Output</source>
@@ -3999,15 +3769,15 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>TimeoutDialog</name>
     <message>
         <source>Save the display settings?</source>
-        <translation type="unfinished"/>
+        <translation>Išsaugoti ekrano nustatymus</translation>
     </message>
     <message>
         <source>Settings will be reverted in %1s.</source>
-        <translation type="unfinished"/>
+        <translation>Nustatymai atkurti per %1s.</translation>
     </message>
     <message>
         <source>Revert</source>
-        <translation type="unfinished"/>
+        <translation>Sugrąžinti</translation>
     </message>
     <message>
         <source>Save</source>
@@ -4401,6 +4171,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation type="unfinished"/>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation type="unfinished"/>
     </message>
@@ -4701,98 +4479,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>None</source>
         <translation>Nėra</translation>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::StatePanel</name>
-    <message>
-        <source>No available casting wireless monitors found</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Disconnect</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Successfully cast the screen to %1</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>The wireless card doesn&apos;t support this feature, and cannot cast the screen to a wireless monitor</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>You need to enable wireless network to cast the screen to a wireless monitor</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingApplet</name>
-    <message>
-        <source>Wireless Casting</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Multiple Display options</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Duplicate</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Extend</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Only on %1</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingItem</name>
-    <message>
-        <source>Multiple services started</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Connecting</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Multiple Displays</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingPlugin</name>
-    <message>
-        <source>Multiple Displays</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-
-<context>
-    <name>SoundWorker</name>
-    <message>
-        <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

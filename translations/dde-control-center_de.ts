@@ -1511,7 +1511,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Subject to your local laws and regulations, it is currently unavailable in your region.</source>
-        <translation type="unfinished"/>
+        <translation>Aufgrund ihrer örtlichen Gesetze und Beschränkungen ist es in ihrer Region nicht verfügbar.</translation>
     </message>
 </context>
 <context>
@@ -2364,7 +2364,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>LogoModule</name>
     <message>
         <source>Copyright© 2011-%1 Deepin Technology</source>
-        <translation type="unfinished"/>
+        <translation>Copyright© 2011-%1 Deepin Technology</translation>
     </message>
     <message>
         <source>Copyright© 2019-%1 UnionTech Software Technology Co., LTD</source>
@@ -2374,8 +2374,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Automatische Rauschunterdrückung</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2397,6 +2397,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>Eingabegerät</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation>Intelligente Rauschen-Entfernung</translation>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3536,11 +3541,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Intelligente Rauschen-Entfernung konnte nicht dazugeschaltet werden, bitte später erneut versuchen.</translation>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Intelligente Rauschen-Entfernung konnte nicht abgeschaltet werden, bitte später erneut versuchen.</translation>
     </message>
 </context>
 <context>
@@ -4149,6 +4154,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>Only suitable for application window title bars drawn by the window manager.</source>
         <translation>Nur geeignet für Titelleisten von Anwendungsfenstern, die vom Fenstermanager gezeichnet werden.</translation>
+    </message>
+    <message>
+        <source>Show application menu in the title bar</source>
+        <translation>Programm-Menü in der Titelzeile anzeigen</translation>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation>Nur geeignet für Titelleisten von Anwendungsfenstern, die vom Fenstermanager gezeichnet werden. Programm erneut starten, um die Änderungen zu bewirken.</translation>
     </message>
     <message>
         <source>Extremely small</source>

@@ -2392,8 +2392,8 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Supressão automática de ruído</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2415,6 +2415,11 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
         <source>Input Device</source>
         <translation>Dispositivo de entrada</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"/>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3554,11 +3559,11 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -4167,6 +4172,14 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     <message>
         <source>Only suitable for application window title bars drawn by the window manager.</source>
         <translation>Apenas adequado para aplicação nas barras de título das janelas desenhadas pelo gestor de janelas.</translation>
+    </message>
+    <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Extremely small</source>
