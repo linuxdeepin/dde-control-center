@@ -1097,6 +1097,11 @@ UnionTech Software Technology Co., Ltd. нь биометрийн баталга
         <source>Full name cannot contain colons</source>
         <translation>Бүтэн нэр хоёр цэг агуулж болохгүй</translation>
     </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>CustomAvatarCropper</name>
@@ -2374,6 +2379,19 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Reset password</source>
         <translation>Нууц үг шинэчлэх</translation>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
@@ -3111,6 +3129,70 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>%1 (%2)</source>
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Цуцлах</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Батлах</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>Хоосон байж болохгүй</translation>
     </message>
 </context>
 <context>
@@ -4479,6 +4561,220 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>None</source>
         <translation>Байхгүй</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionVerificationDialog</name>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>PasswordResetDialog</name>
+    <message>
+        <source>Password cannot be empty</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Шинэ нууц үг</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Нууц үг давтах</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Нууц үгний зөвлөгөө</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Шаардлагатай</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Шаардлаггүй</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Нууц үгтэй тохирохгүй байна</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Зөвлөгөө нь бүх хэрэглэгчид харагдана. Нууц үгээ энд бичихгүй байх.</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>Сул</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Дундаж</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 </TS>
