@@ -4576,35 +4576,35 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>El contingut no pot estar buit.</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>Restableix la contrasenya</translation>
     </message>
     <message>
         <source>Please answer the following security questions to reset your password</source>
-        <translation type="unfinished"/>
+        <translation>Si us plau, responeu les preguntes de seguretat següents per restablir la contrasenya.</translation>
     </message>
     <message>
         <source>question%1</source>
-        <translation type="unfinished"/>
+        <translation>pregunta %1</translation>
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>resposta %1</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>Cal</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>Massa intents fallits. Si us plau, torneu-ho a provar més tard.</translation>
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"/>
+        <translation>Una o més respostes són incorrectes. Podeu tornar-ho a intentar %1 vegades més.</translation>
     </message>
     <message>
         <source>Cancel</source>
