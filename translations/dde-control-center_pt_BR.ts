@@ -4716,15 +4716,15 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>If you forget your password, you can reset it via the following security questions</source>
-        <translation type="unfinished"/>
+        <translation>Se esquecer sua senha, você poderá redefini-la respondendo às seguintes perguntas de segurança</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"/>
+        <translation>Salvar</translation>
     </message>
 </context>
 <context>
