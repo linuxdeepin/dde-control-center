@@ -35,7 +35,7 @@
     </message>
     <message>
         <source>done</source>
-        <translation>Feito</translation>
+        <translation>Concluído</translation>
     </message>
     <message>
         <source>Group name</source>
@@ -148,11 +148,11 @@
     </message>
     <message>
         <source>I have read and agree to the</source>
-        <translation>Li e concordo com os termos</translation>
+        <translation>Li e concordo com o</translation>
     </message>
     <message>
         <source>Disclaimer</source>
-        <translation>Isenção de responsabilidade</translation>
+        <translation>Aviso legal</translation>
     </message>
     <message>
         <source>Next</source>
@@ -164,11 +164,11 @@
     </message>
     <message>
         <source>Failed to enroll your face</source>
-        <translation>Falha ao cadastrar seu rosto</translation>
+        <translation>Falha ao cadastrar o rosto</translation>
     </message>
     <message>
         <source>Done</source>
-        <translation>Feito</translation>
+        <translation>Concluído</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -176,17 +176,17 @@
     </message>
     <message>
         <source>Retry Enroll</source>
-        <translation>Tentar cadastrar seu rosto novamente</translation>
+        <translation>Tentar novamente</translation>
     </message>
     <message>
         <source>Face recognition does not support liveness detection, and the verification method may carry risks.
 To ensure successful entry:
 1. Keep your facial features clearly visible and do not cover them (hats, sunglasses, masks, etc.).
 2. Ensure sufficient lighting and avoid direct sunlight.</source>
-        <translation>O reconhecimento facial não possui detecção de vivacidade, e o método de verificação pode apresentar riscos.
-Para garantir o acesso:
-1. Mantenha o rosto visível e não o cubra (chapéus, óculos escuros, máscaras e etc.).
-2. Garanta boa iluminação e evite luz solar direta.</translation>
+        <translation>O reconhecimento facial não oferece detecção de vivacidade, e esse método de autenticação pode apresentar riscos.
+Para garantir o reconhecimento:
+1. Mantenha o rosto totalmente visível, sem cobri-lo com acessórios (chapéus, óculos escuros, máscaras e etc.).
+2. Certifique-se de que o ambiente esteja bem iluminado e evite a luz solar direta.</translation>
     </message>
     <message>
         <source>&quot;Biometric authentication&quot; is a function for user identity authentication provided by UnionTech Software Technology Co., Ltd. Through &quot;biometric authentication&quot;, the biometric data collected will be compared with that stored in the device, and the user identity will be verified based on the comparison result.
@@ -213,19 +213,19 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Enroll Finger</source>
-        <translation>Cadastrar biometria</translation>
+        <translation>Cadastrar impressão digital</translation>
     </message>
     <message>
         <source>Place the finger to be entered into the fingerprint sensor and move it from bottom to top. After completing the action, please lift your finger.</source>
-        <translation>Coloque o dedo que será usado no sensor de impressão digital e mova-o de baixo para cima. Após concluir a ação, levante o dedo.</translation>
+        <translation>Posicione o dedo a ser cadastrado sobre o leitor de digitais e mova-o conforme as orientações.</translation>
     </message>
     <message>
         <source>I have read and agree to the</source>
-        <translation>Li e concordo com os termos</translation>
+        <translation>Li e concordo com o</translation>
     </message>
     <message>
         <source>Disclaimer</source>
-        <translation>Isenção de responsabilidade</translation>
+        <translation>Aviso legal</translation>
     </message>
     <message>
         <source>Next</source>
@@ -233,7 +233,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Retry Enroll</source>
-        <translation>Tentar cadastrar biometria novamente</translation>
+        <translation>Tentar novamente</translation>
     </message>
     <message>
         <source>&quot;Biometric authentication&quot; is a function for user identity authentication provided by UnionTech Software Technology Co., Ltd. Through &quot;biometric authentication&quot;, the biometric data collected will be compared with that stored in the device, and the user identity will be verified based on the comparison result.
@@ -252,7 +252,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>I have read and agree to the</source>
-        <translation>Li e concordo com os</translation>
+        <translation>Li e concordo com o</translation>
     </message>
     <message>
         <source>Disclaimer</source>
@@ -272,7 +272,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Retry Enroll</source>
-        <translation>Tentar cadastrar novamente</translation>
+        <translation>Tentar novamente</translation>
     </message>
     <message>
         <source>Iris enrolled</source>
@@ -303,22 +303,22 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     <name>Authentication</name>
     <message>
         <source>Biometric Authentication</source>
-        <translation>Autenticação biométrica</translation>
+        <translation>Biometria</translation>
     </message>
 </context>
 <context>
     <name>AuthenticationMain</name>
     <message>
         <source>Biometric Authentication</source>
-        <translation>Autenticação biométrica</translation>
+        <translation>Biometria</translation>
     </message>
     <message>
         <source>Face</source>
-        <translation>Rosto</translation>
+        <translation>Facial</translation>
     </message>
     <message>
         <source>Up to 5 facial data can be entered</source>
-        <translation>É possível cadastrar até 5 dados faciais</translation>
+        <translation>É possível cadastrar até 5 rostos</translation>
     </message>
     <message>
         <source>Fingerprint</source>
@@ -326,7 +326,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Identifying user identity through scanning fingerprints</source>
-        <translation>Identificando o usuário por meio da leitura de impressões digitais</translation>
+        <translation>Identificação do usuário por meio da leitura de impressões digitais</translation>
     </message>
     <message>
         <source>Iris</source>
@@ -354,7 +354,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Add a new %1 ...</source>
-        <translation>Adicionar um novo %1 ...</translation>
+        <translation>Adicionar um(a) novo(a) %1...</translation>
     </message>
 </context>
 <context>
@@ -707,7 +707,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Scan failed</source>
-        <translation>A leitura falhou</translation>
+        <translation>A leitura da impressão digital falhou</translation>
     </message>
     <message>
         <source>The fingerprint already exists</source>
@@ -723,7 +723,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Scan suspended</source>
-        <translation>Leitura suspensa</translation>
+        <translation>Leitura interrompida</translation>
     </message>
     <message>
         <source>Cannot recognize</source>
@@ -1001,7 +1001,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>The Disclaimer of Developer Mode</source>
-        <translation>Isenção de responsabilidade do modo de desenvolvedor</translation>
+        <translation>Aviso legal do modo de desenvolvedor</translation>
     </message>
     <message>
         <source>Agree and Request Root Access</source>
@@ -1957,7 +1957,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>DockMain</name>
     <message>
         <source>Dock</source>
-        <translation>Fixar no dock</translation>
+        <translation>Fixar na dock</translation>
     </message>
     <message>
         <source>Mode</source>
@@ -1973,7 +1973,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Dock size</source>
-        <translation>Tamanho do dock</translation>
+        <translation>Tamanho da dock</translation>
     </message>
     <message>
         <source>Small</source>
@@ -2041,7 +2041,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Select which icons appear in the Dock</source>
-        <translation>Selecione quais ícones aparecem no dock</translation>
+        <translation>Selecione quais ícones aparecem na dock</translation>
     </message>
     <message>
         <source>Lock the Dock</source>
@@ -2193,7 +2193,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
-        <translation type="unfinished"/>
+        <translation>Reduz o consumo de energia de alguns dispositivos USB, PCIe e SATA inativos quando o computador estiver usando a bateria, prolongando sua duração. Isso pode afetar o tempo de resposta ou a estabilidade dos dispositivos.</translation>
     </message>
 </context>
 <context>
@@ -2286,7 +2286,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>done</source>
-        <translation>Feito</translation>
+        <translation>Concluído</translation>
     </message>
     <message>
         <source>edit</source>
@@ -2344,7 +2344,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>LoginMethod</name>
     <message>
         <source>Login method</source>
-        <translation>Método de login</translation>
+        <translation>Métodos de autenticação</translation>
     </message>
     <message>
         <source>Password, wechat, biometric authentication, security key</source>
@@ -2385,8 +2385,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Cancelamento Automático de Ruído</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2408,6 +2408,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>Dispositivo de entrada</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation>Redução inteligente de ruído</translation>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -2811,7 +2816,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Select which icons appear in the Dock</source>
-        <translation>Selecione quais ícones devem aparecer no dock</translation>
+        <translation>Selecione quais ícones devem aparecer na dock</translation>
     </message>
 </context>
 <context>
@@ -3377,7 +3382,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>done</source>
-        <translation>Feito</translation>
+        <translation>Concluído</translation>
     </message>
     <message>
         <source>edit</source>
@@ -3547,11 +3552,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Falha ao ativar a redução inteligente de ruído. Tente novamente mais tarde.</translation>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Falha ao desativar a redução inteligente de ruído. Tente novamente mais tarde.</translation>
     </message>
 </context>
 <context>
@@ -4162,6 +4167,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>Adequado somente para barras de título de janelas de aplicativos desenhadas pelo gerenciador de janelas.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation>Exibir o menu do aplicativo na barra de título</translation>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation>Disponível apenas para barras de título de janelas de aplicativos desenhadas pelo gerenciador de janelas. Reinicie o aplicativo para aplicar as alterações.</translation>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Mínima</translation>
     </message>
@@ -4287,11 +4300,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Face</source>
-        <translation>Rosto</translation>
+        <translation>Facial</translation>
     </message>
     <message>
         <source>Use your face to unlock the device and make settings later</source>
-        <translation>Use seu rosto para desbloquear o dispositivo e configurar depois</translation>
+        <translation>Use seu rosto para desbloquear o dispositivo</translation>
     </message>
 </context>
 <context>
@@ -4306,7 +4319,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Place your finger firmly on the sensor until you&apos;re asked to lift it</source>
-        <translation>Posicione o dedo firmemente no sensor até ser solicitado a levantá-lo</translation>
+        <translation>Mantenha o dedo firmemente posicionado sobre o leitor até que seja solicitado a retirá-lo</translation>
     </message>
     <message>
         <source>Lift your finger</source>
@@ -4338,7 +4351,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Fingerprint added</source>
-        <translation>Impressão digital adicionada</translation>
+        <translation>A Impressão digital foi cadastrada</translation>
     </message>
 </context>
 <context>
