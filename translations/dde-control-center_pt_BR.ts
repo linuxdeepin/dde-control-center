@@ -4587,11 +4587,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>Resposta %1</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>Obrigatório</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
