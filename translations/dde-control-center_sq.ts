@@ -3189,7 +3189,7 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation>Një ose më tepër përgjigje janë të pasakta/ Mund të provoni edhe %1 herë.</translation>
+        <translation>Një ose më tepër përgjigje janë të pasakta. Mund të provoni edhe %1 herë.</translation>
     </message>
     <message>
         <source>It cannot be empty</source>
@@ -4588,31 +4588,31 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>question%1</source>
-        <translation type="unfinished"/>
+        <translation>pyetje%1</translation>
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>përgjigje%1</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>E domosdoshme</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>Shumë përpjekje të dështuara. Ju lutemi, riprovoni më vonë.</translation>
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"/>
+        <translation>Një ose më tepër përgjigje janë të pasakta. Mund të provoni edhe %1 herë.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Anuloje</translation>
     </message>
     <message>
         <source>Confirm</source>
-        <translation type="unfinished"/>
+        <translation>Ripohojeni</translation>
     </message>
 </context>
 <context>
