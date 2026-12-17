@@ -3136,11 +3136,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Who is the person you love the most?</source>
-        <translation type="unfinished"/>
+        <translation>Quem é a pessoa que você mais ama?</translation>
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é o seu animal favorito?</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
