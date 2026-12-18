@@ -1100,7 +1100,7 @@ Firma UnionTech Software Technology Co., Ltd. jest zaangażowana w badania i pop
 
     <message>
         <source>Set Up Security Questions for Password Reset</source>
-        <translation type="unfinished"/>
+        <translation>Ustaw pytania bezpieczeństwa, aby móc zresetować hasło</translation>
     </message>
 </context>
 <context>
@@ -2383,7 +2383,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
 
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>Ustawienia resetowania hasła</translation>
     </message>
     <message>
         <source>For logging in when you forget your password</source>
