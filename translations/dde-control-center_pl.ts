@@ -4674,7 +4674,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation>Jakie jest twoje ulubione zwierzątko?</translation>
+        <translation>Jakie jest Twoje ulubione zwierzątko?</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
@@ -4686,38 +4686,38 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Please select question%1</source>
-        <translation type="unfinished"/>
+        <translation>Wybierz pytanie %1</translation>
     </message>
     <message>
         <source>Please select a security question first</source>
-        <translation type="unfinished"/>
+        <translation>Najpierw wybierz pytanie bezpieczeństwa</translation>
     </message>
     <message>
         <source>This field is required</source>
-        <translation type="unfinished"/>
+        <translation>To pole jest wymagane</translation>
     </message>
     <message>
         <source>question%1</source>
-        <translation type="unfinished"/>
+        <translation>Pytanie %1</translation>
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>Odpowiedź %1</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>Wymagane</translation>
     </message>
     <message>
         <source>Answer cannot exceed 30 characters</source>
-        <translation type="unfinished"/>
+        <translation>Odpowiedź nie może przekraczać 30 znaków</translation>
     </message>
 </context>
 <context>
     <name>SecurityQuestionsDialog</name>
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>Ustawienia resetowania hasła</translation>
     </message>
     <message>
         <source>If you forget your password, you can reset it via the following security questions</source>
