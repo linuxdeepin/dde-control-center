@@ -4584,50 +4584,50 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Please answer the following security questions to reset your password</source>
-        <translation type="unfinished"/>
+        <translation>Odpowiedz na przedstawione pytania, aby zresetować hasło</translation>
     </message>
     <message>
         <source>question%1</source>
-        <translation type="unfinished"/>
+        <translation>Pytanie %1</translation>
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>Odpowiedź %1</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>Wymagane</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>Zbyt wiele nieudanych prób. Spróbuj ponownie później.</translation>
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"/>
+        <translation>Jedna lub więcej odpowiedzi jest nieprawidłowych. Możesz spróbować jeszcze %1 razy.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Anuluj</translation>
     </message>
     <message>
         <source>Confirm</source>
-        <translation type="unfinished"/>
+        <translation>Potwierdź</translation>
     </message>
 </context>
 <context>
     <name>PasswordResetDialog</name>
     <message>
         <source>Password cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>Hasło nie może być puste</translation>
     </message>
     <message>
         <source>Passwords do not match</source>
-        <translation type="unfinished"/>
+        <translation>Hasła nie pasują do siebie</translation>
     </message>
     <message>
         <source>The hint is visible to all users. Do not include the password here.</source>
-        <translation type="unfinished"/>
+        <translation>Wskazówka jest widoczna dla wszystkich użytkowników. Nie podawaj tutaj swojego hasła. </translation>
     </message>
     <message>
         <source>Reset Password</source>
