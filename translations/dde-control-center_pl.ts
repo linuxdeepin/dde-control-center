@@ -3185,11 +3185,11 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"/>
+        <translation>Zbyt wiele nieudanych prób. Spróbuj ponownie za %1 minut.</translation>
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"/>
+        <translation>Jedna lub więcej odpowiedzi jest nieprawidłowych. Możesz spróbować jeszcze %1 razy.</translation>
     </message>
     <message>
         <source>It cannot be empty</source>
@@ -4568,19 +4568,19 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     <name>SecurityQuestionVerificationDialog</name>
     <message>
         <source>Remaining attempts: %1</source>
-        <translation type="unfinished"/>
+        <translation>Pozostało prób: %1</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"/>
+        <translation>Zbyt wiele nieudanych prób. Spróbuj ponownie za %1 minut.</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>To pole nie może być puste</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>Zresetuj hasło</translation>
     </message>
     <message>
         <source>Please answer the following security questions to reset your password</source>
