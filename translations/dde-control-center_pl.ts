@@ -2387,11 +2387,11 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>For logging in when you forget your password</source>
-        <translation type="unfinished"/>
+        <translation>Pomagające zalogować się, gdy zapomnisz swoje hasło</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"/>
+        <translation>Ustawienia</translation>
     </message>
 </context>
 <context>
@@ -3133,11 +3133,11 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>What is the name of the city where you were born?</source>
-        <translation type="unfinished"/>
+        <translation>Jak nazywa się miasto, w którym się urodziłeś?</translation>
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"/>
+        <translation>Jak nazywa się Twoja uczelnia?</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
