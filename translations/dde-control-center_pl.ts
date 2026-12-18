@@ -3153,11 +3153,11 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>What is your nickname?</source>
-        <translation type="unfinished"/>
+        <translation>Jaka jest twoja ksywka?</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>Zresetuj hasło</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -3169,19 +3169,19 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Answer %1 (Required)</source>
-        <translation type="unfinished"/>
+        <translation>Odpowiedź %1 (Wymagane)</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>To pole nie może być puste</translation>
     </message>
     <message>
         <source>Remaining attempts: %1</source>
-        <translation type="unfinished"/>
+        <translation>Pozostało prób: %1</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>Zbyt wiele nieudanych prób. Spróbuj ponownie później.</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
