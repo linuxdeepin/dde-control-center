@@ -1091,6 +1091,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
         <source>Full name cannot contain colons</source>
         <translation>全名不能包含冒號</translation>
     </message>
+
     <message>
         <source>Set Up Security Questions for Password Reset</source>
         <translation>設置安全問題用於重置密碼</translation>

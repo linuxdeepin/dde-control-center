@@ -637,7 +637,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     </message>
     <message>
         <source>Repeat password:</source>
-        <translation>Repetir senha:</translation>
+        <translation>Confirmar senha:</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -1092,6 +1092,11 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     <message>
         <source>Full name cannot contain colons</source>
         <translation>O nome completo não pode conter &quot;:&quot;</translation>
+    </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation>Configurar perguntas de segurança para redefinir a senha</translation>
     </message>
 </context>
 <context>
@@ -2370,6 +2375,19 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Reset password</source>
         <translation>Redefinir senha</translation>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Configurações de redefinição de senha</translation>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation>Para fazer login caso esqueça sua senha</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Configurações</translation>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
@@ -2662,7 +2680,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Repeat Password</source>
-        <translation>Repetir senha</translation>
+        <translation>Confirmar senha</translation>
     </message>
     <message>
         <source>Password hint</source>
@@ -3108,6 +3126,70 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Em qual cidade você nasceu?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Em qual escola você estudou?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Quem é a pessoa que você mais ama?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Qual é o seu animal favorito?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Qual é a sua música favorita?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Qual é o seu apelido?</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Redefinir senha</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Confirmar</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation>Resposta %1 (Obrigatório)</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>O conteúdo não pode ficar vazio</translation>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Tentativas restantes: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Muitas tentativas malsucedidas. Tente novamente mais tarde.</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Muitas tentativas malsucedidas. Tente novamente em %1 minutos.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Uma ou mais respostas estão incorretas. Restam %1 tentativas.</translation>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>Não pode ficar em branco</translation>
+    </message>
 </context>
 <context>
     <name>RegionFormatDialog</name>
@@ -3183,7 +3265,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Repeat the password</source>
-        <translation>Repetir senha</translation>
+        <translation>Confirmar senha</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -4475,6 +4557,220 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>None</source>
         <translation>Nenhum</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionVerificationDialog</name>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Tentativas restantes: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Muitas tentativas malsucedidas. Tente novamente em %1 minutos.</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>O conteúdo não pode ficar vazio</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Redefinir senha</translation>
+    </message>
+    <message>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation>Responda às seguintes perguntas de segurança para redefinir sua senha</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>Pergunta %1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>Resposta %1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Obrigatório</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Muitas tentativas malsucedidas. Tente novamente mais tarde.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Uma ou mais respostas estão incorretas. Restam %1 tentativas.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Confirmar</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordResetDialog</name>
+    <message>
+        <source>Password cannot be empty</source>
+        <translation>A senha não pode ficar vazia</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>As senhas não coincidem</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>A dica fica visível para todos os usuários. Não inclua a senha aqui.</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Redefinir senha</translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation>Redefinir a senha apagará os dados armazenados no chaveiro</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>Nova senha</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Confirmar senha</translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation>Dica de senha</translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation>Não foi possível redefinir a senha. Tente novamente.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Em qual cidade você nasceu?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Em qual escola você estudou?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Quem é a pessoa que você mais ama?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Qual é o seu animal favorito?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Qual é a sua música favorita?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Qual é o seu apelido?</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>Selecione a pergunta %1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>Selecione uma pergunta de segurança</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>Este campo é obrigatório</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>Pergunta %1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>Resposta %1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Obrigatório</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>A resposta não pode exceder 30 caracteres</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Configurações de redefinição de senha</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>Se esquecer sua senha, você poderá redefini-la respondendo às seguintes perguntas de segurança</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvar</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Nova senha</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Confirmar senha</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Dica de senha</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Obrigatório</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Opcional</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>As senhas não coincidem</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>A dica é visível para todos os usuários. Não inclua a senha aqui.</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>Fraco</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Mediano</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Forte</translation>
     </message>
 </context>
 </TS>

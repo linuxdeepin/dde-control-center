@@ -1097,6 +1097,11 @@ Firma UnionTech Software Technology Co., Ltd. jest zaangażowana w badania i pop
         <source>Full name cannot contain colons</source>
         <translation>Imię i nazwisko nie może zawierać dwukropka</translation>
     </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation>Ustaw pytania bezpieczeństwa, aby móc zresetować hasło</translation>
+    </message>
 </context>
 <context>
     <name>CustomAvatarCropper</name>
@@ -2375,6 +2380,19 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
         <source>Reset password</source>
         <translation>Zresetuj hasło</translation>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Ustawienia resetowania hasła</translation>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation>Pomagające zalogować się, gdy zapomnisz swoje hasło</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ustawienia</translation>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
@@ -3112,6 +3130,70 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
         <source>%1 (%2)</source>
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Jak nazywa się miasto, w którym się urodziłeś?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Jak nazywa się Twoja uczelnia?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Którą osobę najbardziej kochasz?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Jakie jest Twoje ulubione zwierzątko?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Jaka jest Twoja ulubiona piosenka?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Jaka jest Twoja ksywka?</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Zresetuj hasło</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Potwierdź</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation>Odpowiedź %1 (Wymagane)</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>To pole nie może być puste</translation>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Pozostało prób: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Zbyt wiele nieudanych prób. Spróbuj ponownie później.</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Zbyt wiele nieudanych prób. Spróbuj ponownie za %1 minut.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Jedna lub więcej odpowiedzi jest nieprawidłowych. Możesz spróbować jeszcze %1 razy.</translation>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>To pole nie może być puste</translation>
     </message>
 </context>
 <context>
@@ -4480,6 +4562,220 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     <message>
         <source>None</source>
         <translation>Brak</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionVerificationDialog</name>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Pozostało prób: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Zbyt wiele nieudanych prób. Spróbuj ponownie za %1 minut.</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>To pole nie może być puste</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Zresetuj hasło</translation>
+    </message>
+    <message>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation>Odpowiedz na przedstawione pytania, aby zresetować hasło</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>Pytanie %1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>Odpowiedź %1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Wymagane</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Zbyt wiele nieudanych prób. Spróbuj ponownie później.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Jedna lub więcej odpowiedzi jest nieprawidłowych. Możesz spróbować jeszcze %1 razy.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Potwierdź</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordResetDialog</name>
+    <message>
+        <source>Password cannot be empty</source>
+        <translation>Hasło nie może być puste</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Hasła nie pasują do siebie</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Wskazówka jest widoczna dla wszystkich użytkowników. Nie podawaj tutaj swojego hasła. </translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Zresetuj hasło</translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation>Zresetowanie hasła spowoduje usunięcie danych zapisanych w keyringu.</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>Nowe hasło</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Powtórz hasło</translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation>Wskazówka do hasła</translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation>Nie udało się zresetować hasła, spróbuj ponownie.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Jak nazywa się miasto, w którym się urodziłeś?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Jak nazywa się Twoja uczelnia?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Którą osobę najbardziej kochasz?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Jakie jest Twoje ulubione zwierzątko?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Jaka jest Twoja ulubiona piosenka?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Jaka jest Twoja ksywka?</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>Wybierz pytanie %1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>Najpierw wybierz pytanie bezpieczeństwa</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>To pole jest wymagane</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>Pytanie %1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>Odpowiedź %1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Wymagane</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>Odpowiedź nie może przekraczać 30 znaków</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Ustawienia resetowania hasła</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>Jeśli zapomnisz hasła, możesz je zresetować, odpowiadając na przedstawione pytania bezpieczeństwa</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Zapisz</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Nowe hasło</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Powtórz hasło</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Wskazówka do hasła</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Wymagane</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Opcjonalne</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Hasła nie pasują do siebie</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Wskazówka będzie widoczna dla wszystkich użytkowników. Nie wprowadzaj tutaj swojego hasła.</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>Słabe</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Średnie</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Silne</translation>
     </message>
 </context>
 </TS>

@@ -1097,6 +1097,11 @@ UnionTech Software Technology Co., Ltd. es compromet a investigar i millorar la 
         <source>Full name cannot contain colons</source>
         <translation>El nom complet no pot contenir dos punts.</translation>
     </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation>Configureu preguntes de seguretat per restablir la contrasenya.</translation>
+    </message>
 </context>
 <context>
     <name>CustomAvatarCropper</name>
@@ -2375,6 +2380,19 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
         <source>Reset password</source>
         <translation>Restableix la contrasenya</translation>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Configuració del restabliment de la contrasenya</translation>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation>Per iniciar sessió quan no recordeu la contrasenya</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Configuració</translation>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
@@ -3112,6 +3130,70 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
         <source>%1 (%2)</source>
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Com es deia la ciutat on vau néixer?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Com es deia l&apos;institut o la facultat on vau anar?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Qui és la persona que més estimeu?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Quin és el vostre animal favorit?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Quina és la música preferida?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Quin sobrenom teniu?</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Restableix la contrasenya</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Confirmeu-ho</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation>Resposta %1 (Cal)</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>El contingut no pot estar buit.</translation>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Intents restants: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Massa intents fallits. Si us plau, torneu-ho a provar més tard.</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Massa intents fallits. Si us plau, torneu-ho a provar d&apos;aquí a %1 minuts.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Una o més respostes són incorrectes. Podeu tornar-ho a intentar %1 vegades més.</translation>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>No es pot deixar en blanc.</translation>
     </message>
 </context>
 <context>
@@ -4173,11 +4255,11 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     </message>
     <message>
         <source>Show application menu in the title bar</source>
-        <translation type="unfinished"/>
+        <translation>Mostra el menú de l&apos;aplicació a la barra de títol</translation>
     </message>
     <message>
         <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
-        <translation type="unfinished"/>
+        <translation>Només és aplicable a les barres de títol de les finestres de les aplicacions dibuixades pel gestor de finestres. Reinicieu l&apos;aplicació perquè els canvis tinguin efecte.</translation>
     </message>
     <message>
         <source>Extremely small</source>
@@ -4480,6 +4562,220 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     <message>
         <source>None</source>
         <translation>Cap</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionVerificationDialog</name>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Intents restants: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Massa intents fallits. Si us plau, torneu-ho a provar d&apos;aquí a %1 minuts.</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>El contingut no pot estar buit.</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Restableix la contrasenya</translation>
+    </message>
+    <message>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation>Si us plau, responeu les preguntes de seguretat següents per restablir la contrasenya.</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>pregunta %1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>resposta %1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Cal</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Massa intents fallits. Si us plau, torneu-ho a provar més tard.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Una o més respostes són incorrectes. Podeu tornar-ho a intentar %1 vegades més.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Confirmeu-ho</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordResetDialog</name>
+    <message>
+        <source>Password cannot be empty</source>
+        <translation>La contrasenya no es pot deixar en blanc.</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Les contrasenyes no coincideixen.</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>La pista és visible per a tots els usuaris. No inclogueu aquí la contrasenya.</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Restableix la contrasenya</translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation>Restablir la contrasenya esborrarà les dades desades al clauer.</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>Contrasenya nova</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Repetiu-la.</translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation>Pista de la contrasenya</translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation>Ha fallat restablir la contrasenya. Si us plau, torneu-ho a intentar.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Com es deia la ciutat on vau néixer?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Com es deia l&apos;institut o la facultat on vau anar?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Qui és la persona que més estimeu?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Quin és el vostre animal favorit?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Quina és la música preferida?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Quin sobrenom teniu?</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>Seleccioneu la pregunta %1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>Si us plau, seleccioneu primer una pregunta de seguretat.</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>Cal aquest camp.</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>pregunta %1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>resposta %1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Cal</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>La resposta no pot superar els 30 caràcters.</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Configuració del restabliment de la contrasenya</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>Si oblideu la contrasenya, la podeu restablir mitjançant les preguntes de seguretat següents:</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Desa</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Contrasenya nova</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Repetiu-la.</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Pista per a la contrasenya</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Cal</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Opcional</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Les contrasenyes no coincideixen.</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>La pista és visible per a tots els usuaris. No inclogueu aquí la contrasenya.</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>Dèbil</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Mitjana</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Forta</translation>
     </message>
 </context>
 </TS>
