@@ -3145,7 +3145,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation>Jakie jest twoje ulubione zwierzę?</translation>
+        <translation>Jakie jest Twoje ulubione zwierzątko?</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
@@ -3153,7 +3153,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>What is your nickname?</source>
-        <translation>Jaka jest twoja ksywka?</translation>
+        <translation>Jaka jest Twoja ksywka?</translation>
     </message>
     <message>
         <source>Reset Password</source>
@@ -4721,7 +4721,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>If you forget your password, you can reset it via the following security questions</source>
-        <translation>Jeśli zapomnisz hasła, możesz je zresetować, odpowiadając na widoczne pytania bezpieczeństwa</translation>
+        <translation>Jeśli zapomnisz hasła, możesz je zresetować, odpowiadając na przedstawione pytania bezpieczeństwa</translation>
     </message>
     <message>
         <source>Cancel</source>
