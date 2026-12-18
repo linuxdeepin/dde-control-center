@@ -3141,15 +3141,15 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Who is the person you love the most?</source>
-        <translation type="unfinished"/>
+        <translation>Którą osobę najbardziej kochasz?</translation>
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation type="unfinished"/>
+        <translation>Jakie jest twoje ulubione zwierzę?</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
-        <translation type="unfinished"/>
+        <translation>Jaka jest Twoja ulubiona piosenka?</translation>
     </message>
     <message>
         <source>What is your nickname?</source>
