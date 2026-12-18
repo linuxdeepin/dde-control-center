@@ -4631,58 +4631,58 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>Zresetuj hasło</translation>
     </message>
     <message>
         <source>Resetting the password will clear the data stored in the keyring.</source>
-        <translation type="unfinished"/>
+        <translation>Zresetowanie hasła spowoduje usunięcie danych zapisanych w keyringu.</translation>
     </message>
     <message>
         <source>New password</source>
-        <translation type="unfinished"/>
+        <translation>Nowe hasło</translation>
     </message>
     <message>
         <source>Repeat Password</source>
-        <translation type="unfinished"/>
+        <translation>Powtórz hasło</translation>
     </message>
     <message>
         <source>Password hint</source>
-        <translation type="unfinished"/>
+        <translation>Wskazówka do hasła</translation>
     </message>
     <message>
         <source>Failed to reset password, please try again.</source>
-        <translation type="unfinished"/>
+        <translation>Nie udało się zresetować hasła, spróbuj ponownie.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Anuluj</translation>
     </message>
 </context>
 <context>
     <name>SecurityQuestionsLayout</name>
     <message>
         <source>What is the name of the city where you were born?</source>
-        <translation type="unfinished"/>
+        <translation>Jak nazywa się miasto, w którym się urodziłeś?</translation>
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"/>
+        <translation>Jak nazywa się Twoja uczelnia?</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
-        <translation type="unfinished"/>
+        <translation>Którą osobę najbardziej kochasz?</translation>
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation type="unfinished"/>
+        <translation>Jakie jest twoje ulubione zwierzątko?</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
-        <translation type="unfinished"/>
+        <translation>Jaka jest Twoja ulubiona piosenka?</translation>
     </message>
     <message>
         <source>What is your nickname?</source>
-        <translation type="unfinished"/>
+        <translation>Jaka jest Twoja ksywka?</translation>
     </message>
     <message>
         <source>Please select question%1</source>
