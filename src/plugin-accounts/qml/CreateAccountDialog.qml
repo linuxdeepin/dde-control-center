@@ -164,6 +164,7 @@ D.DialogWindow {
                 Layout.fillWidth: true
                 model: dccData.userTypes(true)
                 font: D.DTK.fontManager.t7
+                popup.font: userType.font
             }
         }
 
