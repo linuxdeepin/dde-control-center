@@ -1597,7 +1597,7 @@ Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für 
     </message>
     <message>
         <source>After entering the developer mode, you can obtain root permissions, but it may also damage the system integrity, so please use it with caution.</source>
-        <translation type="unfinished"/>
+        <translation>Nach dem Betreten des Entwickler-Modus&apos; erhalten Sie Root-Zugriffsrechte, aber das kann die Systemintegrität beschädigen, daher bitt mit Vorsicht handeln.</translation>
     </message>
     <message>
         <source>Allowed</source>
