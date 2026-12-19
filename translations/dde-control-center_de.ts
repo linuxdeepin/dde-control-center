@@ -2367,11 +2367,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>Einstellungen zum Zurücksetzen des Passwortes</translation>
     </message>
     <message>
         <source>For logging in when you forget your password</source>
-        <translation type="unfinished"/>
+        <translation>Zum Einloggen, wenn Sie das Passwort vergessen haben</translation>
     </message>
     <message>
         <source>Settings</source>
