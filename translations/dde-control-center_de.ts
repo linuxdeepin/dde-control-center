@@ -4686,7 +4686,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>Antwort %1</translation>
     </message>
     <message>
         <source>Required</source>
@@ -4694,14 +4694,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Answer cannot exceed 30 characters</source>
-        <translation type="unfinished"/>
+        <translation>Antwort darf höchstens 30 Zeichen haben</translation>
     </message>
 </context>
 <context>
     <name>SecurityQuestionsDialog</name>
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>Einstellungen zum Zurücksetzen des Passwortes</translation>
     </message>
     <message>
         <source>If you forget your password, you can reset it via the following security questions</source>
