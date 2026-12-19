@@ -4650,27 +4650,27 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"/>
+        <translation>Wie heißt ihre Alma Mater?</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
-        <translation type="unfinished"/>
+        <translation>Wer ist die Person, die Sie am meisten lieben?</translation>
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation type="unfinished"/>
+        <translation>Welches ist ihr Lieblingstier</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
-        <translation type="unfinished"/>
+        <translation>Welches ist ihr Lieblings-Musikstück</translation>
     </message>
     <message>
         <source>What is your nickname?</source>
-        <translation type="unfinished"/>
+        <translation>Wie lautet ihr Spitzname?</translation>
     </message>
     <message>
         <source>Please select question%1</source>
-        <translation type="unfinished"/>
+        <translation>Bitte wählen Sie Fragen aus %1</translation>
     </message>
     <message>
         <source>Please select a security question first</source>
