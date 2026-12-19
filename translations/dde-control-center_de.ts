@@ -4631,7 +4631,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Password hint</source>
-        <translation>Passworthinweis</translation>
+        <translation>Passwort-Hinweis</translation>
     </message>
     <message>
         <source>Failed to reset password, please try again.</source>
