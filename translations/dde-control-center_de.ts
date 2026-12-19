@@ -4705,15 +4705,15 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>If you forget your password, you can reset it via the following security questions</source>
-        <translation type="unfinished"/>
+        <translation>Falls Sie ihr Passwort vergessen, können Sie es mit folgenden Sicherheitsfragen zurücksetzen</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"/>
+        <translation>Speichern</translation>
     </message>
 </context>
 <context>
