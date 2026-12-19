@@ -4635,18 +4635,18 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Failed to reset password, please try again.</source>
-        <translation type="unfinished"/>
+        <translation>Passwort konnte nicht zurückgesetzt werden, bitte erneut versuchen.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Abbrechen</translation>
     </message>
 </context>
 <context>
     <name>SecurityQuestionsLayout</name>
     <message>
         <source>What is the name of the city where you were born?</source>
-        <translation type="unfinished"/>
+        <translation>Wie heißt die Stadt, in der Sie geboren wurden?</translation>
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
