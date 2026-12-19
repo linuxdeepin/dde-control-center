@@ -4568,7 +4568,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Please answer the following security questions to reset your password</source>
-        <translation>Bitte beantworten Sie folgende Sicherheitsabfragen um ihr Passwort zurücksetzen zu können</translation>
+        <translation>Bitte beantworten Sie folgende Sicherheitsfragen um ihr Passwort zurücksetzen zu können</translation>
     </message>
     <message>
         <source>question%1</source>
@@ -4674,11 +4674,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Please select a security question first</source>
-        <translation type="unfinished"/>
+        <translation>Bitte wählen Sie zuerst eine Sicherheitsfrage aus</translation>
     </message>
     <message>
         <source>This field is required</source>
-        <translation type="unfinished"/>
+        <translation>Dieses Feld ist erforderlich</translation>
     </message>
     <message>
         <source>question%1</source>
