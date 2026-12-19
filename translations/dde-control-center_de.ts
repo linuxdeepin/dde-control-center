@@ -2188,7 +2188,7 @@ Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für 
     </message>
     <message>
         <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
-        <translation type="unfinished"/>
+        <translation>Energieverbrauch im Akkubetrieb verringern durch ruhende USB-, PCIe-, und SATA-Speicher-Geräte. Das kann Geräte-Antwortszeiten verlängern oder auch deren Stabilität beeinträchtigen. </translation>
     </message>
 </context>
 <context>
