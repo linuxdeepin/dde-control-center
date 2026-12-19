@@ -2309,7 +2309,7 @@ Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für 
     </message>
     <message>
         <source>Operating system and applications may set date and time formats based on regional formats</source>
-        <translation type="unfinished"/>
+        <translation>Betriebssystem und Programme stellen möglicherweise Zeit und Datum aufgrund ihres Standortes ein.</translation>
     </message>
     <message>
         <source>Regional format</source>
