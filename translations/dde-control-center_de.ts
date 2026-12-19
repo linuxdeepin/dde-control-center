@@ -4588,15 +4588,15 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"/>
+        <translation>Mindestens eine Antwort ist falsch. Sie haben %1 weitere Versuche.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Confirm</source>
-        <translation type="unfinished"/>
+        <translation>Bestätigen</translation>
     </message>
 </context>
 <context>
