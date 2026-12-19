@@ -4682,7 +4682,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>question%1</source>
-        <translation type="unfinished"/>
+        <translation>Frage %1</translation>
     </message>
     <message>
         <source>answer%1</source>
@@ -4690,7 +4690,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>Erforderlich</translation>
     </message>
     <message>
         <source>Answer cannot exceed 30 characters</source>
