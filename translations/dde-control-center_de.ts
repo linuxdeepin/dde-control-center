@@ -1393,7 +1393,8 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Manage your %1 ID and sync your personal data across devices.
 Sign in to %1 ID to get personalized features and services of Browser, App Store, and more.</source>
-        <translation type="unfinished"/>
+        <translation>Verwalten Sie ihre %1-ID und synchronisieren Sie ihre persönlichen Daten geräteübergreifend.
+Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für Browser, AppStore, u.a. zu erhalten.</translation>
     </message>
     <message>
         <source>Sign In to %1 ID</source>
