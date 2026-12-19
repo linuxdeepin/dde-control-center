@@ -3165,11 +3165,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
-        <translation>Zu viele Fehlversuche. Bitte später erneut versuchen</translation>
+        <translation>Zu viele Fehlversuche. Bitte später erneut versuchen.</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"/>
+        <translation>Zu viele Fehlversuche. Bitte in %1 Minuten erneut versuchen.</translation>
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
