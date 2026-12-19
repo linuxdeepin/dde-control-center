@@ -2305,7 +2305,7 @@ Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für 
     </message>
     <message>
         <source>Operating system and applications may provide you with local content based on your country and region</source>
-        <translation type="unfinished"/>
+        <translation>Betriebssystem und Programme zeigen ihnen möglicherweise standortbezogene Inhalte</translation>
     </message>
     <message>
         <source>Operating system and applications may set date and time formats based on regional formats</source>
