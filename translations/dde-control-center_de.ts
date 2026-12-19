@@ -3173,7 +3173,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"/>
+        <translation>Mindestens eine Antwort ist falsch. Sie haben %1 weitere Versuche.</translation>
     </message>
     <message>
         <source>It cannot be empty</source>
@@ -4552,19 +4552,19 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SecurityQuestionVerificationDialog</name>
     <message>
         <source>Remaining attempts: %1</source>
-        <translation type="unfinished"/>
+        <translation>Verbleibende Versuche: %1</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"/>
+        <translation>Zu viele Fehlversuche. Bitte in %1 Minuten erneut versuchen.</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>Inhalt darf nicht leer sein</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>Passwort zurücksetzen</translation>
     </message>
     <message>
         <source>Please answer the following security questions to reset your password</source>
