@@ -2375,7 +2375,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"/>
+        <translation>Einstellungen</translation>
     </message>
 </context>
 <context>
@@ -3117,11 +3117,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>What is the name of the city where you were born?</source>
-        <translation type="unfinished"/>
+        <translation>Wie heißt die Stadt, in der Sie geboren wurden?</translation>
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"/>
+        <translation>Wie heißt ihre Alma Mater?</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
