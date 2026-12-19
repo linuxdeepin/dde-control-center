@@ -45,6 +45,10 @@ public:
     uint windowSizeFashion();
     void setWindowSizeFashion(uint value);
 
+    Q_PROPERTY(QVariantMap displayPolicy READ displayPolicy NOTIFY displayPolicyChanged)
+    QVariantMap displayPolicy() const { return m_displayPolicy; }
+    Q_INVOKABLE void setDisplayPolicy(const QString &name, int value);
+
     Q_PROPERTY(bool showInPrimary READ showInPrimary WRITE setShowInPrimary NOTIFY ShowInPrimaryChanged)
     bool showInPrimary();
     Q_INVOKABLE void setShowInPrimary(bool value);
@@ -67,6 +71,7 @@ public Q_SLOTS:
     QDBusPendingReply<> setItemOnDock(const QString settingKey, const QString &itemKey, bool visible);
 
 Q_SIGNALS:
+    void displayPolicyChanged();
     // property changed signals
     void DisplayModeChanged(int displayMode) const;
     void PositionChanged(int position) const;
@@ -81,7 +86,12 @@ Q_SIGNALS:
     void showRecentChanged(bool) const;
     void pluginsChanged() const;
 
+private Q_SLOTS:
+    void refreshDisplayPolicy();
+
 private:
+    QVariantMap m_displayPolicy;
+    quint64 m_requestId = 0;
     QDBusInterface *m_daemonDockInter;
     QDBusInterface *m_dockInter;
 };
