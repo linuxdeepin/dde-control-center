@@ -3153,11 +3153,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Answer %1 (Required)</source>
-        <translation>Antwort %1 erforderlich</translation>
+        <translation>Antwort %1 (erforderlich)</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>Inhalt darf nicht leer sein</translation>
     </message>
     <message>
         <source>Remaining attempts: %1</source>
