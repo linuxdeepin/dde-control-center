@@ -3161,11 +3161,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Remaining attempts: %1</source>
-        <translation type="unfinished"/>
+        <translation>Verbleibende Versuche: %1</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>Zu viele Fehlversuche. Bitte später erneut versuchen</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
