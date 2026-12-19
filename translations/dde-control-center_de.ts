@@ -1633,7 +1633,7 @@ Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für 
     </message>
     <message>
         <source>Please sign in to your UOS ID first and continue</source>
-        <translation type="unfinished"/>
+        <translation>Bitte melden Sie sich zuerst mit Ihrer UOS-ID an und fahren Sie fort</translation>
     </message>
     <message>
         <source>1.Export PC Info</source>
@@ -1934,7 +1934,7 @@ Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für 
     </message>
     <message>
         <source>Drag the display layout first to form a rectangle. If a rectangular layout is not possible, set all displays to the same resolution first.</source>
-        <translation type="unfinished"/>
+        <translation>Ziehen Sie zunächst ein Anzeige-Layout als Rechteck auf. Falls kein Rechteck-Laout möglich ist, stellen Sie zuerst alle Anzeigen auf die gleiche Auflösung ein.</translation>
     </message>
 </context>
 <context>
