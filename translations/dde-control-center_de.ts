@@ -1085,7 +1085,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
 
     <message>
         <source>Set Up Security Questions for Password Reset</source>
-        <translation type="unfinished"/>
+        <translation>Sicherheitsfragen zum Passwort-Zurücksetzen einrichten</translation>
     </message>
 </context>
 <context>
