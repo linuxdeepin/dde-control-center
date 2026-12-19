@@ -4568,23 +4568,23 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Please answer the following security questions to reset your password</source>
-        <translation type="unfinished"/>
+        <translation>Bitte beantworten Sie folgende Sicherheitsabfragen um ihr Passwort zurücksetzen zu können</translation>
     </message>
     <message>
         <source>question%1</source>
-        <translation type="unfinished"/>
+        <translation>Frage %1</translation>
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>Antwort %1</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>Erforderlich</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>Zu viele Fehlversuche. Bitte später erneut versuchen.</translation>
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
