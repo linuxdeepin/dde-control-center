@@ -1669,7 +1669,7 @@ Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für 
     </message>
     <message>
         <source>Changing the option may take up to a minute to process, after receiving a successful setting prompt, please reboot the device to take effect.</source>
-        <translation>Das Einrichten der Änderung der Option kann bis zu einer Minute dauern, nach der Meldung des Erfolgs starten Sie bitte ihren Rechner neu um die Änderungen einzurichten.</translation>
+        <translation>Das Einrichten der Änderung der Option kann bis zu einer Minute dauern, nach der Meldung des Erfolgs starten Sie bitte ihren Rechner neu, damit die Änderungen wirksam werden.</translation>
     </message>
     <message>
         <source>To install and run unsigned apps, please go to &lt;a style=&apos;text-decoration: none;&apos; href=&apos;Security Center&apos;&gt; Security Center &lt;/a&gt; to change the settings.</source>
