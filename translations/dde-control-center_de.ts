@@ -3513,7 +3513,7 @@ Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für 
     </message>
     <message>
         <source>Output, input, sound effects, devices</source>
-        <translation>Ausgabe, Eingabe, Klangeffekte, Geräte</translation>
+        <translation>Ausgabe, Eingabe, Systemtöne, Geräte</translation>
     </message>
 </context>
 <context>
