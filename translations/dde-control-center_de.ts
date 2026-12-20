@@ -2496,7 +2496,7 @@ Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für 
     </message>
     <message>
         <source>Some apps require logout or system restart to take effect</source>
-        <translation>Manche Programme benötigen für die Änderungen ein Ausloggen oder System-Neustart</translation>
+        <translation>Manche Programme benötigen ein Ausloggen oder System-Neustart, damit die Änderungen wirksam werden</translation>
     </message>
 </context>
 <context>
@@ -4244,7 +4244,7 @@ Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für 
     </message>
     <message>
         <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
-        <translation>Nur geeignet für Titelleisten von Anwendungsfenstern, die vom Fenstermanager gezeichnet werden. Programm erneut starten, um die Änderungen zu bewirken.</translation>
+        <translation>Nur geeignet für Titelleisten von Anwendungsfenstern, die vom Fenstermanager gezeichnet werden. Programm erneut starten, damit die Änderungen wirksam werden.</translation>
     </message>
     <message>
         <source>Extremely small</source>
