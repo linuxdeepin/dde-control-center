@@ -3535,7 +3535,7 @@ Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für 
     <name>SoundEffectsPage</name>
     <message>
         <source>Sound Effects</source>
-        <translation>Toneffekte</translation>
+        <translation>Systemtöne</translation>
     </message>
 </context>
 <context>
@@ -3546,11 +3546,11 @@ Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für 
     </message>
     <message>
         <source>Sound Effects</source>
-        <translation>Toneffekte</translation>
+        <translation>Systemtöne</translation>
     </message>
     <message>
         <source>Enable/disable sound effects</source>
-        <translation>Toneffekte aktivieren</translation>
+        <translation>Systemtöne aktivieren</translation>
     </message>
     <message>
         <source>Enable/disable audio devices</source>
