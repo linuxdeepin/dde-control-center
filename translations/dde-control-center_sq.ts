@@ -1097,6 +1097,11 @@ UnionTech Software Technology Co., Ltd. është e përkushtuar të studiojë dhe
         <source>Full name cannot contain colons</source>
         <translation>Emri i plotë s’mund të përmbajë pikëpresje</translation>
     </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation>Ujdisni Pyetje Sigurie për Ricaktim Fjalëkalimi</translation>
+    </message>
 </context>
 <context>
     <name>CustomAvatarCropper</name>
@@ -2375,6 +2380,19 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
         <source>Reset password</source>
         <translation>Ricaktoni fjalëkalimin</translation>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Rregullime Ricaktimi Fjalëkalimi</translation>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation>Për hyrje kur harroni fjalëkalimin tuaj</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Rregullime</translation>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
@@ -3112,6 +3130,70 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
         <source>%1 (%2)</source>
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Cili është emri i qytetit ku u lindët?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Cili është emri i shkollës tuaj?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Cili është personi që doni më shumë?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Cila është kafsha juaj e parapëlqyer?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Cila është muzika juaj e parapëlqyer?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Cila është nofka juaj?</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Ricaktoni Fjalëkalimin</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuloje</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Ripohojeni</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation>Përgjigja %1 (E domosdoshme)</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>Lënda s’mund të jetë e zbrazët</translation>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Përpjekje të mbetura: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Shumë përpjekje të dështuara. Ju lutemi, riprovoni më vonë.</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Shumë përpjekje të dështuara. Ju lutemi, riprovoni pas %1 minutash.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Një ose më tepër përgjigje janë të pasakta. Mund të provoni edhe %1 herë.</translation>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>S’mund të jetë i zbrazët</translation>
     </message>
 </context>
 <context>
@@ -4480,6 +4562,220 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     <message>
         <source>None</source>
         <translation>Asnjë</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionVerificationDialog</name>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Përpjekje të mbetura: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Shumë përpjekje të dështuara. Ju lutemi, riprovoni pas %1 minutash.</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>Lënda s’mund të jetë e zbrazët</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Ricaktoni Fjalëkalimin</translation>
+    </message>
+    <message>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation>Që të ricaktoni fjalëkalimin tuaj, ju lutemi, përgjigjuni pyetjeve vijuese të sigurisë</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>pyetje%1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>përgjigje%1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>E domosdoshme</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Shumë përpjekje të dështuara. Ju lutemi, riprovoni më vonë.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Një ose më tepër përgjigje janë të pasakta. Mund të provoni edhe %1 herë.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuloje</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Ripohojeni</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordResetDialog</name>
+    <message>
+        <source>Password cannot be empty</source>
+        <translation>Fjalëkalimi s’mund të jetë i zbrazët</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Fjalëkalimet s’përputhen</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Ndihmëza do të jetë e dukshme për krejt përdoruesit. Mos përfshini fjalëkalimin këtu.</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Ricaktoni Fjalëkalimin</translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation>Ricaktimi i fjalëkalimit do të spastrojë të dhënat e depozituara te vargu i kyçeve.</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>Fjalëkalim i ri</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Rijepeni Fjalëkalimin</translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation>Ndihmëz fjalëkalimi</translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation>S’u arrit të ricaktohet fjalëkalimi, ju lutemi, riprovoni.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuloje</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Cili është emri i qytetit ku u lindët?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Cili është emri i shkollës tuaj?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Cili është personi që doni më shumë?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Cila është kafsha juaj e parapëlqyer?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Cila është muzika juaj e parapëlqyer?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Cila është nofka juaj?</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>Ju lutemi, përzgjidhni pyetje%1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>Ju lutemi, së pari përzgjidhni një pyetje sigurie</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>Kjo fushë është e domosdoshme</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>pyetje%1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>përgjigje%1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>E domosdoshme</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>Përgjigja s’mund të tejkalojë 30 shenja</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Rregullime Ricaktimi Fjalëkalimi</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>Nëse harroni fjalëkalimin tuaj, mund ta ricaktoni përmes pyetjeve vijuese të sigurisë</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuloje</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Ruaje</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Fjalëkalimi i Ri</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Rijepeni Fjalëkalimin</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Ndihmëz Fjalëkalimi</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>E domosdoshme</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Opsionale</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Fjalëkalimet s’përputhen</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Ndihmëza do të jetë e dukshme për krejt përdoruesit. Mos përfshini fjalëkalimin këtu.</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>I dobët</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Çka</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>I fortë</translation>
     </message>
 </context>
 </TS>

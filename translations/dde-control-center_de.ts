@@ -1082,6 +1082,11 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
         <source>Full name cannot contain colons</source>
         <translation>Voll-Namen dürfen keine Punkte enthalten</translation>
     </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation>Sicherheitsfragen zum Passwort-Zurücksetzen einrichten</translation>
+    </message>
 </context>
 <context>
     <name>CustomAvatarCropper</name>
@@ -1388,7 +1393,8 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Manage your %1 ID and sync your personal data across devices.
 Sign in to %1 ID to get personalized features and services of Browser, App Store, and more.</source>
-        <translation type="unfinished"/>
+        <translation>Verwalten Sie ihre %1-ID und synchronisieren Sie ihre persönlichen Daten geräteübergreifend.
+Melden Sie sich bei %1-ID an, um personalisierte Eigenschaften und Dienste für Browser, AppStore, u.a. zu erhalten.</translation>
     </message>
     <message>
         <source>Sign In to %1 ID</source>
@@ -1591,7 +1597,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>After entering the developer mode, you can obtain root permissions, but it may also damage the system integrity, so please use it with caution.</source>
-        <translation type="unfinished"/>
+        <translation>Nach dem Betreten des Entwickler-Modus&apos; erhalten Sie Root-Zugriffsrechte, aber das kann die Systemintegrität beschädigen, daher bitt mit Vorsicht handeln.</translation>
     </message>
     <message>
         <source>Allowed</source>
@@ -1627,7 +1633,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Please sign in to your UOS ID first and continue</source>
-        <translation type="unfinished"/>
+        <translation>Bitte melden Sie sich zuerst mit Ihrer UOS-ID an und fahren Sie fort</translation>
     </message>
     <message>
         <source>1.Export PC Info</source>
@@ -1663,7 +1669,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Changing the option may take up to a minute to process, after receiving a successful setting prompt, please reboot the device to take effect.</source>
-        <translation>Das Einrichten der Änderung der Option kann bis zu einer Minute dauern, nach der Meldung des Erfolgs starten Sie bitte ihren Rechner neu um die Änderungen einzurichten.</translation>
+        <translation>Das Einrichten der Änderung der Option kann bis zu einer Minute dauern, nach der Meldung des Erfolgs starten Sie bitte ihren Rechner neu, damit die Änderungen wirksam werden.</translation>
     </message>
     <message>
         <source>To install and run unsigned apps, please go to &lt;a style=&apos;text-decoration: none;&apos; href=&apos;Security Center&apos;&gt; Security Center &lt;/a&gt; to change the settings.</source>
@@ -1928,7 +1934,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Drag the display layout first to form a rectangle. If a rectangular layout is not possible, set all displays to the same resolution first.</source>
-        <translation type="unfinished"/>
+        <translation>Ziehen Sie zunächst ein Anzeige-Layout als Rechteck auf. Falls kein Rechteck-Laout möglich ist, stellen Sie zuerst alle Anzeigen auf die gleiche Auflösung ein.</translation>
     </message>
 </context>
 <context>
@@ -2182,7 +2188,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
-        <translation type="unfinished"/>
+        <translation>Energieverbrauch im Akkubetrieb verringern durch ruhende USB-, PCIe-, und SATA-Speicher-Geräte. Das kann Geräte-Antwortszeiten verlängern oder auch deren Stabilität beeinträchtigen. </translation>
     </message>
 </context>
 <context>
@@ -2299,11 +2305,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Operating system and applications may provide you with local content based on your country and region</source>
-        <translation type="unfinished"/>
+        <translation>Betriebssystem und Programme zeigen ihnen möglicherweise standortbezogene Inhalte</translation>
     </message>
     <message>
         <source>Operating system and applications may set date and time formats based on regional formats</source>
-        <translation type="unfinished"/>
+        <translation>Betriebssystem und Programme stellen möglicherweise Zeit und Datum aufgrund ihres Standortes ein.</translation>
     </message>
     <message>
         <source>Regional format</source>
@@ -2358,6 +2364,19 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>Reset password</source>
         <translation>Passwort zurücksetzen</translation>
+    </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Einstellungen zum Zurücksetzen des Passwortes</translation>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation>Zum Einloggen, wenn Sie das Passwort vergessen haben</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Einstellungen</translation>
     </message>
 </context>
 <context>
@@ -2477,7 +2496,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Some apps require logout or system restart to take effect</source>
-        <translation>Manche Programme benötigen für die Änderungen ein Ausloggen oder System-Neustart</translation>
+        <translation>Manche Programme benötigen ein Ausloggen oder System-Neustart, damit die Änderungen wirksam werden</translation>
     </message>
 </context>
 <context>
@@ -3097,6 +3116,70 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Wie heißt die Stadt, in der Sie geboren wurden?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Wie heißt ihre Alma Mater?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Wer ist die Person, die Sie am meisten lieben?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Welches ist ihr Lieblingstier</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Welches ist ihr Lieblings-Musikstück</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Wie lautet ihr Spitzname?</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Passwort zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Bestätigen</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation>Antwort %1 (erforderlich)</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>Inhalt darf nicht leer sein</translation>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Verbleibende Versuche: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Zu viele Fehlversuche. Bitte später erneut versuchen.</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Zu viele Fehlversuche. Bitte in %1 Minuten erneut versuchen.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Mindestens eine Antwort ist falsch. Sie haben %1 weitere Versuche.</translation>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>Es darf nicht leer sein</translation>
+    </message>
 </context>
 <context>
     <name>RegionFormatDialog</name>
@@ -3430,7 +3513,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Output, input, sound effects, devices</source>
-        <translation>Ausgabe, Eingabe, Klangeffekte, Geräte</translation>
+        <translation>Ausgabe, Eingabe, Systemtöne, Geräte</translation>
     </message>
 </context>
 <context>
@@ -3452,7 +3535,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundEffectsPage</name>
     <message>
         <source>Sound Effects</source>
-        <translation>Toneffekte</translation>
+        <translation>Systemtöne</translation>
     </message>
 </context>
 <context>
@@ -3463,11 +3546,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Sound Effects</source>
-        <translation>Toneffekte</translation>
+        <translation>Systemtöne</translation>
     </message>
     <message>
         <source>Enable/disable sound effects</source>
-        <translation>Toneffekte aktivieren</translation>
+        <translation>Systemtöne aktivieren</translation>
     </message>
     <message>
         <source>Enable/disable audio devices</source>
@@ -4161,7 +4244,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
-        <translation>Nur geeignet für Titelleisten von Anwendungsfenstern, die vom Fenstermanager gezeichnet werden. Programm erneut starten, um die Änderungen zu bewirken.</translation>
+        <translation>Nur geeignet für Titelleisten von Anwendungsfenstern, die vom Fenstermanager gezeichnet werden. Programm erneut starten, damit die Änderungen wirksam werden.</translation>
     </message>
     <message>
         <source>Extremely small</source>
@@ -4464,6 +4547,220 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>None</source>
         <translation>Keine</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionVerificationDialog</name>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>Verbleibende Versuche: %1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>Zu viele Fehlversuche. Bitte in %1 Minuten erneut versuchen.</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>Inhalt darf nicht leer sein</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Passwort zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation>Bitte beantworten Sie folgende Sicherheitsfragen um ihr Passwort zurücksetzen zu können</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>Frage %1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>Antwort %1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Erforderlich</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>Zu viele Fehlversuche. Bitte später erneut versuchen.</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>Mindestens eine Antwort ist falsch. Sie haben %1 weitere Versuche.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Bestätigen</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordResetDialog</name>
+    <message>
+        <source>Password cannot be empty</source>
+        <translation>Passwort darf nicht leer bleiben</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Passwörter stimmen nicht überein</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Der Hinweis ist für alle Benutzer sichtbar. Geben Sie hier nicht das Passwort ein.</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>Passwort zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation>Durch das Zurücksetzen des Passworts werden die im Schlüsselbund gespeicherten Daten gelöscht.</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>Neues Passwort</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Passwort wiederholen</translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation>Passwort-Hinweis</translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation>Passwort konnte nicht zurückgesetzt werden, bitte erneut versuchen.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>Wie heißt die Stadt, in der Sie geboren wurden?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>Wie heißt ihre Alma Mater?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Wer ist die Person, die Sie am meisten lieben?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>Welches ist ihr Lieblingstier</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>Welches ist ihr Lieblings-Musikstück</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>Wie lautet ihr Spitzname?</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>Bitte wählen Sie Fragen aus %1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>Bitte wählen Sie zuerst eine Sicherheitsfrage aus</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>Dieses Feld ist erforderlich</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>Frage %1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>Antwort %1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Erforderlich</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>Antwort darf höchstens 30 Zeichen haben</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Einstellungen zum Zurücksetzen des Passwortes</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>Falls Sie ihr Passwort vergessen, können Sie es mit folgenden Sicherheitsfragen zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Speichern</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>Neues Passwort</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>Passwort wiederholen</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>Passworthinweis</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Erforderlich</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>Optional</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>Passwörter stimmen nicht überein</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>Der Hinweis ist für alle Benutzer sichtbar. Geben Sie hier nicht das Passwort ein.</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>Schwach</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Mittel</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Stark</translation>
     </message>
 </context>
 </TS>
