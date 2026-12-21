@@ -49,6 +49,9 @@ public:
     QVariantMap displayPolicy() const { return m_displayPolicy; }
     Q_INVOKABLE void setDisplayPolicy(const QString &name, int value);
 
+    Q_PROPERTY(bool displayPolicyReady READ displayPolicyReady NOTIFY displayPolicyChanged)
+    bool displayPolicyReady() const { return m_displayPolicyReady; }
+
     Q_PROPERTY(bool showInPrimary READ showInPrimary WRITE setShowInPrimary NOTIFY ShowInPrimaryChanged)
     bool showInPrimary();
     Q_INVOKABLE void setShowInPrimary(bool value);
@@ -91,6 +94,7 @@ private Q_SLOTS:
 
 private:
     QVariantMap m_displayPolicy;
+    bool m_displayPolicyReady = false;
     quint64 m_requestId = 0;
     QDBusInterface *m_daemonDockInter;
     QDBusInterface *m_dockInter;

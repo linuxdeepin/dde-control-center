@@ -295,6 +295,15 @@ DccObject {
         id: displays
         readonly property var policy: dccData.dockInter.displayPolicy
         readonly property bool modern: policy.dockDisplayScope !== undefined
+        readonly property bool ready: dccData.dockInter.displayPolicyReady
+        readonly property bool legacy: !modern && ready && policy.showInPrimary !== undefined
+        readonly property int displayIndex: {
+            if (modern)
+                return policy.dockDisplayScope
+            if (legacy)
+                return dccData.dockInter.showInPrimary ? 0 : 1
+            return -1
+        }
         readonly property bool extended: dccData.displayMode === 2 && dccData.monitorCount > 1
         readonly property bool allOutputs: extended && policy.dockDisplayScope === 2
         parentName: "personalization/dock"
@@ -308,16 +317,15 @@ DccObject {
             parentName: "personalization/dock/multiscreenGroup"
             displayName: qsTr("Multiple Displays")
             description: qsTr("Set the position of the taskbar on the screen")
-            visible: displays.extended && (!displays.modern || displays.policy.dockDisplayScopeVisible)
+            visible: displays.extended && (displays.legacy || (displays.modern && displays.policy.dockDisplayScopeVisible))
             weight: 10
             pageType: DccObject.Editor
             page: CustomComBobox {
                 accessibleId: "DockMultiscreenItemBox"
                 flat: true
-                enabled: !displays.modern || displays.policy.dockDisplayScopeEnabled
-                model: displays.modern ? showModeModel : legacyModel
-                currentIndex: displays.modern ? displays.policy.dockDisplayScope
-                                              : (dccData.dockInter.showInPrimary ? 0 : 1)
+                enabled: displays.ready && (displays.legacy || (displays.modern && displays.policy.dockDisplayScopeEnabled))
+                model: displays.modern ? showModeModel : (displays.legacy ? legacyModel : null)
+                currentIndex: displays.displayIndex
                 implicitWidth: 260
                 ListModel {
                     id: legacyModel
@@ -333,9 +341,8 @@ DccObject {
                 onActivated: function(index) {
                     if (displays.modern) {
                         dccData.dockInter.setDisplayPolicy("dockDisplayScope", index)
-                        currentIndex = Qt.binding(() => displays.modern ? displays.policy.dockDisplayScope
-                                                                       : (dccData.dockInter.showInPrimary ? 0 : 1))
-                    } else {
+                        currentIndex = Qt.binding(() => displays.displayIndex)
+                    } else if (displays.legacy) {
                         dccData.dockInter.setShowInPrimary(index === 0)
                     }
                 }
@@ -352,7 +359,7 @@ DccObject {
             pageType: DccObject.Editor
             page: CustomComBobox {
                 accessibleId: "DockAppDisplayScopeBox"
-                enabled: displays.policy.appDisplayScopeEnabled ?? false
+                enabled: displays.ready && (displays.policy.appDisplayScopeEnabled ?? false)
                 implicitWidth: 320
                 currentIndex: displays.policy.appDisplayScope ?? 0
                 model: ListModel {
@@ -376,7 +383,7 @@ DccObject {
             visible: displays.allOutputs && displays.policy.showRightPluginsOnAllVisible
             pageType: DccObject.Editor
             page: Switch {
-                enabled: displays.policy.showRightPluginsOnAllEnabled ?? false
+                enabled: displays.ready && (displays.policy.showRightPluginsOnAllEnabled ?? false)
                 checked: displays.policy.showRightPluginsOnAll ?? true
                 onClicked: {
                     dccData.dockInter.setDisplayPolicy("showRightPluginsOnAll", checked ? 1 : 0)

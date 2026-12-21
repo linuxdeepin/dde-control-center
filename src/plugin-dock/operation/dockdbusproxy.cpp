@@ -72,7 +72,13 @@ DockDBusProxy::DockDBusProxy(QObject *parent)
 
     const auto bus = QDBusConnection::sessionBus();
     auto watcher = new QDBusServiceWatcher(ShellDock, bus, QDBusServiceWatcher::WatchForOwnerChange, this);
-    connect(watcher, &QDBusServiceWatcher::serviceOwnerChanged, this, &DockDBusProxy::refreshDisplayPolicy);
+    connect(watcher, &QDBusServiceWatcher::serviceOwnerChanged, this, [this] {
+        if (m_displayPolicyReady) {
+            m_displayPolicyReady = false;
+            Q_EMIT displayPolicyChanged();
+        }
+        refreshDisplayPolicy();
+    });
     QDBusConnection::sessionBus().connect(ShellDock, ShellPath, PropertiesInterface, "PropertiesChanged",
                                           this, SLOT(refreshDisplayPolicy()));
     refreshDisplayPolicy();
@@ -90,9 +96,11 @@ void DockDBusProxy::refreshDisplayPolicy()
         if (id != m_requestId)
             return;
         QDBusPendingReply<QVariantMap> reply = *call;
-        const auto values = reply.isError() ? QVariantMap{} : reply.value();
-        if (values != m_displayPolicy) {
+        const bool ready = !reply.isError();
+        const auto values = ready ? reply.value() : m_displayPolicy;
+        if (ready != m_displayPolicyReady || values != m_displayPolicy) {
             m_displayPolicy = values;
+            m_displayPolicyReady = ready;
             Q_EMIT displayPolicyChanged();
         }
     });
@@ -101,7 +109,8 @@ void DockDBusProxy::refreshDisplayPolicy()
 void DockDBusProxy::setDisplayPolicy(const QString &name, int value)
 {
     const bool toggle = name == "showRightPluginsOnAll";
-    if ((!toggle && name != "dockDisplayScope" && name != "appDisplayScope")
+    if (!m_displayPolicyReady
+        || (!toggle && name != "dockDisplayScope" && name != "appDisplayScope")
         || value < 0 || value > (toggle ? 1 : 2)
         || !m_displayPolicy.value(name + "Enabled").toBool()
         || !m_displayPolicy.value(name + "Visible").toBool())
@@ -172,7 +181,8 @@ bool DockDBusProxy::showInPrimary()
 
 void DockDBusProxy::setShowInPrimary(bool value)
 {
-    m_dockInter->setProperty("showInPrimary", QVariant::fromValue(value));
+    if (m_displayPolicyReady && !m_displayPolicy.contains("dockDisplayScope") && m_displayPolicy.contains("showInPrimary"))
+        m_dockInter->setProperty("showInPrimary", QVariant::fromValue(value));
 }
 
 bool DockDBusProxy::locked()
