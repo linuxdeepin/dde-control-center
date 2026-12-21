@@ -82,7 +82,7 @@ DockDBusProxy::DockDBusProxy(QObject *parent)
 void DockDBusProxy::refreshDisplayPolicy()
 {
     auto request = QDBusMessage::createMethodCall(ShellDock, ShellPath, PropertiesInterface, "GetAll");
-    request << ShellDock;
+    request << DockInterface;
     const auto id = ++m_requestId;
     auto pending = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(request), this);
     connect(pending, &QDBusPendingCallWatcher::finished, this, [this, id](QDBusPendingCallWatcher *call) {
@@ -107,7 +107,7 @@ void DockDBusProxy::setDisplayPolicy(const QString &name, int value)
         || !m_displayPolicy.value(name + "Visible").toBool())
         return;
     auto request = QDBusMessage::createMethodCall(ShellDock, ShellPath, PropertiesInterface, "Set");
-    request << ShellDock << name << QVariant::fromValue(QDBusVariant(toggle ? QVariant(bool(value)) : QVariant(value)));
+    request << DockInterface << name << QVariant::fromValue(QDBusVariant(toggle ? QVariant(bool(value)) : QVariant(value)));
     auto pending = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(request), this);
     connect(pending, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *call) {
         call->deleteLater();
