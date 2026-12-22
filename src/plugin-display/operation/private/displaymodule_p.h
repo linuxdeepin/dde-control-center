@@ -57,6 +57,13 @@ public:
     QTimer *m_scalePositionTimer { nullptr };
     QHash<Monitor *, QPair<int, int>> m_pendingScalePosition;
 
+    bool m_pendingVirtualScreens { false };
+    bool m_pendingScreens { false };
+    bool m_pendingPrimary { false };
+    bool m_pendingDisplayMode { false };
+    bool m_pendingMaxScale { false };
+    bool m_pendingScreensFormRect { false };
+    void flushPendingPublishes();
     Q_DECLARE_PUBLIC(DisplayModule)
 };
 } // namespace dccV25
