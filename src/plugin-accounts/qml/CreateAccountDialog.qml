@@ -344,6 +344,7 @@ D.DialogWindow {
 
         D.CheckBox {
             id: sqCheckBox
+            Accessible.id: "CreateAccountDialog_SecurityQuestionsCheckBox"
             text: qsTr("Set Up Security Questions for Password Reset")
             font: D.DTK.fontManager.t6
             // Hidden when the DConfig disables the feature or the daemon does

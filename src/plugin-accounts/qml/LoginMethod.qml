@@ -261,6 +261,7 @@ DccTitleObject {
                     pageType: DccObject.Editor
                     page: D.Button {
                         text: qsTr("Settings")
+                        Accessible.id: "LoginMethod_SecurityQuestionsSettingsButton"
                         onClicked: {
                             if (!securityQuestionsEntry.visibleToApp
                                     || !securityQuestionsEntry.enabledToApp)

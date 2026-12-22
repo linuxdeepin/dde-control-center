@@ -105,6 +105,7 @@ void PasswordResetDialog::initUI()
     fieldsLayout->setSpacing(10);
 
     m_passwordEdit = new DPasswordEdit(contentWidget);
+    m_passwordEdit->setObjectName("PasswordResetDialog_PasswordEdit");
     m_passwordEdit->setFixedHeight(32);
     m_passwordEdit->setPlaceholderText(tr("New password"));
     m_passwordEdit->setEchoButtonIsVisible(true);
@@ -117,6 +118,7 @@ void PasswordResetDialog::initUI()
     fieldsLayout->addWidget(m_passwordEdit);
 
     m_repeatEdit = new DPasswordEdit(contentWidget);
+    m_repeatEdit->setObjectName("PasswordResetDialog_RepeatEdit");
     m_repeatEdit->setFixedHeight(32);
     m_repeatEdit->setPlaceholderText(tr("Repeat Password"));
     m_repeatEdit->setEchoButtonIsVisible(true);
@@ -130,6 +132,7 @@ void PasswordResetDialog::initUI()
 
     m_hintEdit = new DLineEdit(contentWidget);
     m_hintEdit->setFixedHeight(32);
+    m_hintEdit->setObjectName("PasswordResetDialog_HintEdit");
     m_hintEdit->setPlaceholderText(tr("Password hint"));
     m_hintEdit->lineEdit()->setMaxLength(14);
     m_hintEdit->lineEdit()->setContextMenuPolicy(Qt::NoContextMenu);
