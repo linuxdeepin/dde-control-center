@@ -151,6 +151,7 @@ ColumnLayout {
 
                 ComboBox {
                     id: questionCombo
+                    Accessible.id: "SecurityQuestionsLayout_QuestionComboBox_" + pair.pairIndex
                     Layout.fillWidth: true
                     implicitHeight: 30
                     font: D.DTK.fontManager.t7
@@ -176,6 +177,7 @@ ColumnLayout {
                         elide: Text.ElideRight
                     }
                     delegate: MenuItem {
+                        Accessible.id: "SecurityQuestionsLayout_MenuItem_" + pair.pairIndex + "_" + index
                         required property var model
                         required property int index
                         width: ListView.view.width
@@ -212,6 +214,7 @@ ColumnLayout {
 
                 D.LineEdit {
                     id: answerEdit
+                    Accessible.id: "SecurityQuestionsLayout_AnswerLineEdit_" + pair.pairIndex
                     Layout.fillWidth: true
                     implicitHeight: 30
                     leftPadding: 8

@@ -85,6 +85,7 @@ D.DialogWindow {
 
             Button {
                 Layout.fillWidth: true
+                Accessible.id: "SecurityQuestionsDialog_CancelButton"
                 Layout.preferredWidth: 180
                 text: qsTr("Cancel")
                 font: D.DTK.fontManager.t7
@@ -94,6 +95,7 @@ D.DialogWindow {
             }
             D.RecommandButton {
                 id: saveButton
+                Accessible.id: "SecurityQuestionsDialog_SaveButton"
                 Layout.fillWidth: true
                 Layout.preferredWidth: 180
                 text: qsTr("Save")
