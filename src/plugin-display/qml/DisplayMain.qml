@@ -224,6 +224,9 @@ DccObject {
                         onPositionChanged: monitorRepeater.positionChangedItem(this)
                         onReleased: monitorRepeater.releasedItem(this)
                         onUpdatePosition: {
+                            if (dccData.switching) {
+                                return
+                            }
                             x = screen.x * scale + translationX
                             y = screen.y * scale + translationY
                             width = screen.width * scale
@@ -270,6 +273,9 @@ DccObject {
                         monitorControl.effective = true
                     }
                     function adjustAll() {
+                        if (dccData.switching) {
+                            return
+                        }
                         if (monitorRepeater.count === 0 || monitorsGround.scale === 0 || monitorsGround.width === 0 || monitorsGround.height === 0) {
                             return
                         }

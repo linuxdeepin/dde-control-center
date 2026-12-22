@@ -81,6 +81,12 @@ void DisplayModulePrivate::init()
         updateVirtualScreens();
         updateDisplayMode();
     });
+    q_ptr->connect(m_model, &DisplayModel::switchingChanged, q_ptr, [this](bool switching) {
+        if (!switching) {
+            flushPendingPublishes();
+        }
+        Q_EMIT q_ptr->switchingChanged();
+    });
     q_ptr->connect(m_model, &DisplayModel::virtualOutputChanged, q_ptr, [this]() {
         updateVirtualScreens();
     });
@@ -101,8 +107,52 @@ void DisplayModulePrivate::init()
     updateConcatScreenMode();
 }
 
+void DisplayModulePrivate::flushPendingPublishes()
+{
+    if (m_pendingScreens) {
+        m_pendingScreens = false;
+        updateMonitorList();
+    }
+    if (m_pendingVirtualScreens) {
+        m_pendingVirtualScreens = false;
+        updateVirtualScreens();
+    }
+    if (m_pendingPrimary) {
+        m_pendingPrimary = false;
+        updatePrimary();
+    }
+    if (m_pendingDisplayMode) {
+        m_pendingDisplayMode = false;
+        updateDisplayMode();
+    }
+    if (m_pendingMaxScale) {
+        m_pendingMaxScale = false;
+        updateMaxGlobalScale();
+    }
+    if (m_pendingScreensFormRect) {
+        m_pendingScreensFormRect = false;
+        updateScreensFormRect();
+    }
+}
+
+bool DisplayModule::switching() const
+{
+    Q_D(const DisplayModule);
+    return d->m_model->switching();
+}
+
+void DisplayModule::flushPendingPublishes()
+{
+    Q_D(DisplayModule);
+    d->flushPendingPublishes();
+}
+
 void DisplayModulePrivate::updateVirtualScreens()
 {
+    if (m_model->switching()) {
+        m_pendingVirtualScreens = true;
+        return;
+    }
     bool changed = false;
     const auto virtualOutputs = m_model->virtualOutput();
     QMap<QString, QList<Monitor *>> addScreenMap;
@@ -213,6 +263,10 @@ void DisplayModulePrivate::updateVirtualScreens()
 
 void DisplayModulePrivate::updateMonitorList()
 {
+    if (m_model->switching()) {
+        m_pendingScreens = true;
+        return;
+    }
     bool changed = false;
     QList<Monitor *> addMonitorList = m_model->monitorList();
     for (auto it = m_screens.cbegin(); it != m_screens.cend();) {
@@ -261,6 +315,10 @@ void DisplayModulePrivate::updateMonitorList()
 
 void DisplayModulePrivate::updatePrimary()
 {
+    if (m_model->switching()) {
+        m_pendingPrimary = true;
+        return;
+    }
     DccScreen *primary = nullptr;
     for (auto screen : m_virtualScreens) {
         if (m_model->primary() == screen->name()) {
@@ -276,6 +334,10 @@ void DisplayModulePrivate::updatePrimary()
 
 void DisplayModulePrivate::updateDisplayMode()
 {
+    if (m_model->switching()) {
+        m_pendingDisplayMode = true;
+        return;
+    }
     QString displayMode = m_displayMode;
     switch (m_model->displayMode()) {
     case MERGE_MODE:
@@ -310,6 +372,10 @@ void DisplayModulePrivate::updateDisplayMode()
 
 void DisplayModulePrivate::updateMaxGlobalScale()
 {
+    if (m_model->switching()) {
+        m_pendingMaxScale = true;
+        return;
+    }
     qreal maxScale = 3.0;
     for (auto monitor : m_model->monitorList()) {
         if (!monitor->enable()) {
@@ -335,6 +401,10 @@ void DisplayModulePrivate::updateMaxGlobalScale()
 
 void DisplayModulePrivate::updateScreensFormRect()
 {
+    if (m_model->switching()) {
+        m_pendingScreensFormRect = true;
+        return;
+    }
     QList<DccScreen *> screens = enabledScreens();
     bool isRect = false;
     if (screens.size() >= 2) {
@@ -495,6 +565,9 @@ QString DisplayModule::displayMode() const
 
 void DisplayModule::setDisplayMode(const QString &mode)
 {
+    if (switching()) {
+        return;
+    }
     int modeType = SINGLE_MODE;
     QString name;
     if (mode == "MERGE") {
@@ -731,6 +804,9 @@ void DisplayModule::resetBackup()
 
 void DisplayModule::adsorptionScreen(QList<QObject *> listItems, QObject *pw, qreal scale)
 {
+    if (switching()) {
+        return;
+    }
     QQuickItem *tmpPw = dynamic_cast<QQuickItem *>(pw);
     if (!tmpPw) {
         return;
@@ -758,6 +834,9 @@ void DisplayModule::adsorptionScreen(QList<QObject *> listItems, QObject *pw, qr
 
 void DisplayModule::executemultiScreenAlgo(QList<QObject *> listItems, QObject *pw, qreal scale)
 {
+    if (switching()) {
+        return;
+    }
     QQuickItem *tmpPw = dynamic_cast<QQuickItem *>(pw);
     if (!tmpPw) {
         return;
@@ -786,6 +865,9 @@ void DisplayModule::executemultiScreenAlgo(QList<QObject *> listItems, QObject *
 
 void DisplayModule::applySettings(QList<QObject *> listItems, qreal scale)
 {
+    if (switching()) {
+        return;
+    }
     QList<ScreenData *> tmpListItems;
     for (auto obj : listItems) {
         QQuickItem *tmpObj = dynamic_cast<QQuickItem *>(obj);
