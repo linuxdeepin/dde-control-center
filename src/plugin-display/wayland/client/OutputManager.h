@@ -35,6 +35,7 @@ public:
 
     WQt::OutputConfiguration *createConfiguration();
     QList<WQt::OutputHead *> heads();
+    uint32_t serial() const { return mSerial; }
 
     void stop();
 
@@ -81,6 +82,7 @@ public:
 
     QVariant property(OutputHead::Property);
     ::zwlr_output_head_v1 *get();
+    QString name() const;
 
 protected:
     void zwlr_output_head_v1_name(const QString &name) override;
@@ -153,8 +155,11 @@ public:
         AlreadyUsed = 3,
     };
 
-    OutputConfiguration(struct ::zwlr_output_configuration_v1 *obj, QObject *parent = nullptr);
+    OutputConfiguration(struct ::zwlr_output_configuration_v1 *obj, uint32_t serial,
+                        QObject *parent = nullptr);
     ~OutputConfiguration() override;
+
+    uint32_t serial() const { return mSerial; }
 
     WQt::OutputConfigurationHead *enableHead(WQt::OutputHead *);
     void disableHead(WQt::OutputHead *);
@@ -165,6 +170,9 @@ protected:
     void zwlr_output_configuration_v1_succeeded() override;
     void zwlr_output_configuration_v1_failed() override;
     void zwlr_output_configuration_v1_cancelled() override;
+
+private:
+    uint32_t mSerial = 0;
 
 Q_SIGNALS:
     void succeeded();
