@@ -89,6 +89,8 @@ public:
     inline bool isRefreshRateEnable() const { return m_RefreshRateEnable; }
     void setRefreshRateEnable(bool isEnable);
 
+    inline bool switching() const { return m_switching; }
+    void setSwitching(bool switching);
     inline uint maxBacklightBrightness() const { return m_maxBacklightBrightness; }
 
     inline bool resolutionRefreshEnable() const { return m_resolutionRefreshEnable; }
@@ -115,6 +117,7 @@ Q_SIGNALS:
     void displayModeChanged(const int mode) const;
     void uiScaleChanged(const double scale) const;
     void minimumBrightnessScaleChanged(const double) const;
+    void switchingChanged(bool switching);
     void primaryScreenChanged(const QString &primary) const;
     void monitorListChanged() const;
     void machinesListChanged() const;
@@ -173,6 +176,7 @@ private:
     bool m_AutoLightAdjustIsValid {false};
     bool m_autoBacklightSupported {false};
     bool m_autoBacklightEnabled {false};
+    bool m_switching { false };
     QString m_builtinMonitorName;
     bool m_allowEnableMultiScaleRatio;
     bool m_resolutionRefreshEnable;

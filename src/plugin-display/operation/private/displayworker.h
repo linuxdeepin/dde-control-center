@@ -162,6 +162,9 @@ private:
     void applyColorTemperature(uint temp);
     void updatePrimaryOutput();
     void updateTreelandDisplayMode();
+    void continueSwitchMode(int mode, const QString &name);
+    void commitTransition(const QString &reason);
+    bool transitionFinalReady() const;
     bool createMergeGroup();
     void initAutoBacklight();
     QString uuidToMonitorName(const QString &uuid) const;
@@ -207,6 +210,22 @@ private:
     QMap<Monitor *, ColorControlContext> m_control_monitors;
     QString m_pendingPrimaryName;
     bool m_pendingMerge = false;
+    // Pending mode switch waiting for old output groups to dissolve and the
+    // compositor to publish a fresh output batch before applying a config.
+    struct PendingSwitch {
+        bool active = false;
+        bool awaitingDone = false;
+        bool applySucceeded = false;
+        bool applyStarted = false;
+        bool groupReady = false;
+        int mode = -1;
+        QString name;
+        QStringList waitGroups;
+        uint32_t startSerial = 0;
+        uint32_t applySerial = 0;
+    };
+    PendingSwitch m_pendingSwitch;
+    QTimer *m_transitionTimer { nullptr };
     // Brightness requested while the monitor had no usable control; replayed
     // as soon as the compositor reports the output as live.
     QHash<Monitor *, double> m_pendingBrightness;
