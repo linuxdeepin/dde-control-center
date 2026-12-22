@@ -12,6 +12,11 @@
 
 namespace dccV25 {
 
+static double roundedRate(double rate)
+{
+    return qRound(rate * 100.0) / 100.0;
+}
+
 DccScreenItem *DccScreenItemPrivate::New(Monitor *monitor, DccScreen *screen)
 {
     DccScreenItem *item = new DccScreenItem(screen);
@@ -190,7 +195,7 @@ void DccScreenPrivate::setMode(QSize resolution, double rate)
         quint32 id = 0;
         for (auto mode : monitor->modeList()) {
             if (mode.width() == resolution.width() && mode.height() == resolution.height()) {
-                if (mode.rate() == rate) {
+                if (roundedRate(mode.rate()) == roundedRate(rate)) {
                     id = mode.id();
                     break;
                 } else if (id == 0) {
@@ -266,7 +271,10 @@ void DccScreenPrivate::updateRateList()
     Resolution currentMode = monitor()->currentMode();
     for (auto mode : monitor()->modeList()) {
         if (mode.width() == currentMode.width() && mode.height() == currentMode.height()) {
-            rateList.append(mode.rate());
+            double rate = roundedRate(mode.rate());
+            if (!rateList.contains(rate)) {
+                rateList.append(rate);
+            }
         }
     }
     if (m_rateList != rateList) {
@@ -390,12 +398,12 @@ void DccScreen::setCurrentResolution(const QSize &resolution)
 
 double DccScreen::bestRate() const
 {
-    return d_ptrDccScreen->monitor()->bestMode().rate();
+    return roundedRate(d_ptrDccScreen->monitor()->bestMode().rate());
 }
 
 double DccScreen::currentRate() const
 {
-    return d_ptrDccScreen->monitor()->currentMode().rate();
+    return roundedRate(d_ptrDccScreen->monitor()->currentMode().rate());
 }
 
 void DccScreen::setCurrentRate(const double &rate)
