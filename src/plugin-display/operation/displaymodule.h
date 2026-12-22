@@ -38,6 +38,7 @@ class DisplayModule : public QObject
     Q_PROPERTY(QString builtinMonitorName READ builtinMonitorName NOTIFY builtinMonitorNameChanged FINAL)
     Q_PROPERTY(bool screensFormRect READ screensFormRect NOTIFY screensFormRectChanged FINAL)
     Q_PROPERTY(bool isConcatScreenMode READ isConcatScreenMode NOTIFY isConcatScreenModeChanged FINAL)
+    Q_PROPERTY(bool switching READ switching NOTIFY switchingChanged FINAL)
 public:
     explicit DisplayModule(QObject *parent = nullptr);
     ~DisplayModule() override;
@@ -72,6 +73,8 @@ public:
     void setCustomColorTempTimePeriod(const QString &timePeriod);
     bool autoBacklightSupported() const;
     bool autoBacklightEnabled() const;
+    bool switching() const;
+    void flushPendingPublishes();
     void setAutoBacklightEnabled(bool enabled);
     QString builtinMonitorName() const;
     bool screensFormRect() const;
@@ -96,6 +99,7 @@ Q_SIGNALS:
     void globalScaleChanged();
     void globalScaleEnabledChanged();
     void maxGlobalScaleChanged();
+    void switchingChanged();
     void minimumBrightnessChanged();
     void colorTemperatureSupportedChanged();
     void colorTemperatureEnabledChanged();

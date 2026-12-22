@@ -58,7 +58,8 @@ WQt::OutputConfiguration *WQt::OutputManager::createConfiguration()
     }
 
     qCDebug(DccWayQt) << "OutputManager::createConfiguration serial:" << mSerial;
-    return new WQt::OutputConfiguration(QtWayland::zwlr_output_manager_v1::create_configuration(mSerial), this);
+    return new WQt::OutputConfiguration(QtWayland::zwlr_output_manager_v1::create_configuration(mSerial),
+                                        mSerial, this);
 }
 
 void WQt::OutputManager::stop()
@@ -143,6 +144,11 @@ QVariant WQt::OutputHead::property(WQt::OutputHead::Property prop)
 ::zwlr_output_head_v1 *WQt::OutputHead::get()
 {
     return object();
+}
+
+QString WQt::OutputHead::name() const
+{
+    return mPropsMap.value(WQt::OutputHead::Name).toString();
 }
 
 void WQt::OutputHead::zwlr_output_head_v1_name(const QString &name)
@@ -323,9 +329,11 @@ void WQt::OutputMode::zwlr_output_mode_v1_finished()
  * Obtained from OutputManager::createConfiguration()
  */
 
-WQt::OutputConfiguration::OutputConfiguration(struct ::zwlr_output_configuration_v1 *config, QObject *parent)
+WQt::OutputConfiguration::OutputConfiguration(struct ::zwlr_output_configuration_v1 *config,
+                                                uint32_t serial, QObject *parent)
     : QObject(parent)
     , QtWayland::zwlr_output_configuration_v1(config)
+    , mSerial(serial)
 {
 }
 
