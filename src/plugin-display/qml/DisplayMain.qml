@@ -321,8 +321,8 @@ DccObject {
                             item.height = item.height / monitorsGround.scale * gScale
                         }
                         monitorsGround.scale = gScale
-                        monitorsGround.translationX = tX
-                        monitorsGround.translationY = tY
+                        monitorsGround.translationX = tX - gx * gScale
+                        monitorsGround.translationY = tY - gy * gScale
                     }
                 }
             }
