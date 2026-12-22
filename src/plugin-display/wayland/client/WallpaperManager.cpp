@@ -21,8 +21,16 @@ WQt::Wallpaper::Wallpaper(struct ::treeland_wallpaper_v1 *object, wl_output *out
 
 WQt::Wallpaper::~Wallpaper()
 {
-    if (isInitialized())
+    if (!isInitialized())
+        return;
+    if (WQt::Utils::isOutputAlive(mOutput)) {
         QtWayland::treeland_wallpaper_v1::destroy();
+    } else {
+        // The wl_output is already gone, so the compositor invalidated this
+        // object together with it. Sending destroy() would make the
+        // wallpaper manager raise "Invalid output resource" (fatal).
+        wl_proxy_destroy(reinterpret_cast<struct wl_proxy *>(object()));
+    }
 }
 
 bool WQt::Wallpaper::isValid() const
