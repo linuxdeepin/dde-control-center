@@ -498,8 +498,13 @@ void DisplayWorker::ensureWallpaperContext(QScreen *screen)
 {
     if (!screen || !m_wallpaperMgr || !m_wallpaperMgr->isActive())
         return;
+    if (m_pendingSwitch.active || m_model->switching())
+        return;
+
     auto *output = m_screen_outputs.value(screen);
     if (!output)
+        return;
+    if (!WQt::Utils::isOutputAlive(output))
         return;
 
     auto *wp = m_wallpaperMgr->getWallpaper(output);
@@ -960,9 +965,16 @@ bool DisplayWorker::transitionFinalReady() const
 
 void DisplayWorker::commitTransition(const QString &reason)
 {
+    Q_UNUSED(reason);
     m_transitionTimer->stop();
     m_pendingSwitch = PendingSwitch {};
     m_model->setSwitching(false);
+    QTimer::singleShot(3000, this, [this]() {
+        if (m_pendingSwitch.active || m_model->switching())
+            return;
+        for (auto *screen : QGuiApplication::screens())
+            ensureWallpaperContext(screen);
+    });
 }
 
 void DisplayWorker::updatePrimaryOutput()
@@ -1981,7 +1993,8 @@ void DisplayWorker::screenAdded(QScreen *screen)
 
     m_screen_outputs.insert(screen, output);
 
-    ensureWallpaperContext(screen);
+    if (!m_pendingSwitch.active && !m_model->switching())
+        ensureWallpaperContext(screen);
     updateControl();
 }
 
