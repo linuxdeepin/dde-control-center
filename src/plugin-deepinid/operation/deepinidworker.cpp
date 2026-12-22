@@ -415,9 +415,7 @@ QString DeepinWorker::loadCodeURL()
         oauthURI = qgetenv("DEEPINID_OAUTH_URI");
     }
 
-    QString url = oauthURI + QString("/oauth2/authorize/registerlogin?autoLoginKey=%1").arg(func_getToken());
-    qCDebug(DeepinIDWorker) << "open url:" << url;
-    return url;
+    return oauthURI + QString("/oauth2/authorize/registerlogin?autoLoginKey=%1").arg(func_getToken());
 }
 
 void DeepinWorker::getLicenseState()

@@ -80,7 +80,6 @@ public Q_SLOTS:
     void startResetPasswordExec(User *user);
     void asyncSecurityQuestionsCheck(User *user);
     void refreshADDomain();
-    void ADDomainHandle(const QString &server, const QString &admin, const QString &password);
     void addUser(const QString &userPath);
     void removeUser(const QString &userPath);
     void setGroups(User *user, const QStringList &usrGroups);
