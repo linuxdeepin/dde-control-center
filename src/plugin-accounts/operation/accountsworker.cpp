@@ -700,7 +700,7 @@ void AccountsWorker::setPassword(User *user, const QString &oldpwd, const QStrin
     process.setProcessEnvironment(env);
     process.setProcessChannelMode(QProcess::MergedChannels);
 
-    process.start("/bin/bash", QStringList() << "-c" << QString("passwd"));
+    process.start("/usr/bin/passwd");
     if (user->passwordStatus() == NO_PASSWORD) {
         process.write(QString("%1\n%2\n").arg(passwd).arg(repeatPasswd).toLatin1());
     } else {
@@ -1015,80 +1015,6 @@ void AccountsWorker::refreshADDomain()
     });
 
     connect(process, static_cast<void (QProcess::*)(int, QProcess::ExitStatus)>(&QProcess::finished), process, &QProcess::deleteLater);
-}
-
-void AccountsWorker::ADDomainHandle(const QString &server, const QString &admin, const QString &password)
-{
-    const bool isJoin = m_userModel->isJoinADDomain();
-    int exitCode = 0;
-    if (isJoin) {
-        exitCode = QProcess::execute("pkexec", QStringList() << "/opt/pbis/bin/domainjoin-cli"
-                                                             << "leave"
-                                                             << "--disable"
-                                                             << "ssh");
-    } else {
-        // for safety, restart lwsmd service before join AD Domain
-        QProcess::execute("pkexec", QStringList() << "/bin/systemctl"
-                                                  << "restart"
-                                                  << "lwsmd");
-        exitCode = QProcess::execute("pkexec", QStringList() << "/opt/pbis/bin/domainjoin-cli"
-                                                             << "join"
-                                                             << "--disable"
-                                                             << "ssh" << server << admin << password);
-    }
-
-    QString message;
-
-    if (!exitCode) {
-        message = isJoin ? tr("Your host was removed from the domain server successfully")
-                         : tr("Your host joins the domain server successfully");
-
-        // Additional operation, need to initialize the user's settings
-        if (!isJoin) {
-            QProcess::execute("pkexec", QStringList() << "/opt/pbis/bin/config"
-                                                      << "UserDomainPrefix"
-                                                      << "ADS");
-            QProcess::execute("pkexec", QStringList() << "/opt/pbis/bin/config"
-                                                      << "LoginShellTemplate"
-                                                      << "/bin/bash");
-        }
-        // save config
-        QFile file("/etc/deepin/dde-session-ui.conf");
-        QFile tmpFile("/tmp/.dde-session-ui.conf");
-
-        if (file.exists() && file.open(QIODevice::Text | QIODevice::ReadOnly)) {
-            qDebug() << file.copy("/tmp/.dde-session-ui.conf");
-        }
-        if (tmpFile.open(QIODevice::Text | QIODevice::ReadWrite)) {
-            QSettings setting("/tmp/.dde-session-ui.conf", QSettings::IniFormat);
-            setting.setValue("loginPromptInput", !isJoin);
-            setting.sync();
-            QProcess::execute("pkexec", QStringList() << "cp"
-                                                      << "/tmp/.dde-session-ui.conf"
-                                                      << "/etc/deepin/dde-session-ui.conf");
-            tmpFile.remove();
-        }
-    } else {
-        message = isJoin ? tr("Your host failed to leave the domain server")
-                         : tr("Your host failed to join the domain server");
-    }
-
-    DDBusSender()
-        .service("org.freedesktop.Notifications")
-        .path("/org/freedesktop/Notifications")
-        .interface("org.freedesktop.Notifications")
-        .method("Notify")
-        .arg(QString())
-        .arg((uint)QDateTime::currentMSecsSinceEpoch())
-        .arg(exitCode ? QStringLiteral("dialog-warning") : QStringLiteral("dialog-ok"))
-        .arg(tr("AD domain settings"))
-        .arg(message)
-        .arg(QStringList())
-        .arg(QVariantMap())
-        .arg((int)0)
-        .call();
-
-    refreshADDomain();
 }
 
 void AccountsWorker::updateUserOnlineStatus(const QList<QDBusObjectPath> &paths)
