@@ -1,3 +1,13 @@
+dde-control-center (6.1.113.1) unstable; urgency=medium
+
+  * fix(personalization): sync delegate load limit on layout change
+  * feat: support password changes for AD domain users
+  * feat: add admin-only visibility for all accounts
+  * chore: Sync release-line guard template
+  * fix: prevent credential exposure in control center
+
+ -- xujin <xujin@uniontech.com>  Wed, 23 Dec 2026 15:13:30 +0800
+
 dde-control-center (6.1.113) unstable; urgency=medium
 
   * fix(personalization): initialize wallpaper state
