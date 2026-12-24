@@ -307,6 +307,10 @@ UnionTech Software Technology Co, Ltd працює над вивченням і 
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
         <translation>Біометричне розпізнавання</translation>
     </message>
