@@ -3,11 +3,15 @@
 //SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "faceauthcontroller.h"
+#include "accountsuserdbusproxy.h"
 #include <dareader/reader.h>
+#include <unistd.h>
 #include <QPainterPath>
 #include <QBuffer>
 #include <QPainter>
 #include <DGuiApplicationHelper>
+#include <DConfig>
+#include <QDBusPendingCallWatcher>
 
 #define FACEID_NUM    5
 #define Faceimg_SIZE 210
@@ -15,11 +19,19 @@
 DGUI_USE_NAMESPACE
 
 namespace dccV25 {
+namespace {
+
+const QString faceAutoUnlockStatusKey = QStringLiteral("faceAutoUnlockStatus");
+const QString domainUserFaceAutoUnlockEnableKey = QStringLiteral("domainUserFaceAutoUnlockEnable");
+
+} // namespace
 
 FaceAuthController::FaceAuthController(CharaMangerModel *model, CharaMangerWorker *worker, QObject *parent)
     : AbstractBiometricController(parent)
     , m_model(model)
     , m_worker(worker)
+    , m_accountsConfig(Dtk::Core::DConfig::create("org.deepin.dde.control-center",
+                                                 "org.deepin.dde.control-center.accounts", {}, this))
 {
     // 设置主题类型
     DGuiApplicationHelper::ColorType type = DGuiApplicationHelper::instance()->themeType();
@@ -41,6 +53,45 @@ FaceAuthController::FaceAuthController(CharaMangerModel *model, CharaMangerWorke
     connect(m_model, &CharaMangerModel::tryStartInputFace, this, &FaceAuthController::onTryStartInputFace);
     connect(m_model, &CharaMangerModel::enrollStatusTips, this, &FaceAuthController::onEnrollStatusTips);
     connect(m_model, &CharaMangerModel::enrollInfoState, this, &FaceAuthController::onEnrollInfoState);
+
+    if (!m_accountsConfig || !m_accountsConfig->isValid())
+        return;
+
+    m_faceAutoUnlockStatus = m_accountsConfig->value(faceAutoUnlockStatusKey).toString();
+    m_domainUserFaceAutoUnlockEnabled = m_accountsConfig->value(domainUserFaceAutoUnlockEnableKey).toBool();
+    connect(m_accountsConfig, &Dtk::Core::DConfig::valueChanged, this, [this](const QString &key) {
+        if (key == faceAutoUnlockStatusKey)
+            m_faceAutoUnlockStatus = m_accountsConfig->value(key).toString();
+        else if (key == domainUserFaceAutoUnlockEnableKey)
+            m_domainUserFaceAutoUnlockEnabled = m_accountsConfig->value(key).toBool();
+        else
+            return;
+
+        Q_EMIT faceAutoUnlockPolicyChanged();
+    });
+
+    const auto uid = getuid();
+    m_accountsUser = new AccountsUserDBusProxy(uid, this);
+    connect(m_accountsUser, &AccountsUserDBusProxy::GroupsChanged, this, [this, uid](const QVariant &value) {
+        const bool wasSupported = faceAutoUnlockSupported();
+        const auto names = value.toStringList();
+        m_domainUser = value.userType() != QMetaType::QStringList || names.contains("domain")
+            || (uid > 10000 && (names.contains("udcp") || names.contains("domain users")));
+
+        if (wasSupported != faceAutoUnlockSupported())
+            Q_EMIT faceAutoUnlockPolicyChanged();
+    });
+
+    connect(m_accountsUser, &AccountsUserDBusProxy::FaceAutoUnlockChanged, this, [this](const QVariant &value) {
+        const bool wasSupported = faceAutoUnlockSupported();
+        const bool wasEnabled = faceAutoUnlock();
+        m_faceAutoUnlock = value.userType() == QMetaType::Bool ? std::optional<bool>{value.toBool()} : std::nullopt;
+
+        if (wasSupported != faceAutoUnlockSupported())
+            Q_EMIT faceAutoUnlockPolicyChanged();
+        if (wasEnabled != faceAutoUnlock())
+            Q_EMIT faceAutoUnlockChanged();
+    });
 }
 
 void FaceAuthController::startEnroll()
@@ -102,6 +153,45 @@ bool FaceAuthController::enrollFaceSuccess() const
 QString FaceAuthController::enrollFaceTips() const
 {
     return m_enrollFaceTips;
+}
+
+bool FaceAuthController::faceAutoUnlockSupported() const
+{
+    return m_faceAutoUnlock.has_value() && m_accountsConfig && m_accountsConfig->isValid()
+        && (!m_domainUser || m_domainUserFaceAutoUnlockEnabled);
+}
+
+bool FaceAuthController::faceAutoUnlockVisible() const
+{
+    return faceAutoUnlockSupported() && (m_faceAutoUnlockStatus == "Enabled" || m_faceAutoUnlockStatus == "Disabled");
+}
+
+bool FaceAuthController::faceAutoUnlockEnabled() const
+{
+    return faceAutoUnlockSupported() && m_faceAutoUnlockStatus == "Enabled";
+}
+
+bool FaceAuthController::faceAutoUnlock() const
+{
+    return m_faceAutoUnlock.value_or(false);
+}
+
+void FaceAuthController::setFaceAutoUnlock(bool enabled)
+{
+    if (!faceAutoUnlockEnabled() || m_model->facesList().isEmpty()) {
+        Q_EMIT faceAutoUnlockChanged();
+        return;
+    }
+
+    const QDBusPendingCall call = m_accountsUser->SetFaceAutoUnlock(enabled);
+    auto *watcher = new QDBusPendingCallWatcher(call, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, call, watcher] {
+        if (call.isError()) {
+            qWarning() << "Failed to set FaceAutoUnlock:" << call.error();
+            Q_EMIT faceAutoUnlockChanged();
+        }
+        watcher->deleteLater();
+    });
 }
 
 void FaceAuthController::onEnrollStatusTips(const QString &tips)
