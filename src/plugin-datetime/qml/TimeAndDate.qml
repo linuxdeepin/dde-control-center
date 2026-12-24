@@ -734,7 +734,7 @@ DccObject {
             }
 
             D.IconButton {
-                Accessible.id: "TimeAndDate_IconButton_2"
+                Accessible.id: "TimeAndDate_IconButton_2_" + index
                 id: removeButton
                 visible: itemZoneCompItemDelegate.hovered
                 icon.name: "dcc-delete"

@@ -39,7 +39,7 @@ D.DialogWindow {
     }
 
     component SpinboxTextInput: TextInput {
-        Accessible.id: "DateTimeSettingDialog_TextInput"
+        Accessible.id: spinbox && spinbox.accessibleId !== "" ? spinbox.accessibleId + "_TextInput" : "DateTimeSettingDialog_TextInput"
         property var spinbox: parent
 
         text: spinbox.displayText
