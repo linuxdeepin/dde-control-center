@@ -310,7 +310,7 @@ A UnionTech Software Technology Ltda. está comprometida em pesquisar e melhorar
     <name>AuthenticationMain</name>
     <message>
         <source>Automatically unlock and enter the desktop after successful face recognition</source>
-        <translation type="unfinished"/>
+        <translation>Desbloquear automaticamente e acessar a área de trabalho após o reconhecimento facial bem-sucedido</translation>
     </message>
     <message>
         <source>Biometric Authentication</source>
