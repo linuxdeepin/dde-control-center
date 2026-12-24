@@ -1,3 +1,21 @@
+dde-control-center (6.3.2) unstable; urgency=medium
+
+  * fix(display): support confirm/revert display settings in Treeland
+  * i18n: Updates for project Deepin Desktop Environment (#3767)
+  * fix: prevent credential exposure in control center
+  * fix(datetime): use numeric ids for format item names
+  * fix(display): unify refresh rate precision
+  * i18n: Translate dde-control-center_en.ts in es (#3773)
+  * fix(display): keep schematic translation invariant in adjustAll
+  * fix(display): reorder Treeland mode switch
+  * fix(display): defer UI publishing during mode transition
+  * fix(display): defer wallpaper creation and safe-destroy proxies
+  * fix(accounts): add AT-SPI identifiers to controls
+  * feat: support face auto unlock after recognition
+  * feat: add translations for face auto unlock setting
+
+ -- Fangxun Zhao <zhaofangxun@uniontech.com>  Thu, 24 Dec 2026 19:37:18 +0800
+
 dde-control-center (6.3.1) unstable; urgency=medium
 
   * refactor(wayland): use Qt Wayland wrappers instead of hand-written
