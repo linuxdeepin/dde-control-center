@@ -314,7 +314,7 @@ UnionTech Software Technology Co., Ltd. është e përkushtuar të studiojë dhe
     <name>AuthenticationMain</name>
     <message>
         <source>Automatically unlock and enter the desktop after successful face recognition</source>
-        <translation type="unfinished"/>
+        <translation>Shkyçe automatikisht dhe hyr në mjedisin desktop, pas njohjeje të suksesshme fytyre</translation>
     </message>
     <message>
         <source>Biometric Authentication</source>
