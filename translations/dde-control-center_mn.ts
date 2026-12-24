@@ -313,6 +313,10 @@ UnionTech Software Technology Co., Ltd. нь биометрийн баталга
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
         <translation>Биометрийн баталгаажуулалт</translation>
     </message>
