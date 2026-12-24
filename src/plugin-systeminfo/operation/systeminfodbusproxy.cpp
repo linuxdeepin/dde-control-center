@@ -43,7 +43,7 @@ SystemInfoDBusProxy::SystemInfoDBusProxy(QObject *parent)
     : QObject(parent)
     , m_hostname1Inter(new DDBusInterface(HostnameService, HostnamePath, HostnameInterface, QDBusConnection::systemBus(), this))
     , m_licenseInfoInter(new DDBusInterface(LicenseInfoService, LicenseInfoPath, LicenseInfoInterface, QDBusConnection::systemBus(), this))
-    , m_licenseActivatorInter(new DDBusInterface(LicenseActivatorService, LicenseActivatorPath, LicenseActivatorInterface, QDBusConnection::sessionBus(), this))
+    , m_licenseActivatorInter(nullptr)
     , m_systemInfo(new DDBusInterface(SystemInfoService, SystemInfoPath, SystemInfoInterface, QDBusConnection::sessionBus(), this))
     , m_systemInfoSysBus(new DDBusInterface(SystemInfoService, SystemInfoPath, SystemInfoInterface, QDBusConnection::systemBus(), this))
     , m_timedateInter(new DDBusInterface(TimedateService, TimedatePath, TimedateInterface, QDBusConnection::sessionBus(), this))
@@ -124,5 +124,8 @@ double SystemInfoDBusProxy::CPUMaxMHz()
 
 void SystemInfoDBusProxy::Show()
 {
+    if (!m_licenseActivatorInter) {
+        m_licenseActivatorInter = new DDBusInterface(LicenseActivatorService, LicenseActivatorPath, LicenseActivatorInterface, QDBusConnection::sessionBus(), this);
+    }
     m_licenseActivatorInter->asyncCall("Show");
 }
