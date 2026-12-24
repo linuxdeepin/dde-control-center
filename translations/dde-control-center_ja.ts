@@ -310,6 +310,10 @@ UnionTech Software Technology Co., Ltd.は、生体認証のセキュリティ�
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
         <translation>生体認証</translation>
     </message>
