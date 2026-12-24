@@ -9,6 +9,7 @@
                 "root/accounts/accountsloginMethod/authentication/fingerprint",
                 "root/accounts/accountsloginMethod/authentication/iris",
                 "root/accounts/accountsloginMethod/authentication/face/authenticationFaceAuthentication",
+                "root/accounts/accountsloginMethod/authentication/face/faceAutoUnlock",
                 "root/accounts/accountsloginMethod/authentication/fingerprint/authenticationFaceAuthentication",
                 "root/accounts/accountsloginMethod/authentication/iris/authenticationFaceAuthentication"
             ],

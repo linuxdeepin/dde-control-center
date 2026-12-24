@@ -389,6 +389,23 @@ DccObject {
                 }
             }
 
+            DccObject {
+                name: "faceAutoUnlock"
+                parentName: authenticationGroupView.name
+                accessibleId: "AuthenticationFaceAutoUnlock"
+                displayName: qsTr("Automatically unlock and enter the desktop after successful face recognition")
+                weight: 60
+                pageType: DccObject.Editor
+                visible: modelData.authType === CharaMangerModel.Type_Face
+                         && repeaterHeaderView.listVisible && dccData.faceController.faceAutoUnlockVisible
+                enabled: dccData.faceController.faceAutoUnlockEnabled && dccData.model.facesList.length > 0
+                page: D.Switch {
+                    Accessible.id: "AuthenticationFaceAutoUnlockSwitch"
+                    checked: dccData.faceController.faceAutoUnlockEnabled && dccData.faceController.faceAutoUnlock
+                    onToggled: dccData.faceController.faceAutoUnlock = checked
+                }
+            }
+
             Loader {
                 id: addFaceDialogLoader
                 active: false

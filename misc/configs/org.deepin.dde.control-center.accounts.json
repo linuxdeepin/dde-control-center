@@ -35,6 +35,28 @@
             "permissions": "readwrite",
             "visibility": "private"
         },
+        "faceAutoUnlockStatus": {
+            "value": "Enabled",
+            "serial": 0,
+            "flags": ["global"],
+            "name": "Face auto unlock status",
+            "name[zh_CN]": "人脸自动解锁状态",
+            "description": "Enabled allows changes, Disabled forces manual confirmation, Hidden hides the setting without changing behavior.",
+            "description[zh_CN]": "Enabled：正常显示。Disabled：置灰并强制手动确认。Hidden：隐藏设置项，保留原有行为。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "domainUserFaceAutoUnlockEnable": {
+            "value": false,
+            "serial": 0,
+            "flags": ["global"],
+            "name": "Allow face auto unlock for domain users",
+            "name[zh_CN]": "允许域用户使用人脸自动解锁",
+            "description": "Allow domain users to configure and use face auto unlock.",
+            "description[zh_CN]": "是否允许域用户设置和使用人脸自动解锁功能。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
         "securityQuestions": {
             "value": "Enabled",
             "serial": 0,
