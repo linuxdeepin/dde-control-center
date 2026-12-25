@@ -1,4 +1,4 @@
-//SPDX-FileCopyrightText: 2018 - 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2018-2026 UnionTech Software Technology Co., Ltd.
 //
 //SPDX-License-Identifier: GPL-3.0-or-later
 #include "poweroperatormodel.h"
@@ -23,16 +23,16 @@ PowerOperatorModel::~PowerOperatorModel()
 int PowerOperatorModel::rowCount(const QModelIndex &parent) const
 {
     Q_UNUSED(parent);
-    return m_powerOperatorList.size();
+    return visibleRowCount();
 }
 
 QVariant PowerOperatorModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid()) 
         return {};
-    if (index.row() < 0 || index.row() >= m_powerOperatorList.size())
+    const auto operatorItem = visibleOperatorAt(index.row());
+    if (!operatorItem)
         return {};
-    const auto operatorItem = m_powerOperatorList[index.row()];
     switch (role) {
     case KeyRole:
         return operatorItem->key;
@@ -64,10 +64,16 @@ void PowerOperatorModel::setEnable(int index, bool enable)
 
 void PowerOperatorModel::setVisible(int index, bool visible)
 {
-    if (index >= 0 && index < m_powerOperatorList.size()) {
-        m_powerOperatorList[index]->visible = visible;
-        emit dataChanged(PowerOperatorModel::index(index, 0), PowerOperatorModel::index(index, 0));
-    }
+    if (index < 0 || index >= m_powerOperatorList.size())
+        return;
+    if (m_powerOperatorList[index]->visible == visible)
+        return;
+
+    beginResetModel();
+    m_powerOperatorList[index]->visible = visible;
+    ++m_revision;
+    endResetModel();
+    Q_EMIT revisionChanged();
 }
 
 QHash<int, QByteArray> PowerOperatorModel::roleNames() const
@@ -82,18 +88,44 @@ QHash<int, QByteArray> PowerOperatorModel::roleNames() const
 
 quint8 PowerOperatorModel::keyOfIndex(int rowIndex) const
 {
-    if (rowIndex < 0 || rowIndex >= m_powerOperatorList.size()) {
-        return -1;
-    }
-    return m_powerOperatorList[rowIndex]->key;
+    const auto operatorItem = visibleOperatorAt(rowIndex);
+    return operatorItem ? operatorItem->key : quint8(-1);
 }
 
 int PowerOperatorModel::indexOfKey(quint8 key) const
 {
-    for (int i = 0; i < m_powerOperatorList.size(); i++) {
-        if (m_powerOperatorList[i]->key == key) {
-            return i;
-        }
+    int rowIndex = 0;
+    for (PowerOperator *item : m_powerOperatorList) {
+        if (!item->visible)
+            continue;
+        if (item->key == key)
+            return rowIndex;
+        ++rowIndex;
     }
     return -1;
+}
+
+int PowerOperatorModel::visibleRowCount() const
+{
+    int count = 0;
+    for (PowerOperator *item : m_powerOperatorList) {
+        if (item->visible)
+            ++count;
+    }
+    return count;
+}
+
+PowerOperator *PowerOperatorModel::visibleOperatorAt(int rowIndex) const
+{
+    if (rowIndex < 0)
+        return nullptr;
+    int visibleRow = 0;
+    for (PowerOperator *item : m_powerOperatorList) {
+        if (!item->visible)
+            continue;
+        if (visibleRow == rowIndex)
+            return item;
+        ++visibleRow;
+    }
+    return nullptr;
 }

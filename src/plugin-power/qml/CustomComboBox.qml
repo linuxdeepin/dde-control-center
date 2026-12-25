@@ -8,7 +8,6 @@ import org.deepin.dtk.style 1.0 as DS
 D.ComboBox {
     id: control
     flat: true
-    property string visibleRole
     property string enableRole
 
     delegate: D.MenuItem {
@@ -22,8 +21,6 @@ D.ComboBox {
         autoExclusive: true
         checked: control.currentIndex === index
         enabled: (control.enableRole && model[control.enableRole] !== undefined) ? model[control.enableRole] : true
-        visible: (control.visibleRole && model[control.visibleRole] !== undefined) ? model[control.visibleRole] : true
-        implicitHeight: visible ? DS.Style.control.implicitHeight(menuItem) : 0
 
         readonly property real availableTextWidth: {
             if (!contentItem)
