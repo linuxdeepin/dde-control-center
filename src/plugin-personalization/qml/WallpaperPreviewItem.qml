@@ -14,12 +14,7 @@ Rectangle {
     clip: true
     radius: root.radius
 
-    // TODO
-    readonly property bool isVideo:
-        sourcePath.endsWith(".mp4") ||
-        sourcePath.endsWith(".mkv") ||
-        sourcePath.endsWith(".mov") ||
-        sourcePath.endsWith(".webm")
+    readonly property bool isVideo: /\.(avi|mp4|mkv|mov|webm)$/i.test(sourcePath)
 
     Image {
         id: imageItem
