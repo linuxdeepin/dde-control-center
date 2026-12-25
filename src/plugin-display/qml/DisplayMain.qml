@@ -477,9 +477,13 @@ DccObject {
                 }
 
                 currentIndex: dccData.primaryScreen ? indexOfScreen(dccData.primaryScreen) : -1
-                onActivated: {
-                    if (dccData.primaryScreen !== currentValue) {
-                        dccData.primaryScreen = currentValue
+                onActivated: function (index) {
+                    // No valueRole is set, so currentValue is undefined on
+                    // recent Qt and the assignment below used to throw.
+                    // Take the screen object from the model instead.
+                    var screen = model[index]
+                    if (screen && dccData.primaryScreen !== screen) {
+                        dccData.primaryScreen = screen
                     }
                 }
             }
