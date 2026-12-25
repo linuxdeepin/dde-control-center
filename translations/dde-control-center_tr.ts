@@ -311,6 +311,10 @@ UnionTech Software Technology Co., Ltd., biyometrik kimlik doğrulamanın güven
 <context>
     <name>AuthenticationMain</name>
     <message>
+        <source>Automatically unlock and enter the desktop after successful face recognition</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Biometric Authentication</source>
         <translation type="unfinished"/>
     </message>
