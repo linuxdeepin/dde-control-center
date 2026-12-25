@@ -98,6 +98,15 @@ DccObject {
         return model.length - 1
     }
     function getQtScreen(screen) {
+        // Prefer the connector name. The geometry test below compares
+        // logical size * integer devicePixelRatio with the mode size, which
+        // never matches an output using a fractional scale (2560x1440 at
+        // 150% is 1706x960 with devicePixelRatio 2).
+        for (var named of Qt.application.screens) {
+            if (screen.name && named.name === screen.name) {
+                return named
+            }
+        }
         for (var s of Qt.application.screens) {
             if (s.virtualX === screen.x && s.virtualY === screen.y && (Math.abs(s.width * s.devicePixelRatio - screen.width) < 1) && (Math.abs(s.height * s.devicePixelRatio - screen.height) < 1)) {
                 return s
@@ -477,9 +486,13 @@ DccObject {
                 }
 
                 currentIndex: dccData.primaryScreen ? indexOfScreen(dccData.primaryScreen) : -1
-                onActivated: {
-                    if (dccData.primaryScreen !== currentValue) {
-                        dccData.primaryScreen = currentValue
+                onActivated: function (index) {
+                    // No valueRole is set, so currentValue is undefined on
+                    // recent Qt and the assignment below used to throw.
+                    // Take the screen object from the model instead.
+                    var screen = model[index]
+                    if (screen && dccData.primaryScreen !== screen) {
+                        dccData.primaryScreen = screen
                     }
                 }
             }
