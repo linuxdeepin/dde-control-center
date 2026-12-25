@@ -64,6 +64,11 @@ public:
         Q_ASSERT(!m_model.isEmpty());
         return m_model;
     }
+    // Whether this is the panel of the device itself, going by its connector.
+    bool isBuiltin() const;
+    // The name to show to the user. name() is the connector name: it stays
+    // the identifier of the monitor and is not meant to be read by people.
+    QString displayName() const;
     inline bool canBrightness() const { return m_canBrightness; }
     inline const QString path() const { return m_path; }
     inline const Resolution currentMode() const { return m_currentMode; }
@@ -77,6 +82,7 @@ public:
     inline QString wallpaper() const { return m_wallpaper; }
 
 Q_SIGNALS:
+    void displayNameChanged();
     void geometryChanged() const;
     void xChanged(const int x) const;
     void yChanged(const int y) const;
