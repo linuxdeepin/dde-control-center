@@ -181,11 +181,15 @@ DccObject {
             page: CustomComboBox {
                 textRole: "text"
                 enableRole: "enable"
-                visibleRole: "visible"
                 model: dccData.batteryLidModel
-                currentIndex: model.indexOfKey(dccData.model.batteryLidClosedAction)
+                currentIndex: {
+                    model.revision
+                    return model.indexOfKey(dccData.model.batteryLidClosedAction)
+                }
 
                 onCurrentIndexChanged: {
+                    if (currentIndex < 0)
+                        return
                     dccData.worker.setBatteryLidClosedAction(model.keyOfIndex(currentIndex))
                 }
             }
@@ -199,11 +203,15 @@ DccObject {
             page: CustomComboBox {
                 textRole: "text"
                 enableRole: "enable"
-                visibleRole: "visible"
                 model: dccData.batteryPressModel
-                currentIndex: model.indexOfKey(dccData.model.batteryPressPowerBtnAction)
+                currentIndex: {
+                    model.revision
+                    return model.indexOfKey(dccData.model.batteryPressPowerBtnAction)
+                }
 
                 onCurrentIndexChanged: {
+                    if (currentIndex < 0)
+                        return
                     dccData.worker.setBatteryPressPowerBtnAction(model.keyOfIndex(currentIndex))
                 }
             }
