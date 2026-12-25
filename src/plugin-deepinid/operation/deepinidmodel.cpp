@@ -107,7 +107,7 @@ void DeepinidModel::updateAppItem(const QString &key, bool enable)
     m_appInfoListModel->updateAppItem(key, enable);
 }
 
-QString DeepinidModel::warnTipsMessage()
+QString DeepinidModel::warnTipsMessage() const
 {
     if (!m_activation) {
         return tr("The feature is not available at present, please activate your system first");

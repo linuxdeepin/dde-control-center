@@ -28,6 +28,7 @@ class DeepinidModel : public QObject
     Q_PROPERTY(bool syncSwitch READ syncSwitch WRITE setSyncSwitch NOTIFY syncSwitchChanged)
     Q_PROPERTY(bool syncItemShow READ syncItemShow WRITE setSyncItemShow NOTIFY syncItemShowChanged)
     Q_PROPERTY(QString lastSyncTime READ lastSyncTime NOTIFY lastSyncTimeChanged)
+    Q_PROPERTY(QString warnTipsMessage READ warnTipsMessage NOTIFY syncEnabledChanged)
 
 public:
     explicit DeepinidModel(QObject *parent = nullptr);
@@ -65,7 +66,7 @@ public:
     Q_INVOKABLE SyncInfoListModel* syncInfoListModel() const { return m_syncInfoListModel; }
     Q_INVOKABLE AppInfoListModel* appInfoListModel() const { return m_appInfoListModel; }
 
-    Q_INVOKABLE QString warnTipsMessage(); // 获取警告提示信息
+    QString warnTipsMessage() const; // 获取警告提示信息
 
 protected Q_SLOTS:
     void updateAvatarPath();

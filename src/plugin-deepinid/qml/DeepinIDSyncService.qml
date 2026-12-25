@@ -39,7 +39,8 @@ DccObject {
                         anchors.fill: parent
                         hoverEnabled: true
                         onEntered: {
-                            toolTip.visible = true
+                            if (toolTip.text.length > 0)
+                                toolTip.visible = true
                         }
                         onExited: {
                             toolTip.visible = false
@@ -58,7 +59,7 @@ DccObject {
 
             D.ToolTip {
                 id: toolTip
-                text: dccData.model.warnTipsMessage()
+                text: dccData.model.warnTipsMessage
                 y: warnImg.implicitHeight + 4
                 visible: false
                 delay: 0
