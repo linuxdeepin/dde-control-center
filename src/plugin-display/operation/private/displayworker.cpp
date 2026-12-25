@@ -256,19 +256,11 @@ void DisplayWorker::switchMode(const int mode, const QString &name)
 
     const QStringList groups = m_outputGroupMgr ? m_outputGroupMgr->groups().keys() : QStringList();
     if (!groups.isEmpty()) {
-        m_pendingSwitch = PendingSwitch {};
-        m_pendingSwitch.active = true;
-        m_pendingSwitch.mode = mode;
-        m_pendingSwitch.name = name;
-        m_pendingSwitch.waitGroups = groups;
-        m_pendingSwitch.startSerial = m_outputMgr ? m_outputMgr->serial() : 0;
         const auto currentGroups = m_outputGroupMgr->groups();
         for (auto it = currentGroups.cbegin(); it != currentGroups.cend(); ++it) {
             auto *group = it.value();
             group->dissolve();
         }
-        m_transitionTimer->start();
-        return;
     }
     continueSwitchMode(mode, name);
 }

@@ -64,6 +64,7 @@ void DisplayModulePrivate::init()
 {
     m_worker->active();
     q_ptr->connect(m_model, &DisplayModel::monitorListChanged, [this]() {
+        pruneRemovedMonitors();
         if (WQt::Utils::isTreeland()) {
             m_scalePositionTimer->stop();
             m_pendingScalePosition.clear();
@@ -78,12 +79,16 @@ void DisplayModulePrivate::init()
             m_scalePositionTimer->stop();
             m_pendingScalePosition.clear();
         }
+        if (m_model->switching() && m_model->displayMode() == EXTEND_MODE) {
+            m_postTransitionRelayoutRequested = true;
+        }
         updateVirtualScreens();
         updateDisplayMode();
     });
     q_ptr->connect(m_model, &DisplayModel::switchingChanged, q_ptr, [this](bool switching) {
         if (!switching) {
             flushPendingPublishes();
+            schedulePostTransitionRelayout();
         }
         Q_EMIT q_ptr->switchingChanged();
     });
@@ -133,6 +138,190 @@ void DisplayModulePrivate::flushPendingPublishes()
         m_pendingScreensFormRect = false;
         updateScreensFormRect();
     }
+}
+
+// Remove DccScreen wrappers that still reference a Monitor already removed
+// from the model; transitions may defer updateMonitorList(), so prune here.
+void DisplayModulePrivate::pruneRemovedMonitors()
+{
+    bool pruned = pruneScreens(m_screens);
+    pruned = pruneScreens(m_virtualScreens) || pruned;
+    if (!pruned) {
+        return;
+    }
+    if (m_primary && !m_virtualScreens.contains(m_primary)) {
+        m_primary = nullptr;
+    }
+    m_screensPruned = true;
+    m_pendingScreens = true;
+    m_pendingVirtualScreens = true;
+    m_pendingPrimary = true;
+    m_pendingDisplayMode = true;
+    m_pendingMaxScale = true;
+    m_pendingScreensFormRect = true;
+}
+
+bool DisplayModulePrivate::pruneScreens(QList<DccScreen *> &screens)
+{
+    const auto currentMonitors = m_model->monitorList();
+    bool pruned = false;
+    for (auto it = screens.cbegin(); it != screens.cend();) {
+        const auto monitors = DccScreenPrivate::Private(*it)->monitors();
+        bool alive = !monitors.isEmpty();
+        for (auto *monitor : monitors) {
+            if (!currentMonitors.contains(monitor)) {
+                alive = false;
+                break;
+            }
+        }
+        if (alive) {
+            ++it;
+        } else {
+            pruned = true;
+            (*it)->deleteLater();
+            it = screens.erase(it);
+        }
+    }
+    return pruned;
+}
+
+QMap<QString, QPoint> DisplayModulePrivate::buildNamePositions(const QList<ScreenData *> &screensData)
+{
+    QMap<QString, QPoint> result;
+    const auto positions = buildMonitorPosition(screensData);
+    for (auto it = positions.cbegin(); it != positions.cend(); ++it) {
+        if (it.key()) {
+            result.insert(it.key()->name(), QPoint(it.value().first, it.value().second));
+        }
+    }
+    return result;
+}
+
+void DisplayModulePrivate::recordPendingLayout(const QList<ScreenData *> &screensData, const QString &reason)
+{
+    if (screensData.isEmpty()) {
+        return;
+    }
+    m_pendingLayout.valid = true;
+    m_pendingLayout.displayMode = m_model->displayMode();
+    m_pendingLayout.positions = buildNamePositions(screensData);
+    m_pendingLayout.reason = reason;
+}
+
+// Lay out EXTEND-mode screens left-to-right in their current x order, keeping
+// each screen adjacent to the previous one (same rule as applyChanged()).
+QMap<QString, QPoint> DisplayModulePrivate::computeExtendLayout()
+{
+    QList<ScreenData *> tmpListItems;
+    for (auto obj : m_virtualScreens) {
+        if (obj) {
+            tmpListItems.append(new ScreenData(obj));
+        }
+    }
+    QMap<QString, QPoint> result;
+    if (tmpListItems.size() < 2) {
+        qDeleteAll(tmpListItems);
+        return result;
+    }
+    std::sort(tmpListItems.begin(), tmpListItems.end(), [](const ScreenData *item1, const ScreenData *item2) {
+        return item1->rect().x() < item2->rect().x();
+    });
+    int currentX = 0;
+    for (auto item : tmpListItems) {
+        qreal dx = currentX - item->rect().x();
+        item->moveBy(dx, 0);
+        currentX += static_cast<int>(item->rect().width());
+    }
+    const auto positions = buildMonitorPosition(tmpListItems);
+    for (auto it = positions.cbegin(); it != positions.cend(); ++it) {
+        if (it.key()) {
+            result.insert(it.key()->name(), QPoint(it.value().first, it.value().second));
+        }
+    }
+    qDeleteAll(tmpListItems);
+    return result;
+}
+
+// Replaying a recorded layout or relaying out EXTEND must happen after the
+// transition ends; queue it so it never runs inside onWlOutputManagerDone().
+void DisplayModulePrivate::schedulePostTransitionRelayout()
+{
+    if (m_model->switching()) {
+        return;
+    }
+    if (m_pendingLayout.valid) {
+        QTimer::singleShot(0, q_ptr, [this]() {
+            if (m_model->switching()) {
+                return;
+            }
+            if (m_pendingLayout.valid && m_pendingLayout.displayMode != m_model->displayMode()) {
+                m_pendingLayout.valid = false;
+                return;
+            }
+            replayPendingLayout();
+        });
+        return;
+    }
+    if (m_postTransitionRelayoutRequested && m_model->displayMode() == EXTEND_MODE) {
+        m_postTransitionRelayoutRequested = false;
+        const QMap<QString, QPoint> positions = computeExtendLayout();
+        if (positions.isEmpty()) {
+            return;
+        }
+        m_pendingLayout.valid = true;
+        m_pendingLayout.displayMode = m_model->displayMode();
+        m_pendingLayout.positions = positions;
+        m_pendingLayout.reason = QStringLiteral("extend-relayout");
+        QTimer::singleShot(0, q_ptr, [this]() {
+            if (m_model->switching()) {
+                return;
+            }
+            replayPendingLayout();
+        });
+    }
+}
+
+// Replay the latest layout recorded during a transition. Positions are matched
+// by monitor name and only applied when the display mode and positions differ.
+void DisplayModulePrivate::replayPendingLayout()
+{
+    if (!m_pendingLayout.valid) {
+        return;
+    }
+    const auto positions = m_pendingLayout.positions;
+    const auto recordedMode = m_pendingLayout.displayMode;
+    m_pendingLayout.valid = false;
+    if (m_model->switching()) {
+        m_pendingLayout.valid = true;
+        return;
+    }
+    if (recordedMode != m_model->displayMode()) {
+        return;
+    }
+    QHash<Monitor *, QPair<int, int>> monitorPosition;
+    const auto monitors = m_model->monitorList();
+    for (auto *monitor : monitors) {
+        const QString name = monitor->name();
+        if (!positions.contains(name) || !monitor->enable()) {
+            continue;
+        }
+        const QPoint pos = positions.value(name);
+        monitorPosition.insert(monitor, QPair<int, int>(pos.x(), pos.y()));
+    }
+    if (monitorPosition.isEmpty()) {
+        return;
+    }
+    bool same = true;
+    for (auto it = monitorPosition.cbegin(); it != monitorPosition.cend(); ++it) {
+        if (it.key()->x() != it.value().first || it.key()->y() != it.value().second) {
+            same = false;
+            break;
+        }
+    }
+    if (same) {
+        return;
+    }
+    m_worker->setMonitorPosition(monitorPosition);
 }
 
 bool DisplayModule::switching() const
@@ -267,7 +456,8 @@ void DisplayModulePrivate::updateMonitorList()
         m_pendingScreens = true;
         return;
     }
-    bool changed = false;
+    bool changed = m_screensPruned;
+    m_screensPruned = false;
     QList<Monitor *> addMonitorList = m_model->monitorList();
     for (auto it = m_screens.cbegin(); it != m_screens.cend();) {
         Monitor *monitor = DccScreenPrivate::Private(*it)->monitor();
@@ -459,6 +649,10 @@ QString DisplayModulePrivate::displayMode() const
 
 void DisplayModulePrivate::setScreenPosition(const QList<ScreenData *> &screensData)
 {
+    if (m_model->switching()) {
+        recordPendingLayout(screensData, QStringLiteral("setScreenPosition"));
+        return;
+    }
     m_worker->setMonitorPosition(buildMonitorPosition(screensData));
 }
 
@@ -513,6 +707,11 @@ void DisplayModulePrivate::updateScale(DccScreen *item)
     delete concatScreen;
 
     auto monitorPosition = buildMonitorPosition(tmpListItems);
+    if (m_model->switching()) {
+        recordPendingLayout(tmpListItems, QStringLiteral("updateScale"));
+        qDeleteAll(tmpListItems);
+        return;
+    }
     m_worker->updateMonitorPosition(monitorPosition);
     qDeleteAll(tmpListItems);
     if (WQt::Utils::isTreeland()) {
@@ -865,9 +1064,6 @@ void DisplayModule::executemultiScreenAlgo(QList<QObject *> listItems, QObject *
 
 void DisplayModule::applySettings(QList<QObject *> listItems, qreal scale)
 {
-    if (switching()) {
-        return;
-    }
     QList<ScreenData *> tmpListItems;
     for (auto obj : listItems) {
         QQuickItem *tmpObj = dynamic_cast<QQuickItem *>(obj);
@@ -877,6 +1073,11 @@ void DisplayModule::applySettings(QList<QObject *> listItems, qreal scale)
         }
     }
     Q_D(DisplayModule);
+    if (switching()) {
+        d->recordPendingLayout(tmpListItems, QStringLiteral("applySettings"));
+        qDeleteAll(tmpListItems);
+        return;
+    }
     d->setScreenPosition(tmpListItems);
     qDeleteAll(tmpListItems);
 }
@@ -915,6 +1116,11 @@ void DisplayModule::applyChanged()
         qreal dx = currentX - item->rect().x();
         item->moveBy(dx, 0);
         currentX += static_cast<int>(item->rect().width());
+    }
+    if (d->m_model->switching()) {
+        d->recordPendingLayout(tmpListItems, QStringLiteral("applyChanged"));
+        qDeleteAll(tmpListItems);
+        return;
     }
     d->setScreenPosition(tmpListItems);
     qDeleteAll(tmpListItems);
