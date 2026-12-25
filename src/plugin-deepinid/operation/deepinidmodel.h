@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2025 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -11,6 +11,8 @@
 
 #include <QObject>
 #include <QVariantMap>
+
+#include <optional>
 
 class DeepinidModel : public QObject
 {
@@ -28,6 +30,7 @@ class DeepinidModel : public QObject
     Q_PROPERTY(bool syncSwitch READ syncSwitch WRITE setSyncSwitch NOTIFY syncSwitchChanged)
     Q_PROPERTY(bool syncItemShow READ syncItemShow WRITE setSyncItemShow NOTIFY syncItemShowChanged)
     Q_PROPERTY(QString lastSyncTime READ lastSyncTime NOTIFY lastSyncTimeChanged)
+    Q_PROPERTY(QString warnTipsMessage READ warnTipsMessage NOTIFY warnTipsMessageChanged)
 
 public:
     explicit DeepinidModel(QObject *parent = nullptr);
@@ -43,8 +46,8 @@ public:
     inline const QString getWechatName() const { return m_wechatName; }
 
     // 同步服务
-    inline bool activation() const { return m_activation; }
-    void setActivation(bool activation);
+    inline bool activation() const { return m_activation.value_or(false); }
+    void setActivation(std::optional<bool> activation);
 
     bool syncEnabled() const;
 
@@ -65,7 +68,7 @@ public:
     Q_INVOKABLE SyncInfoListModel* syncInfoListModel() const { return m_syncInfoListModel; }
     Q_INVOKABLE AppInfoListModel* appInfoListModel() const { return m_appInfoListModel; }
 
-    Q_INVOKABLE QString warnTipsMessage(); // 获取警告提示信息
+    QString warnTipsMessage() const; // 获取警告提示信息
 
 protected Q_SLOTS:
     void updateAvatarPath();
@@ -78,6 +81,7 @@ signals:
     void wechatNameChanged(const QString &wechatName);
 
     void syncEnabledChanged(bool enable);
+    void warnTipsMessageChanged();
     void syncSwitchChanged(bool enable);
     void syncItemShowChanged(bool show);
     void syncStateChanged(const std::pair<qint32, QString>& syncState);
@@ -93,7 +97,7 @@ private:
     QString m_wechatName;
 
     // 同步服务
-    bool m_activation;   // 激活状态
+    std::optional<bool> m_activation; // 未获取到授权状态时为空
     bool m_syncEnabled;  // 同步是否可用：受激活状态、地区限制(未激活不可用，非中国地区不可用)
     bool m_syncSwitch;   // 同步开关是否已开启
     bool m_syncItemShow; // 是否显示系统设置中的同步项

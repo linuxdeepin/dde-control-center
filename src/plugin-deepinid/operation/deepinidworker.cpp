@@ -264,19 +264,23 @@ void DeepinWorker::onLastSyncTimeChanged(qlonglong lastSyncTime)
 
 void DeepinWorker::licenseStateChangeSlot()
 {
-    QFutureWatcher<void> *watcher = new QFutureWatcher<void>(this);
-    connect(watcher, &QFutureWatcher<void>::finished, this, [this, watcher] {
+    auto *watcher = new QFutureWatcher<std::optional<bool>>(this);
+    connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher] {
+        const auto activation = watcher->result();
+        watcher->deleteLater();
+        m_model->setActivation(activation);
+        if (!activation.has_value())
+            return;
+
         // 如果系统为激活状态，并且是中国大陆地区用户，则请求同步状态
         if (m_model->syncEnabled()) {
             activate();
         } else {  // 否则，关闭自动同步
             setAutoSync(false);
         }
-        watcher->deleteLater();
     });
 
-    QFuture<void> future = QtConcurrent::run(&DeepinWorker::getLicenseState, this);
-    watcher->setFuture(future);
+    watcher->setFuture(QtConcurrent::run(&DeepinWorker::getLicenseState));
 }
 
 void DeepinWorker::onUtcloudSwitcherChange(const QVariantList &args)
@@ -418,20 +422,23 @@ QString DeepinWorker::loadCodeURL()
     return oauthURI + QString("/oauth2/authorize/registerlogin?autoLoginKey=%1").arg(func_getToken());
 }
 
-void DeepinWorker::getLicenseState()
+std::optional<bool> DeepinWorker::getLicenseState()
 {
-    if (isCommunitySystem()) {
-        m_model->setActivation(true);
-        return;
-    }
+    if (isCommunitySystem())
+        return true;
 
     QDBusInterface licenseInfo(LICENSE_SERVICE, LICENSE_PATH, LICENSE_INTERFACE, QDBusConnection::systemBus());
     if (!licenseInfo.isValid()) {
-        qCWarning(DeepinIDWorker) << "com.deepin.license error ,"<< licenseInfo.lastError().name();
-    } else {
-        quint32 reply = licenseInfo.property("AuthorizationState").toUInt();
-        m_model->setActivation(reply == 1 || reply == 3);
+        qCWarning(DeepinIDWorker) << "com.deepin.license error" << licenseInfo.lastError().name();
+        return std::nullopt;
     }
+
+    bool ok = false;
+    const quint32 state = licenseInfo.property("AuthorizationState").toUInt(&ok);
+    if (!ok)
+        return std::nullopt;
+
+    return state == 1 || state == 3;
 }
 
 void DeepinWorker::getRSAPubKey()

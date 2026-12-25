@@ -36,14 +36,9 @@ DccObject {
                     source: "qrc:/icons/deepin/builtin/icons/dcc_not_use_28px.svg"
                     visible: !dccData.model.syncEnabled
                     MouseArea {
+                        id: warnHover
                         anchors.fill: parent
                         hoverEnabled: true
-                        onEntered: {
-                            toolTip.visible = true
-                        }
-                        onExited: {
-                            toolTip.visible = false
-                        }
                     }
                 }
                 Switch {
@@ -57,10 +52,9 @@ DccObject {
             }
 
             D.ToolTip {
-                id: toolTip
-                text: dccData.model.warnTipsMessage()
+                text: dccData.model.warnTipsMessage
                 y: warnImg.implicitHeight + 4
-                visible: false
+                visible: warnHover.containsMouse && text.length > 0
                 delay: 0
             }
         }

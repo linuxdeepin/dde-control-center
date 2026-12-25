@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2025 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -13,7 +13,6 @@ Q_LOGGING_CATEGORY(DeepinIDModel, "dcc-deepinid-model");
 DeepinidModel::DeepinidModel(QObject *parent)
     : QObject{ parent }
     , m_loginState(false)
-    , m_activation(false)
     , m_syncEnabled(true)
     , m_syncSwitch(false)
     , m_syncItemShow(false)
@@ -46,20 +45,22 @@ void DeepinidModel::setUserinfo(const QVariantMap &userinfo)
     Q_EMIT userNameChanged(m_userName);
     Q_EMIT wechatNameChanged(m_wechatName);
     Q_EMIT syncEnabledChanged(syncEnabled());
+    Q_EMIT warnTipsMessageChanged();
 }
 
-void DeepinidModel::setActivation(bool activation)
+void DeepinidModel::setActivation(std::optional<bool> activation)
 {
     if (m_activation == activation)
         return;
 
     m_activation = activation;
     Q_EMIT syncEnabledChanged(syncEnabled());
+    Q_EMIT warnTipsMessageChanged();
 }
 
 bool DeepinidModel::syncEnabled() const
 {
-    return m_activation && (m_userinfo["Region"].toString() == "CN");
+    return activation() && (m_userinfo["Region"].toString() == "CN");
 }
 
 void DeepinidModel::setSyncSwitch(bool enable)
@@ -107,11 +108,14 @@ void DeepinidModel::updateAppItem(const QString &key, bool enable)
     m_appInfoListModel->updateAppItem(key, enable);
 }
 
-QString DeepinidModel::warnTipsMessage()
+QString DeepinidModel::warnTipsMessage() const
 {
-    if (!m_activation) {
+    if (!m_activation.has_value())
+        return {};
+
+    if (!activation()) {
         return tr("The feature is not available at present, please activate your system first");
-    };
+    }
 
     if (m_userinfo["Region"].toString() != "CN") {
         return tr("Subject to your local laws and regulations, it is currently unavailable in your region.");
