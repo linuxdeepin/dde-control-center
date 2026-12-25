@@ -1,4 +1,4 @@
-//SPDX-FileCopyrightText: 2018 - 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2018-2026 UnionTech Software Technology Co., Ltd.
 //
 //SPDX-License-Identifier: GPL-3.0-or-later
 #ifndef POWEROPERATORMODEL_H
@@ -30,6 +30,7 @@ class PowerOperatorModel : public QAbstractListModel
 {
     Q_OBJECT
     QML_NAMED_ELEMENT(PowerOperatorModel)
+    Q_PROPERTY(int revision READ revision NOTIFY revisionChanged)
 public:
 
     enum PowerOperatorRole 
@@ -47,18 +48,25 @@ public:
     int rowCount(const QModelIndex &parent= QModelIndex()) const override;;
     void setEnable(int index, bool enable);
     void setVisible(int index, bool visible);
+    int revision() const { return m_revision; }
 
     Q_INVOKABLE quint8 keyOfIndex(int rowIndex) const;
     Q_INVOKABLE int indexOfKey(quint8 key) const;
+
+signals:
+    void revisionChanged();
 
 protected:
     QHash<int, QByteArray> roleNames() const override;
 
 private:
     void appendRow(PowerOperator *info);
+    int visibleRowCount() const;
+    PowerOperator *visibleOperatorAt(int rowIndex) const;
 
 private:
     QList<PowerOperator *> m_powerOperatorList;
+    int m_revision = 0;
 };
 
 

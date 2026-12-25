@@ -182,11 +182,15 @@ DccObject {
             page: CustomComboBox {
                 textRole: "text"
                 enableRole: "enable"
-                visibleRole: "visible"
                 model: dccData.powerLidModel
-                currentIndex: model.indexOfKey(dccData.model.linePowerLidClosedAction)
+                currentIndex: {
+                    model.revision
+                    return model.indexOfKey(dccData.model.linePowerLidClosedAction)
+                }
 
                 onCurrentIndexChanged: {
+                    if (currentIndex < 0)
+                        return
                     dccData.worker.setLinePowerLidClosedAction(model.keyOfIndex(currentIndex))
                 }
             }
@@ -200,11 +204,15 @@ DccObject {
             page: CustomComboBox {
                 textRole: "text"
                 enableRole: "enable"
-                visibleRole: "visible"
                 model: dccData.powerPressModel
-                currentIndex: model.indexOfKey(dccData.model.linePowerPressPowerBtnAction)
+                currentIndex: {
+                    model.revision
+                    return model.indexOfKey(dccData.model.linePowerPressPowerBtnAction)
+                }
 
                 onCurrentIndexChanged: {
+                    if (currentIndex < 0)
+                        return
                     dccData.worker.setLinePowerPressPowerBtnAction(model.keyOfIndex(currentIndex))
                 }
             }
