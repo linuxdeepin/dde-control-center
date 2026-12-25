@@ -18,6 +18,10 @@ Item {
     implicitWidth: item.comboModel.length > 1 ? comboBox.implicitWidth + 10 : label.implicitWidth + 10
     signal comboBoxActivated(int index)
 
+    FontMetrics {
+        id: fm
+    }
+
     // 获取过滤后的模型数据
     function getFilteredModel() {
         if (!dccData) {
@@ -76,6 +80,21 @@ Item {
             }
             hoverEnabled: true
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+
+            // Override popup width to adapt to the widest item text,
+            // preventing truncation when the selected item is shorter
+            // than other items in the model.
+            popup.width: {
+                var maxW = 0
+                var m = comboBox.model
+                if (m && m.length) {
+                    for (var i = 0; i < m.length; i++) {
+                        var w = fm.advanceWidth(m[i])
+                        if (w > maxW) maxW = w
+                    }
+                }
+                return Math.max(maxW + comboBox.leftPadding + comboBox.rightPadding + 40, comboBox.width)
+            }
             onActivated: function (index) {
                 // 如果使用了过滤模型，需要转换索引
                 var originalIndex = getOriginalIndex(index)
