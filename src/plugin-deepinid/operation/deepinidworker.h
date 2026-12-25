@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2025 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -49,7 +49,7 @@ private:
     void requestSyncDump();
     void requestUtCloudDump();
     QString loadCodeURL();
-    void getLicenseState();
+    static std::optional<bool> getLicenseState();
     void getRSAPubKey();
     QString getSessionID();
 
