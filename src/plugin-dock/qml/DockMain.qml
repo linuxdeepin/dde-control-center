@@ -292,6 +292,20 @@ DccObject {
 
     DccObject {
         name: "multiscreenGroup"
+        id: displays
+        readonly property var policy: dccData.dockInter.displayPolicy
+        readonly property bool modern: policy.dockDisplayScope !== undefined
+        readonly property bool ready: dccData.dockInter.displayPolicyReady
+        readonly property bool legacy: !modern && ready && policy.showInPrimary !== undefined
+        readonly property int displayIndex: {
+            if (modern)
+                return policy.dockDisplayScope
+            if (legacy)
+                return dccData.dockInter.showInPrimary ? 0 : 1
+            return -1
+        }
+        readonly property bool extended: dccData.displayMode === 2 && dccData.monitorCount > 1
+        readonly property bool allOutputs: extended && policy.dockDisplayScope === 2
         parentName: "personalization/dock"
         weight: 800
         pageType: DccObject.Item
@@ -303,25 +317,77 @@ DccObject {
             parentName: "personalization/dock/multiscreenGroup"
             displayName: qsTr("Multiple Displays")
             description: qsTr("Set the position of the taskbar on the screen")
-            visible: dccData.displayMode === 2 && dccData.monitorCount > 1
+            visible: displays.extended && (displays.legacy || (displays.modern && displays.policy.dockDisplayScopeVisible))
             weight: 10
             pageType: DccObject.Editor
             page: CustomComBobox {
                 accessibleId: "DockMultiscreenItemBox"
                 flat: true
-                model: showModeModel
-                currentIndex: indexByValue(dccData.dockInter.showInPrimary)
+                enabled: displays.ready && (displays.legacy || (displays.modern && displays.policy.dockDisplayScopeEnabled))
+                model: displays.modern ? showModeModel : (displays.legacy ? legacyModel : null)
+                currentIndex: displays.displayIndex
                 implicitWidth: 260
-
+                ListModel {
+                    id: legacyModel
+                    ListElement { text: qsTr("Only on main"); value: 0 }
+                    ListElement { text: qsTr("On screen where the cursor is"); value: 1 }
+                }
                 ListModel {
                     id: showModeModel
-                    ListElement { text: qsTr("Only on main"); value: true }
-                    ListElement { text: qsTr("On screen where the cursor is"); value: false }
+                    ListElement { text: qsTr("Only on main"); value: 0 }
+                    ListElement { text: qsTr("On screen where the cursor is"); value: 1 }
+                    ListElement { text: qsTr("On all displays"); value: 2 }
                 }
+                onActivated: function(index) {
+                    if (displays.modern) {
+                        dccData.dockInter.setDisplayPolicy("dockDisplayScope", index)
+                        currentIndex = Qt.binding(() => displays.displayIndex)
+                    } else if (displays.legacy) {
+                        dccData.dockInter.setShowInPrimary(index === 0)
+                    }
+                }
+            }
+        }
 
-                onCurrentIndexChanged: {
-                    var selectedValue = model.get(currentIndex).value;
-                    dccData.dockInter.setShowInPrimary(selectedValue)
+        DccObject {
+            name: "appDisplayScope"
+            accessibleId: "DockAppDisplayScope"
+            parentName: "personalization/dock/multiscreenGroup"
+            weight: 20
+            displayName: qsTr("Show applications on")
+            visible: displays.allOutputs && displays.policy.appDisplayScopeVisible
+            pageType: DccObject.Editor
+            page: CustomComBobox {
+                accessibleId: "DockAppDisplayScopeBox"
+                enabled: displays.ready && (displays.policy.appDisplayScopeEnabled ?? false)
+                implicitWidth: 320
+                currentIndex: displays.policy.appDisplayScope ?? 0
+                model: ListModel {
+                    ListElement { text: qsTr("All taskbars"); value: 0 }
+                    ListElement { text: qsTr("Main display and display with the window"); value: 1 }
+                    ListElement { text: qsTr("Display with the window"); value: 2 }
+                }
+                onActivated: function(index) {
+                    dccData.dockInter.setDisplayPolicy("appDisplayScope", index)
+                    currentIndex = Qt.binding(() => displays.policy.appDisplayScope ?? 0)
+                }
+            }
+        }
+
+        DccObject {
+            name: "showRightPluginsOnAll"
+            accessibleId: "DockRightPluginsOnAll"
+            parentName: "personalization/dock/multiscreenGroup"
+            weight: 30
+            displayName: qsTr("Show tray icons on all taskbars")
+            visible: displays.allOutputs && displays.policy.showRightPluginsOnAllVisible
+            pageType: DccObject.Editor
+            page: Switch {
+                enabled: displays.ready && (displays.policy.showRightPluginsOnAllEnabled ?? false)
+                checked: displays.policy.showRightPluginsOnAll ?? true
+                onClicked: {
+                    dccData.dockInter.setDisplayPolicy("showRightPluginsOnAll", checked ? 1 : 0)
+                    checked = Qt.binding(() => displays.policy.showRightPluginsOnAll ?? true)
                 }
             }
         }

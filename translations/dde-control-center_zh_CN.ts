@@ -1967,6 +1967,30 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>DockMain</name>
     <message>
+        <source>On all displays</source>
+        <translation>所有屏幕</translation>
+    </message>
+    <message>
+        <source>Show applications on</source>
+        <translation>应用显示位置</translation>
+    </message>
+    <message>
+        <source>All taskbars</source>
+        <translation>所有任务栏</translation>
+    </message>
+    <message>
+        <source>Main display and display with the window</source>
+        <translation>主屏和窗口所在屏幕</translation>
+    </message>
+    <message>
+        <source>Display with the window</source>
+        <translation>窗口所在屏幕</translation>
+    </message>
+    <message>
+        <source>Show tray icons on all taskbars</source>
+        <translation>在所有任务栏显示托盘图标</translation>
+    </message>
+    <message>
         <source>Dock</source>
         <translation>任务栏</translation>
     </message>
