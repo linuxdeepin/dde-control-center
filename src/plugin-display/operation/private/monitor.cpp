@@ -111,7 +111,35 @@ void Monitor::setBrightness(const double brightness)
 
 void Monitor::setName(const QString &name)
 {
+    if (m_name == name)
+        return;
     m_name = name;
+    Q_EMIT displayNameChanged();
+}
+
+bool Monitor::isBuiltin() const
+{
+    // Connector types that are only used for the panel of the device.
+    static const QStringList prefixes{ QStringLiteral("eDP"), QStringLiteral("LVDS"), QStringLiteral("DSI") };
+    for (const QString &prefix : prefixes) {
+        if (m_name.startsWith(prefix, Qt::CaseInsensitive))
+            return true;
+    }
+    return false;
+}
+
+QString Monitor::displayName() const
+{
+    if (isBuiltin())
+        return tr("Built-in display");
+    if (m_model.isEmpty() || m_model == m_name)
+        return m_name;
+    // The model may already name the connector, as in "VG32VQ1B DP-1". Only a
+    // whole word counts: "XDP-10" does not name the connector "DP-1".
+    if (m_model.split(QLatin1Char(' '), Qt::SkipEmptyParts).contains(m_name))
+        return m_model;
+    // Two monitors of the same model are told apart by their connector.
+    return QStringLiteral("%1 (%2)").arg(m_model, m_name);
 }
 
 void Monitor::setManufacturer(const QString &manufacturer)
@@ -121,7 +149,10 @@ void Monitor::setManufacturer(const QString &manufacturer)
 
 void Monitor::setModel(const QString &model)
 {
+    if (m_model == model)
+        return;
     m_model = model;
+    Q_EMIT displayNameChanged();
 }
 
 void Monitor::setCanBrightness(bool canBrightness)

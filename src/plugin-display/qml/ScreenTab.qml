@@ -27,7 +27,7 @@ Item {
                 Label {
                     id: nameLabel
                     anchors.centerIn: parent
-                    text: model.modelData.name
+                    text: model.modelData.displayName
                     color: hovered ? this.palette.link : (isSelect ? this.palette.highlight : this.palette.text)
                 }
                 MouseArea {
