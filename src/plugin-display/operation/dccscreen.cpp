@@ -363,9 +363,14 @@ int DccScreen::width() const
     if (!WQt::Utils::isTreeland()) {
         return monitor->scale() > 0 ? (monitor->w() / monitor->scale()) : monitor->w();
     }
+    // Match wlroots wlr_output_effective_resolution: truncate (width / scale)
+    // instead of rounding, so layout math agrees with wlr-randr.
     const bool rotated = monitor->rotate() == Monitor::Rotation90 || monitor->rotate() == Monitor::Rotation270;
     const int width = rotated ? monitor->h() : monitor->w();
-    return monitor->scale() > 0 ? qRound(width / monitor->scale()) : width;
+    if (monitor->scale() <= 0) {
+        return width;
+    }
+    return static_cast<int>(static_cast<float>(width) / static_cast<float>(monitor->scale()));
 }
 
 int DccScreen::height() const
@@ -374,9 +379,13 @@ int DccScreen::height() const
     if (!WQt::Utils::isTreeland()) {
         return monitor->scale() > 0 ? (monitor->h() / monitor->scale()) : monitor->h();
     }
+    // Same wlroots truncation rule as width().
     const bool rotated = monitor->rotate() == Monitor::Rotation90 || monitor->rotate() == Monitor::Rotation270;
     const int height = rotated ? monitor->w() : monitor->h();
-    return monitor->scale() > 0 ? qRound(height / monitor->scale()) : height;
+    if (monitor->scale() <= 0) {
+        return height;
+    }
+    return static_cast<int>(static_cast<float>(height) / static_cast<float>(monitor->scale()));
 }
 
 QSize DccScreen::bestResolution() const

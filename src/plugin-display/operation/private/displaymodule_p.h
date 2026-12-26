@@ -5,6 +5,9 @@
 #define DISPLAYMODULE_P_H
 
 #include <QHash>
+#include <QMap>
+#include <QPoint>
+#include <QString>
 #include <QObject>
 #include <QPair>
 
@@ -31,6 +34,9 @@ public:
     void init();
     void updateVirtualScreens();
     void updateMonitorList();
+    void pruneRemovedMonitors();
+    void flushPendingPublishes();
+    bool pruneScreens(QList<DccScreen *> &screens);
     void updatePrimary();
     void updateDisplayMode();
     void updateMaxGlobalScale();
@@ -41,6 +47,17 @@ public:
     QList<DccScreen *> enabledScreens() const;
     QString displayMode() const;
     void setScreenPosition(const QList<ScreenData *> &screensData);
+    struct PendingLayout {
+        bool valid { false };
+        int displayMode { -1 };
+        QMap<QString, QPoint> positions;
+        QString reason;
+    };
+    void recordPendingLayout(const QList<ScreenData *> &screensData, const QString &reason);
+    QMap<QString, QPoint> buildNamePositions(const QList<ScreenData *> &screensData);
+    QMap<QString, QPoint> computeExtendLayout();
+    void schedulePostTransitionRelayout();
+    void replayPendingLayout();
     void updateScale(DccScreen *item);
     QHash<Monitor *, QPair<int, int>> buildMonitorPosition(const QList<ScreenData *> &screensData);
 
@@ -56,14 +73,16 @@ public:
     bool m_screensFormRect;
     QTimer *m_scalePositionTimer { nullptr };
     QHash<Monitor *, QPair<int, int>> m_pendingScalePosition;
+    PendingLayout m_pendingLayout;
+    bool m_postTransitionRelayoutRequested { false };
 
     bool m_pendingVirtualScreens { false };
     bool m_pendingScreens { false };
+    bool m_screensPruned { false };
     bool m_pendingPrimary { false };
     bool m_pendingDisplayMode { false };
     bool m_pendingMaxScale { false };
     bool m_pendingScreensFormRect { false };
-    void flushPendingPublishes();
     Q_DECLARE_PUBLIC(DisplayModule)
 };
 } // namespace dccV25
