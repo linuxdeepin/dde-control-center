@@ -314,7 +314,7 @@ Firma UnionTech Software Technology Co., Ltd. jest zaangażowana w badania i pop
     <name>AuthenticationMain</name>
     <message>
         <source>Automatically unlock and enter the desktop after successful face recognition</source>
-        <translation type="unfinished"/>
+        <translation>Automatycznie odblokuj i przejdź na pulpit po udanym rozpoznaniu twarzy</translation>
     </message>
     <message>
         <source>Biometric Authentication</source>
