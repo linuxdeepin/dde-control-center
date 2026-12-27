@@ -24,6 +24,10 @@ FocusScope {
         listview.decrementCurrentIndex()
     }
 
+    // "More Wallpapers" opens the app store, so it is only there when the store is
+    readonly property bool canDownloadTheme: dccData.worker.canDownloadTheme()
+    readonly property int extraItemCount: canDownloadTheme ? 1 : 0
+
     property int focusedThemeIndex: 0
     // 记录上次的模型数量，用于判断是否真正需要重置焦点
     property int lastModelCount: dccData.model.globalThemeViewModel ? dccData.model.globalThemeViewModel.rowCount() : 0
@@ -51,8 +55,7 @@ FocusScope {
     }
 
     Keys.onRightPressed: {
-        // +1 for "More Wallpapers"
-        var totalCount = dccData.model.globalThemeViewModel.rowCount() + 1
+        var totalCount = dccData.model.globalThemeViewModel.rowCount() + root.extraItemCount
         if (focusedThemeIndex < totalCount - 1) {
             focusedThemeIndex++
             var pageIndex = Math.floor(focusedThemeIndex / (listview.gridMaxColumns * listview.gridMaxRows))
@@ -69,7 +72,7 @@ FocusScope {
     }
 
     Keys.onDownPressed: {
-        var totalCount = dccData.model.globalThemeViewModel.rowCount() + 1
+        var totalCount = dccData.model.globalThemeViewModel.rowCount() + root.extraItemCount
         if (focusedThemeIndex + listview.gridMaxColumns < totalCount) {
             focusedThemeIndex += listview.gridMaxColumns
         }
@@ -88,7 +91,7 @@ FocusScope {
             var themeId = dccData.model.globalThemeViewModel.data(dccData.model.globalThemeViewModel.index(focusedThemeIndex, 0), themeIdRole)
             listview.selectTheme = themeId
             dccData.worker.setGlobalTheme(themeId)
-        } else {
+        } else if (canDownloadTheme) {
             // "More Wallpapers" button
             dccData.worker.goDownloadTheme()
         }
@@ -122,7 +125,8 @@ FocusScope {
             property int gridMaxRows: 2
 
             property string selectTheme: ""
-            model: Math.ceil((dccData.model.globalThemeViewModel.rowCount()  + 1) / (2 * gridMaxColumns))
+            // At least one page: the themes may be loaded after the page is created
+            model: Math.max(1, Math.ceil((root.lastModelCount + root.extraItemCount) / (2 * gridMaxColumns)))
             spacing: 0
             clip: true
             orientation: ListView.Horizontal
@@ -232,7 +236,7 @@ FocusScope {
                 GridLayout {
                     id: gridLayout
                     anchors.left: parent.left
-                    property int contentCount: repeater.count + 1
+                    property int contentCount: repeater.count + root.extraItemCount
                     width: contentCount < columns ? contentCount * (listview.itemWidth + listview.itemSpacing) : parent.width
                     height: contentCount <= columns ? parent.height / 2 : parent.height
                     rowSpacing: 0
@@ -251,9 +255,9 @@ FocusScope {
                         id: moreWallpapersItem
                         Layout.fillHeight: true
                         Layout.fillWidth: true
-                        visible: index === listview.model - 1
+                        visible: root.canDownloadTheme && index === listview.model - 1
                         color: "transparent"
-                        property int itemGlobalIndex: dccData.model.globalThemeViewModel.rowCount()
+                        property int itemGlobalIndex: root.lastModelCount
                         property bool isFocused: root.activeFocus && root.focusedThemeIndex === itemGlobalIndex
 
                         ColumnLayout {
