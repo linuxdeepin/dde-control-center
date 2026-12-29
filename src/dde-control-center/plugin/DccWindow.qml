@@ -255,6 +255,7 @@ D.ApplicationWindow {
         SwipeView {
             Accessible.id: "DccWindow_SwipeView"
             id: stackView
+            anchors.fill: parent
             hoverEnabled: false
             currentIndex: DccWindow.PageIndex.LoadIndex
             interactive: false
