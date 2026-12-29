@@ -1,3 +1,12 @@
+dde-control-center (6.2.5) unstable; urgency=medium
+
+  * fix(wallpaper): recognize AVI video previews [cherry-pick]
+  * fix(display): stabilize Treeland mode switching and layout
+  * build: gate qt6-wayland-dev-tools dependency on Qt 6.12 tools
+    package
+
+ -- Fangxun Zhao <zhaofangxun@uniontech.com>  Tue, 29 Dec 2026 20:43:54 +0800
+
 dde-control-center (6.2.4) unstable; urgency=medium
 
   * refactor(factory): drop pluginmeta from compat macro
