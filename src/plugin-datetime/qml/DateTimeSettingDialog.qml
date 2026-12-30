@@ -39,7 +39,6 @@ D.DialogWindow {
     }
 
     component SpinboxTextInput: TextInput {
-        Accessible.id: "DateTimeSettingDialog_TextInput"
         property var spinbox: parent
 
         text: spinbox.displayText
@@ -166,6 +165,7 @@ D.DialogWindow {
 
                 contentItem: SpinboxTextInput {
                     id: yearTextInput
+                    Accessible.id: "DateTimeSettingDialog_Year_TextInput"
                     spinbox: spYear
                 }
             }
@@ -185,6 +185,7 @@ D.DialogWindow {
 
                 contentItem: SpinboxTextInput {
                     id: monthTextInput
+                    Accessible.id: "DateTimeSettingDialog_Month_TextInput"
                     spinbox: spMonth
                 }
             }
@@ -203,6 +204,7 @@ D.DialogWindow {
 
                 contentItem: SpinboxTextInput {
                     id: dayTextInput
+                    Accessible.id: "DateTimeSettingDialog_Day_TextInput"
                     spinbox: spDay
                 }
             }
@@ -228,6 +230,7 @@ D.DialogWindow {
 
                 contentItem: SpinboxTextInput {
                     id: hourTextInput
+                    Accessible.id: "DateTimeSettingDialog_Hour_TextInput"
                     spinbox: spHour
                 }
             }
@@ -245,6 +248,7 @@ D.DialogWindow {
 
                 contentItem: SpinboxTextInput {
                     id: minTextInput
+                    Accessible.id: "DateTimeSettingDialog_Minute_TextInput"
                     spinbox: spMin
                 }
             }
