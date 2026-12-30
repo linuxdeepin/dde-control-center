@@ -39,6 +39,7 @@ public Q_SLOTS:
     void setDiabledCompactToTitleHeight();
     void setScrollBarPolicy(int policy);
     void setCompactDisplay(bool value);
+    bool canDownloadTheme() const;
     void goDownloadTheme();
     inline bool wallpaperIsValid(WallpaperItemPtr wallpaper) { return !wallpaper.isNull(); }
 

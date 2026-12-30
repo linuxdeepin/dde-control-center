@@ -19,6 +19,8 @@
 #include <QJsonArray>
 #include <QCollator>
 #include <QJsonDocument>
+#include <QDBusConnection>
+#include <QDBusConnectionInterface>
 #include <QDBusError>
 #include <QLoggingCategory>
 #include <QTimer>
@@ -46,6 +48,7 @@ constexpr auto SIZE_MODE_KEY = "sizeMode";
 constexpr auto WALLPAPER_TYPE_CUSTOM = "custom";
 constexpr auto WALLPAPER_TYPE_SOLID = "solid";
 constexpr auto SCROLLBAR_POLICY_KEY = "scrollBarPolicy";
+constexpr auto APP_STORE_SERVICE = "com.home.appstore.client";
 
 PersonalizationWorker::PersonalizationWorker(PersonalizationModel *model, QObject *parent)
     : QObject(parent)
@@ -650,11 +653,26 @@ void PersonalizationWorker::setScrollBarPolicy(int policy)
     m_personalizationDBusProxy->setScrollBarPolicy( policy);
 }
 
+// The themes come from the app store of deepin, which other distributions do
+// not have.  It does not have to be running: D-Bus starts it on demand.
+bool PersonalizationWorker::canDownloadTheme() const
+{
+    QDBusConnectionInterface *interface = QDBusConnection::sessionBus().interface();
+    if (!interface)
+        return false;
+
+    if (interface->isServiceRegistered(APP_STORE_SERVICE))
+        return true;
+
+    const QStringList activatableServices = interface->activatableServiceNames();
+    return activatableServices.contains(APP_STORE_SERVICE);
+}
+
 void PersonalizationWorker::goDownloadTheme()
 {
-    DDBusSender().interface("com.home.appstore.client")
+    DDBusSender().interface(APP_STORE_SERVICE)
     .path("/com/home/appstore/client")
-    .service("com.home.appstore.client")
+    .service(APP_STORE_SERVICE)
     .method("openBusinessUri")
     .arg(QString("searchApp?keyword=theme")).call();
 }
