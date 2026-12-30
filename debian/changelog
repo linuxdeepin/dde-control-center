@@ -1,3 +1,9 @@
+dde-control-center (6.1.113.2) unstable; urgency=medium
+
+  * fix(power): drop hidden rows from combobox model
+
+ -- xujin <xujin@uniontech.com>  Wed, 30 Dec 2026 14:03:15 +0800
+
 dde-control-center (6.1.113.1) unstable; urgency=medium
 
   * fix(personalization): sync delegate load limit on layout change
