@@ -385,7 +385,7 @@ DccObject {
                             }
                             onLoaded: {
                                 item.screen = getQtScreen(modelData)
-                                item.name = modelData.name
+                                item.name = modelData.displayName
                                 item.show()
                             }
                         }
@@ -427,7 +427,7 @@ DccObject {
                                      })
                     for (let screen of screens) {
                         modeModel.append({
-                                             "text": qsTr("Only on %1").arg(screen.name),
+                                             "text": qsTr("Only on %1").arg(screen.displayName),
                                              "value": screen.name
                                          })
                     }
@@ -465,7 +465,7 @@ DccObject {
                 Accessible.id: "DisplayMain_ComboBox"
                 flat: true
                 enabled: !(root.isExtendMode && dccData.isConcatScreenMode)
-                textRole: "name"
+                textRole: "displayName"
                 model: dccData.virtualScreens
                 function indexOfScreen(primary) {
                     for (var i = 0; i < model.length; i++) {
@@ -670,7 +670,7 @@ DccObject {
                 name: "brightness" + index
                 parentName: "display/brightnessGroup"
                 weight: 200 + index * 5
-                displayName: screen.screenItems[index].name
+                displayName: screen.screenItems[index].displayName
                 pageType: DccObject.Editor
                 page: BrightnessComponent {
                     screenItem: screen.screenItems[index]

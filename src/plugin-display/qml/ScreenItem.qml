@@ -84,7 +84,7 @@ Item {
         width: root.width - offset
         height: root.height - offset
         padding: root.radius + 5
-        text: screen.name
+        text: screen.displayName
         elide: Text.ElideMiddle
         color: "white"
         layer.enabled: true

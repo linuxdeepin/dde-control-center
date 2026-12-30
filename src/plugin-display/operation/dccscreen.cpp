@@ -22,6 +22,7 @@ DccScreenItem *DccScreenItemPrivate::New(Monitor *monitor, DccScreen *screen)
     DccScreenItem *item = new DccScreenItem(screen);
     item->d_ptrDccScreenItem->m_monitor = monitor;
     QObject::connect(monitor, &Monitor::brightnessChanged, item, &DccScreenItem::brightnessChanged);
+    QObject::connect(monitor, &Monitor::displayNameChanged, item, &DccScreenItem::displayNameChanged);
     return item;
 }
 
@@ -60,6 +61,11 @@ void DccScreenItem::setBrightness(const double brightness)
 QString DccScreenItem::name() const
 {
     return d_ptrDccScreenItem->m_monitor->name();
+}
+
+QString DccScreenItem::displayName() const
+{
+    return d_ptrDccScreenItem->m_monitor->displayName();
 }
 
 DccScreenItem::DccScreenItem(QObject *parent)
@@ -106,6 +112,7 @@ void DccScreenPrivate::setMonitors(QList<Monitor *> monitors)
         name << monitor->name();
         q_ptr->connect(monitor, &Monitor::currentModeChanged, q_ptr, updateMaxScaleFun);
         q_ptr->connect(monitor, &Monitor::enableChanged, q_ptr, updateMaxScaleFun);
+        q_ptr->connect(monitor, &Monitor::displayNameChanged, q_ptr, &DccScreen::displayNameChanged);
         // A merged (clone) screen is represented by its primary monitor, but the
         // primary can change, so listen to every member instead of only the
         // current representative.
@@ -340,6 +347,15 @@ DccScreen::~DccScreen() { }
 QString DccScreen::name() const
 {
     return d_ptrDccScreen->m_name;
+}
+
+QString DccScreen::displayName() const
+{
+    QStringList names;
+    for (const Monitor *monitor : d_ptrDccScreen->m_monitors) {
+        names << monitor->displayName();
+    }
+    return names.join(" = ");
 }
 
 bool DccScreen::enable() const

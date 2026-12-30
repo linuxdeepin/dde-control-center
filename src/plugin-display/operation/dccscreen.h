@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2024 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2024-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 #ifndef DCCSCREEN_H
@@ -18,15 +18,18 @@ class DccScreenItem : public QObject
     Q_OBJECT
     Q_PROPERTY(double brightness READ brightness WRITE setBrightness NOTIFY brightnessChanged FINAL)
     Q_PROPERTY(QString name READ name NOTIFY nameChanged FINAL)
+    Q_PROPERTY(QString displayName READ displayName NOTIFY displayNameChanged FINAL)
 public:
     Q_INVOKABLE bool canBrightness() const;
     double brightness() const;
     void setBrightness(const double brightness);
     QString name() const;
+    QString displayName() const;
 
 Q_SIGNALS:
     void brightnessChanged();
     void nameChanged();
+    void displayNameChanged();
 
 protected:
     explicit DccScreenItem(QObject *parent = nullptr);
@@ -42,6 +45,7 @@ class DccScreen : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString name READ name NOTIFY nameChanged FINAL)
+    Q_PROPERTY(QString displayName READ displayName NOTIFY displayNameChanged FINAL)
     Q_PROPERTY(bool enable READ enable NOTIFY enableChanged FINAL)
     Q_PROPERTY(int x READ x NOTIFY xChanged FINAL)
     Q_PROPERTY(int y READ y NOTIFY yChanged FINAL)
@@ -65,6 +69,7 @@ class DccScreen : public QObject
 
 public:
     QString name() const;
+    QString displayName() const;
     bool enable() const;
     int x() const;
     int y() const;
@@ -93,6 +98,7 @@ public:
 
 Q_SIGNALS:
     void nameChanged();
+    void displayNameChanged();
     void enableChanged();
     void xChanged();
     void yChanged();
