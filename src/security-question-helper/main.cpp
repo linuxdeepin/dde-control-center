@@ -288,7 +288,7 @@ int main(int argc, char *argv[])
                 verificationDlg.showError(SecurityQuestionVerificationDialog::tr("Too many failed attempts. Please try again later."));
             } else {
                 verificationDlg.updateRemainingAttempts(remaining);
-                verificationDlg.showError(SecurityQuestionVerificationDialog::tr("One or more answers are incorrect. You can try %1 more times.").arg(remaining));
+                verificationDlg.showError(SecurityQuestionVerificationDialog::tr("One or more answers are incorrect. You can try %n more times.", nullptr, remaining));
             }
         }
     });
