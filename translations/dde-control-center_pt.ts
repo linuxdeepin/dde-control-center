@@ -198,9 +198,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
 
 Tenha em atenção que a UnionTech Software Technology Co., Ltd. não irá recolher nem aceder às suas informações biométricas, as quais serão armazenadas no seu dispositivo local. Ative a autenticação biométrica apenas no seu dispositivo pessoal e utilize as suas próprias informações biométricas para as operações relacionadas; desative ou elimine imediatamente as informações biométricas de outras pessoas nesse dispositivo, caso contrário, assumirá o risco daí decorrente.
 
-A UnionTech Software Technology Co., Ltd. está empenhada em investigar e melhorar a segurança, a precisão e a estabilidade da autenticação biométrica. No entanto, devido a fatores ambientais, de equipamento, técnicos e outros, bem como ao controlo de riscos, não há garantia de que consiga passar na autenticação biométrica temporariamente. Por conseguinte, não considere a autenticação biométrica como a única forma de iniciar sessão no UOS. Se tiver quaisquer dúvidas ou sugestões ao utilizar a autenticação biométrica, pode enviar o seu feedback através da secção «Serviço e Suporte» no UOS.
-
-Traduzido com a versão gratuita do tradutor - DeepL.com</translation>
+A UnionTech Software Technology Co., Ltd. está empenhada em investigar e melhorar a segurança, a precisão e a estabilidade da autenticação biométrica. No entanto, devido a fatores ambientais, de equipamento, técnicos e outros, bem como ao controlo de riscos, não há garantia de que consiga passar na autenticação biométrica temporariamente. Por conseguinte, não considere a autenticação biométrica como a única forma de iniciar sessão no UOS. Se tiver quaisquer dúvidas ou sugestões ao utilizar a autenticação biométrica, pode enviar o seu feedback através da secção «Serviço e Suporte» no UOS.</translation>
     </message>
 </context>
 <context>
@@ -316,7 +314,7 @@ A UnionTech Software Technology Co., Ltd. está empenhada em investigar e melhor
     <name>AuthenticationMain</name>
     <message>
         <source>Automatically unlock and enter the desktop after successful face recognition</source>
-        <translation type="unfinished"/>
+        <translation>Desbloquear automaticamente e entrar no ambiente de trabalho após o reconhecimento facial bem-sucedido</translation>
     </message>
     <message>
         <source>Biometric Authentication</source>
@@ -607,7 +605,7 @@ A UnionTech Software Technology Co., Ltd. está empenhada em investigar e melhor
     </message>
     <message>
         <source>After opening, entering the menu editing requires a password.</source>
-        <translation>Depois de abrir, entrar na edição de menu requer uma palavra-passe</translation>
+        <translation>Depois de abrir, entrar na edição de menu requer uma palavra-passe.</translation>
     </message>
     <message>
         <source>Change Password</source>
@@ -1106,7 +1104,7 @@ A UnionTech Software Technology Co., Ltd. está empenhada em investigar e melhor
 
     <message>
         <source>Set Up Security Questions for Password Reset</source>
-        <translation type="unfinished"/>
+        <translation>Configurar perguntas de segurança para reposição da palavra-passe</translation>
     </message>
 </context>
 <context>
@@ -1430,7 +1428,7 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     </message>
     <message>
         <source>Securely store system settings and personal data in the cloud, and keep them in sync across devices</source>
-        <translation>Guarde os seus dados pessoais e definições de sistema de forma segura na Nuvem, e mantenha-os sincronizados entre dispositivos.</translation>
+        <translation>Guarde os seus dados pessoais e definições de sistema de forma segura na Nuvem, e mantenha-os sincronizados entre dispositivos</translation>
     </message>
     <message>
         <source>System Settings</source>
@@ -1710,11 +1708,11 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     </message>
     <message>
         <source>2.please go to %1 to Download offline certificate.</source>
-        <translation>2.por favor vá a %1 para Descarregar certificado offline</translation>
+        <translation>2.por favor vá a %1 para Descarregar certificado offline.</translation>
     </message>
     <message>
         <source>The feature is not available at present, please activate your system first.</source>
-        <translation>De momento a funcionalidade não está disponível, por favor ative primeiro o seu sistema</translation>
+        <translation>De momento a funcionalidade não está disponível, por favor ative primeiro o seu sistema.</translation>
     </message>
     <message>
         <source>Solid System Read-Only Protection</source>
@@ -2073,7 +2071,7 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     </message>
     <message>
         <source>Fashion Mode</source>
-        <translation type="unfinished"/>
+        <translation>Modo Elegante</translation>
     </message>
 </context>
 <context>
@@ -2205,11 +2203,11 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     </message>
     <message>
         <source>Device idle power saving</source>
-        <translation type="unfinished"/>
+        <translation>Poupança de energia em inatividade do dispositivo</translation>
     </message>
     <message>
         <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
-        <translation type="unfinished"/>
+        <translation>Reduzir o consumo de energia de alguns dispositivos de armazenamento USB, PCIe e SATA inativos ao funcionar com bateria para prolongar a autonomia. Pode afetar a capacidade de resposta ou a estabilidade do dispositivo.</translation>
     </message>
 </context>
 <context>
@@ -2389,15 +2387,15 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
 
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>Definições de reposição de palavra-passe</translation>
     </message>
     <message>
         <source>For logging in when you forget your password</source>
-        <translation type="unfinished"/>
+        <translation>Para iniciar sessão quando se esquece da palavra-passe</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"/>
+        <translation>Definições</translation>
     </message>
 </context>
 <context>
@@ -2439,7 +2437,7 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     </message>
     <message>
         <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"/>
+        <translation>Redução inteligente de ruído</translation>
     </message>
 
 </context>
@@ -3130,7 +3128,7 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     </message>
     <message>
         <source>This system wallpaper is locked. Please contact your admin.</source>
-        <translation>A imagem de fundo do sistema está trancada. Por favor contacte o seu administrador</translation>
+        <translation>A imagem de fundo do sistema está trancada. Por favor contacte o seu administrador.</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
@@ -3139,31 +3137,31 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     </message>
     <message>
         <source>What is the name of the city where you were born?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é o nome da cidade onde nasceu?</translation>
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é o nome da sua escola ou universidade?</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
-        <translation type="unfinished"/>
+        <translation>Quem é a pessoa de quem mais gosta?</translation>
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é o seu animal favorito?</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é a sua música favorita?</translation>
     </message>
     <message>
         <source>What is your nickname?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é a sua alcunha?</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>Repor palavra-passe</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -3175,27 +3173,27 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     </message>
     <message>
         <source>Answer %1 (Required)</source>
-        <translation type="unfinished"/>
+        <translation>Resposta %1 (Obrigatória)</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>O conteúdo não pode estar vazio</translation>
     </message>
     <message>
         <source>Remaining attempts: %1</source>
-        <translation type="unfinished"/>
+        <translation>Tentativas restantes: %1</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>Demasiadas tentativas falhadas. Por favor, tente novamente mais tarde.</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"/>
+        <translation>Demasiadas tentativas falhadas. Por favor, tente novamente dentro de %1 minutos.</translation>
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"/>
+        <translation>Uma ou mais respostas estão incorretas. Pode tentar mais %1 vezes.</translation>
     </message>
     <message>
         <source>It cannot be empty</source>
@@ -3645,11 +3643,11 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"/>
+        <translation>Falha ao ativar a redução inteligente de ruído. Tente novamente mais tarde.</translation>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"/>
+        <translation>Falha ao desativar a redução inteligente de ruído. Tente novamente mais tarde.</translation>
     </message>
 </context>
 <context>
@@ -4261,11 +4259,11 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     </message>
     <message>
         <source>Show application menu in the title bar</source>
-        <translation type="unfinished"/>
+        <translation>Mostrar menu da aplicação na barra de título</translation>
     </message>
     <message>
         <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
-        <translation type="unfinished"/>
+        <translation>Apenas adequado para barras de título de janelas de aplicações desenhadas pelo gestor de janelas. Reinicie a aplicação para que as alterações tenham efeito.</translation>
     </message>
     <message>
         <source>Extremely small</source>
@@ -4574,168 +4572,168 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     <name>SecurityQuestionVerificationDialog</name>
     <message>
         <source>Remaining attempts: %1</source>
-        <translation type="unfinished"/>
+        <translation>Tentativas restantes: %1</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"/>
+        <translation>Demasiadas tentativas falhadas. Por favor, tente novamente dentro de %1 minutos.</translation>
     </message>
     <message>
         <source>Content cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>O conteúdo não pode estar vazio</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>Repor palavra-passe</translation>
     </message>
     <message>
         <source>Please answer the following security questions to reset your password</source>
-        <translation type="unfinished"/>
+        <translation>Por favor, responda às seguintes perguntas de segurança para repor a sua palavra-passe</translation>
     </message>
     <message>
         <source>question%1</source>
-        <translation type="unfinished"/>
+        <translation>pergunta%1</translation>
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>resposta%1</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>Obrigatório</translation>
     </message>
     <message>
         <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"/>
+        <translation>Demasiadas tentativas falhadas. Por favor, tente novamente mais tarde.</translation>
     </message>
     <message>
         <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"/>
+        <translation>Uma ou mais respostas estão incorretas. Pode tentar mais %1 vezes.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Confirm</source>
-        <translation type="unfinished"/>
+        <translation>Confirmar</translation>
     </message>
 </context>
 <context>
     <name>PasswordResetDialog</name>
     <message>
         <source>Password cannot be empty</source>
-        <translation type="unfinished"/>
+        <translation>A palavra-passe não pode estar vazia</translation>
     </message>
     <message>
         <source>Passwords do not match</source>
-        <translation type="unfinished"/>
+        <translation>As palavras-passe não coincidem</translation>
     </message>
     <message>
         <source>The hint is visible to all users. Do not include the password here.</source>
-        <translation type="unfinished"/>
+        <translation>A dica é visível para todos os utilizadores. Não inclua aqui a palavra-passe.</translation>
     </message>
     <message>
         <source>Reset Password</source>
-        <translation type="unfinished"/>
+        <translation>Repor palavra-passe</translation>
     </message>
     <message>
         <source>Resetting the password will clear the data stored in the keyring.</source>
-        <translation type="unfinished"/>
+        <translation>Repor a palavra-passe limpará os dados armazenados no chaveiro.</translation>
     </message>
     <message>
         <source>New password</source>
-        <translation type="unfinished"/>
+        <translation>Nova palavra-passe</translation>
     </message>
     <message>
         <source>Repeat Password</source>
-        <translation type="unfinished"/>
+        <translation>Repetir palavra-passe</translation>
     </message>
     <message>
         <source>Password hint</source>
-        <translation type="unfinished"/>
+        <translation>Dica da palavra-passe</translation>
     </message>
     <message>
         <source>Failed to reset password, please try again.</source>
-        <translation type="unfinished"/>
+        <translation>Falha ao repor a palavra-passe, por favor tente novamente.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Cancelar</translation>
     </message>
 </context>
 <context>
     <name>SecurityQuestionsLayout</name>
     <message>
         <source>What is the name of the city where you were born?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é o nome da cidade onde nasceu?</translation>
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é o nome da sua escola ou universidade?</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
-        <translation type="unfinished"/>
+        <translation>Quem é a pessoa de quem mais gosta?</translation>
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é o seu animal favorito?</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é a sua música favorita?</translation>
     </message>
     <message>
         <source>What is your nickname?</source>
-        <translation type="unfinished"/>
+        <translation>Qual é a sua alcunha?</translation>
     </message>
     <message>
         <source>Please select question%1</source>
-        <translation type="unfinished"/>
+        <translation>Por favor, selecione a pergunta%1</translation>
     </message>
     <message>
         <source>Please select a security question first</source>
-        <translation type="unfinished"/>
+        <translation>Por favor, selecione primeiro uma pergunta de segurança</translation>
     </message>
     <message>
         <source>This field is required</source>
-        <translation type="unfinished"/>
+        <translation>Este campo é obrigatório</translation>
     </message>
     <message>
         <source>question%1</source>
-        <translation type="unfinished"/>
+        <translation>pergunta%1</translation>
     </message>
     <message>
         <source>answer%1</source>
-        <translation type="unfinished"/>
+        <translation>resposta%1</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"/>
+        <translation>Obrigatório</translation>
     </message>
     <message>
         <source>Answer cannot exceed 30 characters</source>
-        <translation type="unfinished"/>
+        <translation>A resposta não pode exceder 30 caracteres</translation>
     </message>
 </context>
 <context>
     <name>SecurityQuestionsDialog</name>
     <message>
         <source>Password Reset Settings</source>
-        <translation type="unfinished"/>
+        <translation>Definições de reposição de palavra-passe</translation>
     </message>
     <message>
         <source>If you forget your password, you can reset it via the following security questions</source>
-        <translation type="unfinished"/>
+        <translation>Se se esquecer da palavra-passe, pode repô-la através das seguintes perguntas de segurança</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"/>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"/>
+        <translation>Guardar</translation>
     </message>
 </context>
 <context>
