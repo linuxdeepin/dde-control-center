@@ -1,3 +1,13 @@
+dde-control-center (6.3.3) unstable; urgency=medium
+
+  * [dde-control-center] Updates for project Deepin Desktop Environment
+    (#3793)
+  * fix(wallpaper): recognize AVI video previews
+  * fix(display): stabilize Treeland mode switching and layout
+  * fix(deepinid): refresh sync warning tooltips
+
+ -- Fangxun Zhao <zhaofangxun@uniontech.com>  Wed, 30 Dec 2026 15:35:27 +0800
+
 dde-control-center (6.3.2) unstable; urgency=medium
 
   * fix(display): support confirm/revert display settings in Treeland
