@@ -8,6 +8,11 @@
 #include <QDBusConnection>
 #include <QDBusInterface>
 #include <QDBusMetaType>
+#include <QDBusPendingCallWatcher>
+#include <QDBusServiceWatcher>
+
+static const QString ShellDock = QStringLiteral("org.deepin.ds.Dock");
+static const QString ShellPath = QStringLiteral("/org/deepin/ds/Dock");
 
 const static QString DaemonDockService = "org.deepin.dde.daemon.Dock1";
 const static QString DaemonDockPath = "/org/deepin/dde/daemon/Dock1";
@@ -65,7 +70,58 @@ DockDBusProxy::DockDBusProxy(QObject *parent)
     QDBusConnection::sessionBus().connect(DockService, DockPath, DockInterface, "pluginVisibleChanged", this, SIGNAL(pluginVisibleChanged(const QString &, bool)));
     QDBusConnection::sessionBus().connect(DockService, DockPath, DockInterface, "pluginsChanged", this, SIGNAL(pluginsChanged()));
 
+    const auto bus = QDBusConnection::sessionBus();
+    auto watcher = new QDBusServiceWatcher(ShellDock, bus, QDBusServiceWatcher::WatchForOwnerChange, this);
+    connect(watcher, &QDBusServiceWatcher::serviceOwnerChanged, this, [this] {
+        if (m_displayPolicyReady) {
+            m_displayPolicyReady = false;
+            Q_EMIT displayPolicyChanged();
+        }
+        refreshDisplayPolicy();
+    });
+    QDBusConnection::sessionBus().connect(ShellDock, ShellPath, PropertiesInterface, "PropertiesChanged",
+                                          this, SLOT(refreshDisplayPolicy()));
+    refreshDisplayPolicy();
     registDockItemType();
+}
+
+void DockDBusProxy::refreshDisplayPolicy()
+{
+    auto request = QDBusMessage::createMethodCall(ShellDock, ShellPath, PropertiesInterface, "GetAll");
+    request << DockInterface;
+    const auto id = ++m_requestId;
+    auto pending = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(request), this);
+    connect(pending, &QDBusPendingCallWatcher::finished, this, [this, id](QDBusPendingCallWatcher *call) {
+        call->deleteLater();
+        if (id != m_requestId)
+            return;
+        QDBusPendingReply<QVariantMap> reply = *call;
+        const bool ready = !reply.isError();
+        const auto values = ready ? reply.value() : m_displayPolicy;
+        if (ready != m_displayPolicyReady || values != m_displayPolicy) {
+            m_displayPolicy = values;
+            m_displayPolicyReady = ready;
+            Q_EMIT displayPolicyChanged();
+        }
+    });
+}
+
+void DockDBusProxy::setDisplayPolicy(const QString &name, int value)
+{
+    const bool toggle = name == "showRightPluginsOnAll";
+    if (!m_displayPolicyReady
+        || (!toggle && name != "dockDisplayScope" && name != "appDisplayScope")
+        || value < 0 || value > (toggle ? 1 : 2)
+        || !m_displayPolicy.value(name + "Enabled").toBool()
+        || !m_displayPolicy.value(name + "Visible").toBool())
+        return;
+    auto request = QDBusMessage::createMethodCall(ShellDock, ShellPath, PropertiesInterface, "Set");
+    request << DockInterface << name << QVariant::fromValue(QDBusVariant(toggle ? QVariant(bool(value)) : QVariant(value)));
+    auto pending = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(request), this);
+    connect(pending, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *call) {
+        call->deleteLater();
+        refreshDisplayPolicy();
+    });
 }
 
 int DockDBusProxy::displayMode()
@@ -125,7 +181,8 @@ bool DockDBusProxy::showInPrimary()
 
 void DockDBusProxy::setShowInPrimary(bool value)
 {
-    m_dockInter->setProperty("showInPrimary", QVariant::fromValue(value));
+    if (m_displayPolicyReady && !m_displayPolicy.contains("dockDisplayScope") && m_displayPolicy.contains("showInPrimary"))
+        m_dockInter->setProperty("showInPrimary", QVariant::fromValue(value));
 }
 
 bool DockDBusProxy::locked()
