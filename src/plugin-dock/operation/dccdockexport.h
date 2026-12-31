@@ -38,6 +38,7 @@ public:
     int displayMode() const;
     int monitorCount() const;
     bool combineApp() const;
+    Q_INVOKABLE QString cardIcon(const QString &name) const;
 
 private:
     void initData();
