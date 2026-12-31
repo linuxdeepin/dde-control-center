@@ -3612,7 +3612,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Send icon in Launcher to Desktop</source>
-        <translation>Wysłanie ikony Launchera na pulpit</translation>
+        <translation>Wysłanie ikony z Launchera na pulpit</translation>
     </message>
     <message>
         <source>Empty Trash</source>
@@ -4538,7 +4538,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>At least include %1 types among lowercase letters, uppercase letters, numbers, and symbols, and the password cannot be the same as the username.</source>
-        <translation>Hasło musi zawierać łącznie co najmniej %1 małych liter, wielkich liter, cyfr i symboli, jak i różnić się od nazwy użytkownika.</translation>
+        <translation>Hasło musi zawierać co najmniej %1 typy znaków: małe litery, wielkie litery, cyfry i symbole, jak i różnić się od nazwy użytkownika.</translation>
     </message>
 </context>
 <context>
