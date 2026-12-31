@@ -1905,7 +1905,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Sunset to Sunrise</source>
-        <translation>Od wschodu do zachodu</translation>
+        <translation>Od zachodu do wschodu</translation>
     </message>
     <message>
         <source>Custom Time</source>
@@ -2758,7 +2758,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     <name>PersonalizationInterface</name>
     <message>
         <source>Picker service is not available</source>
-        <translation>Usługa suplikanta nie jest dostępna</translation>
+        <translation>Usługa selektora kolorów jest niedostępna</translation>
     </message>
     <message>
         <source>Invalid color format: %1</source>
