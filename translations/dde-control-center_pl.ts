@@ -2970,7 +2970,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Prioritize battery life, which the system will sacrifice some performance to reduce power consumption</source>
-        <translation>Wysoki priorytet oszczędzania baterii, zmniejszy poboru energii kosztem wydajności</translation>
+        <translation>Wysoki priorytet oszczędzania baterii, zmniejszy pobór energii kosztem wydajności</translation>
     </message>
 </context>
 <context>
