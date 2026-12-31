@@ -453,5 +453,5 @@ void SecurityQuestionVerificationDialog::updateLockCountdown()
 
     int remainingMinutes = static_cast<int>((remainingSecs + 59) / 60);
     updateStatusMessage(
-        tr("Too many failed attempts. Please try again in %1 minutes.").arg(remainingMinutes), true);
+        tr("Too many failed attempts. Please try again in %n minutes.", nullptr, remainingMinutes), true);
 }

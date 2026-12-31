@@ -161,7 +161,7 @@ QVariantMap DeepinWorker::checkPassword(const QString &passwd)
             QJsonObject dataObj = jsonObj["data"].toObject();
             int count = dataObj["surplus_count"].toInt();
             if (count > 0) {
-                result["errMsg"] = tr("Wrong password, %1 chances left").arg(count);
+                result["errMsg"] = tr("Wrong password, %n chances left", nullptr, count);
             } else {
                 result["errMsg"] = tr("The login error has reached the limit today. You can reset the password and try again.");
             }
