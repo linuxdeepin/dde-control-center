@@ -1494,7 +1494,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>The login error has reached the limit today. You can reset the password and try again.</source>
-        <translation>Osiągnięto maksymalny limit dzienny zalogowań. Spróbuj zresetować hasło i spróbuj ponownie później.</translation>
+        <translation>Osiągnięto limit dzienny błędnych zalogowań. Zresetuj hasło i spróbuj ponownie później.</translation>
     </message>
     <message>
         <source>Operation Successful</source>
