@@ -13,7 +13,14 @@
                 "root/personalization/dock/dockSettingsGroup/combineApp",
                 "root/personalization/dock/multiscreenGroup/multiscreenItem",
                 "root/personalization/dock/pluginArea",
-                "root/personalization/dock/pluginArea/pluginAreaView"
+                "root/personalization/dock/pluginArea/pluginAreaView",
+                "root/personalization/dock/cardArea",
+                "root/personalization/dock/cardArea/cardAreaGroup/showCardArea",
+                "root/personalization/dock/cardArea/cardAreaView",
+                "root/personalization/dock/cardArea/cardAreaView/uos-ai",
+                "root/personalization/dock/cardArea/cardAreaView/media",
+                "root/personalization/dock/cardArea/cardAreaView/deepin-mail",
+                "root/personalization/dock/cardArea/cardAreaView/system-monitor"
             ],
             "flags": [],
             "name": "Module paths",

@@ -1,4 +1,4 @@
-//SPDX-FileCopyrightText: 2024 UnionTech Software Technology Co., Ltd.
+//SPDX-FileCopyrightText: 2024 - 2026 UnionTech Software Technology Co., Ltd.
 //
 //SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -49,6 +49,15 @@ public:
     bool showInPrimary();
     Q_INVOKABLE void setShowInPrimary(bool value);
 
+    Q_PROPERTY(bool cardAreaVisible READ cardAreaVisible WRITE setCardAreaVisible NOTIFY cardAreaVisibleChanged)
+    bool cardAreaVisible() const;
+    void setCardAreaVisible(bool visible);
+    Q_PROPERTY(bool cardSettingsAvailable READ cardSettingsAvailable NOTIFY cardSettingsAvailableChanged)
+    Q_PROPERTY(QStringList hiddenCardIds READ hiddenCardIds NOTIFY hiddenCardIdsChanged)
+    bool cardSettingsAvailable() const;
+    QStringList hiddenCardIds() const;
+    Q_INVOKABLE void setCardVisible(const QString &id, bool visible);
+
     Q_PROPERTY(bool locked READ locked WRITE setLocked NOTIFY LockedChanged)
     bool locked();
     Q_INVOKABLE void setLocked(bool value);
@@ -80,6 +89,9 @@ Q_SIGNALS:
     void pluginVisibleChanged(const QString &pluginName, bool visible) const;
     void showRecentChanged(bool) const;
     void pluginsChanged() const;
+    void cardAreaVisibleChanged() const;
+    void cardSettingsAvailableChanged() const;
+    void hiddenCardIdsChanged() const;
 
 private:
     QDBusInterface *m_daemonDockInter;

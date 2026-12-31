@@ -330,11 +330,20 @@ DccObject {
     DccObject {
         name: "pluginArea"
         weight:900
-        icon: "plugin"
         parentName: "personalization/dock"
         displayName: qsTr("Plugin Area")
         description: qsTr("Select which icons appear in the Dock")
 
         PluginArea {}
+    }
+
+    DccObject {
+        name: "cardArea"
+        weight: 1000
+        parentName: "personalization/dock"
+        displayName: qsTr("Card Area")
+        description: qsTr("Choose which cards appear on the left of the taskbar in Fashion Mode")
+
+        CardArea {}
     }
 }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1">
+<TS version="2.1" language="en">
 <context>
     <name>AccountSettings</name>
     <message>
@@ -174,7 +174,7 @@
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Retry Enroll</source>
@@ -200,7 +200,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <name>AddFingerDialog</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Done</source>
@@ -263,7 +263,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Retry Enroll</source>
@@ -407,11 +407,11 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Save</translation>
     </message>
 </context>
 <context>
@@ -531,6 +531,28 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
 </context>
 <context>
+    <name>BluetoothAdapterItem</name>
+    <message>
+        <source>My Devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BluetoothApplet</name>
+    <message>
+        <source>Bluetooth settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disable [Airplane Mode](#) first if you want to connect to a Bluetooth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Turned off</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>BluetoothCtl</name>
     <message>
         <source>Edit</source>
@@ -561,6 +583,56 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Not connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BluetoothItem</name>
+    <message>
+        <source>Bluetooth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Turn off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bluetooth settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connected %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connecting...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Turned off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BluetoothPlugin</name>
+    <message>
+        <source>Bluetooth</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -620,7 +692,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Required</translation>
     </message>
     <message>
         <source>Password cannot be empty</source>
@@ -636,7 +708,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Sure</source>
@@ -652,9 +724,81 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
 </context>
 <context>
+    <name>BrightnessApplet</name>
+    <message>
+        <source>Brightness</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Display settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BrightnessItem</name>
+    <message>
+        <source>Display settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BrightnessPlugin</name>
+    <message>
+        <source>Brightness</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Camera</name>
     <message>
         <source>Allow below apps to access your camera:</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CardArea</name>
+    <message>
+        <source>Show Card Area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>When turned off, no cards appear on the left of the taskbar in Fashion Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cards to Show</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>UOS AI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the status and progress of AI tasks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Music</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show track information and playback controls while music is playing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mail</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show unread email counts and account summaries</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>System Resources</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show CPU and memory usage and network speeds</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -798,7 +942,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Camera occupied!</source>
@@ -848,7 +992,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Delete</source>
@@ -863,7 +1007,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
 </context>
 <context>
@@ -1054,7 +1198,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Required</translation>
     </message>
     <message>
         <source>FullName</source>
@@ -1066,7 +1210,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Create account</source>
@@ -1088,7 +1232,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
         <source>Full name cannot contain colons</source>
         <translation type="unfinished"></translation>
     </message>
-
     <message>
         <source>Set Up Security Questions for Password Reset</source>
         <translation>Set Up Security Questions for Password Reset</translation>
@@ -1178,7 +1321,7 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Confirm</source>
@@ -1302,10 +1445,17 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <name>DccColorDialog</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Save</source>
+        <translation type="unfinished">Save</translation>
+    </message>
+</context>
+<context>
+    <name>DccSettings</name>
+    <message>
+        <source>DDE Control Center Settings Service</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1438,7 +1588,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Clear</source>
@@ -1714,6 +1864,13 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
+    <name>DeviceControlWidget</name>
+    <message>
+        <source>Other Devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>DisclaimerControl</name>
     <message>
         <source>Disclaimer</source>
@@ -1721,7 +1878,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Agree</source>
@@ -2059,11 +2216,113 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Fashion Mode</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Card Area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which cards appear on the left of the taskbar in Fashion Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DomainPasswordErrorDialog</name>
     <message>
         <source>Confirm</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>EyeComfortModeItem</name>
+    <message>
+        <source>Eye Comfort</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Display settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Eye comfort</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disable eye comfort</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enable eye comfort</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Display Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Eye comfort enabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Eye comfort disabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Theme: Light</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Theme: Dark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Theme: Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Visual effect</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>EyeComfortmodeApplet</name>
+    <message>
+        <source>Light</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2333,7 +2592,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Add</source>
@@ -2370,7 +2629,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Reset password</source>
         <translation type="unfinished"></translation>
     </message>
-
     <message>
         <source>Password Reset Settings</source>
         <translation>Password Reset Settings</translation>
@@ -2398,10 +2656,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Automatic Noise Suppression</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Input Volume</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2425,7 +2679,17 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Intelligent Noise Reduction</source>
         <translation type="unfinished"></translation>
     </message>
-
+</context>
+<context>
+    <name>MonitorItemWidget</name>
+    <message>
+        <source>Connecting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Cancel</translation>
+    </message>
 </context>
 <context>
     <name>Mouse</name>
@@ -2659,7 +2923,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Required</translation>
     </message>
     <message>
         <source>Weak</source>
@@ -2730,7 +2994,50 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
+        <translation type="unfinished">Cancel</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordResetDialog</name>
+    <message>
+        <source>Password cannot be empty</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Cancel</translation>
     </message>
 </context>
 <context>
@@ -2829,6 +3136,13 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Select which icons appear in the Dock</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginItemWidget</name>
+    <message>
+        <source>Disconnect</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3123,67 +3437,27 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>What is the name of the city where you were born?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">What is the name of the city where you were born?</translation>
     </message>
     <message>
         <source>What is the name of your alma mater?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">What is the name of your alma mater?</translation>
     </message>
     <message>
         <source>Who is the person you love the most?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Who is the person you love the most?</translation>
     </message>
     <message>
         <source>What is your favorite animal?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">What is your favorite animal?</translation>
     </message>
     <message>
         <source>What is your favorite music?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">What is your favorite music?</translation>
     </message>
     <message>
         <source>What is your nickname?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reset Password</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Confirm</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Answer %1 (Required)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Content cannot be empty</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Remaining attempts: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Too many failed attempts. Please try again in %1 minutes.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>It cannot be empty</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">What is your nickname?</translation>
     </message>
 </context>
 <context>
@@ -3230,11 +3504,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Save</translation>
     </message>
     <message>
         <source>Regional format</source>
@@ -3264,7 +3538,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Confirm</source>
@@ -3283,11 +3557,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Save</translation>
     </message>
 </context>
 <context>
@@ -3365,6 +3639,131 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
+    <name>SecurityQuestionVerificationDialog</name>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation type="unfinished">question%1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation type="unfinished">answer%1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation type="unfinished">Required</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Cancel</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>Password Reset Settings</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>If you forget your password, you can reset it via the following security questions</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Save</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>What is the name of the city where you were born?</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>What is the name of your alma mater?</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>Who is the person you love the most?</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>What is your favorite animal?</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>What is your favorite music?</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>What is your nickname?</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>Please select question%1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>Please select a security question first</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>This field is required</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>question%1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>answer%1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Required</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>Answer cannot exceed 30 characters</translation>
+    </message>
+</context>
+<context>
     <name>ShortcutSettingDialog</name>
     <message>
         <source>Add custom shortcut</source>
@@ -3376,7 +3775,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Required</translation>
     </message>
     <message>
         <source>Command:</source>
@@ -3392,7 +3791,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Add</source>
@@ -3416,7 +3815,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Save</translation>
     </message>
     <message>
         <source>click Save to make this shortcut key effective</source>
@@ -3471,7 +3870,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>or</source>
@@ -3522,6 +3921,21 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
+    <name>SoundApplet</name>
+    <message>
+        <source>Volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Output</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sound settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>SoundDevicemanagesPage</name>
     <message>
         <source>Output Devices</source>
@@ -3547,7 +3961,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundMain</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Settings</translation>
     </message>
     <message>
         <source>Sound Effects</source>
@@ -3622,6 +4036,36 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Error</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SoundPlugin</name>
+    <message>
+        <source>Sound</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SoundView</name>
+    <message>
+        <source>Unmute</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sound settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No output devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3792,7 +4236,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Settings</translation>
     </message>
     <message>
         <source>Server address</source>
@@ -3800,7 +4244,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Required</translation>
     </message>
     <message>
         <source>The ntp server address cannot be empty</source>
@@ -3854,7 +4298,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Save</translation>
     </message>
 </context>
 <context>
@@ -3877,11 +4321,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Save</translation>
     </message>
 </context>
 <context>
@@ -3972,7 +4416,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Confirm</source>
@@ -4010,7 +4454,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cancel</translation>
     </message>
     <message>
         <source>Confirm</source>
@@ -4334,26 +4778,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>dccV25::AccountsWorker</name>
     <message>
-        <source>Your host was removed from the domain server successfully</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Your host joins the domain server successfully</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Your host failed to leave the domain server</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Your host failed to join the domain server</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>AD domain settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Password not match</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4555,217 +4979,83 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SecurityQuestionVerificationDialog</name>
+    <name>dde::wirelesscasting::StatePanel</name>
     <message>
-        <source>Remaining attempts: %1</source>
+        <source>No available casting wireless monitors found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <source>Disconnect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Content cannot be empty</source>
+        <source>Successfully cast the screen to %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Reset Password</source>
+        <source>The wireless card doesn&apos;t support this feature, and cannot cast the screen to a wireless monitor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Please answer the following security questions to reset your password</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>question%1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>answer%1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Required</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Too many failed attempts. Please try again later.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>One or more answers are incorrect. You can try %1 more times.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Confirm</source>
+        <source>You need to enable wireless network to cast the screen to a wireless monitor</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
-    <name>PasswordResetDialog</name>
+    <name>dde::wirelesscasting::WirelessCastingApplet</name>
     <message>
-        <source>Password cannot be empty</source>
+        <source>Wireless Casting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Passwords do not match</source>
+        <source>Multiple Display options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The hint is visible to all users. Do not include the password here.</source>
+        <source>Display settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Reset Password</source>
+        <source>Duplicate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <source>Extend</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>New password</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Repeat Password</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Password hint</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Failed to reset password, please try again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cancel</source>
+        <source>Only on %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
-    <name>SecurityQuestionsLayout</name>
+    <name>dde::wirelesscasting::WirelessCastingItem</name>
     <message>
-        <source>What is the name of the city where you were born?</source>
-        <translation>What is the name of the city where you were born?</translation>
+        <source>Multiple services started</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>What is the name of your alma mater?</source>
-        <translation>What is the name of your alma mater?</translation>
+        <source>Connecting</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Who is the person you love the most?</source>
-        <translation>Who is the person you love the most?</translation>
+        <source>Not connected</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>What is your favorite animal?</source>
-        <translation>What is your favorite animal?</translation>
+        <source>Multiple Displays</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>What is your favorite music?</source>
-        <translation>What is your favorite music?</translation>
-    </message>
-    <message>
-        <source>What is your nickname?</source>
-        <translation>What is your nickname?</translation>
-    </message>
-    <message>
-        <source>Please select question%1</source>
-        <translation>Please select question%1</translation>
-    </message>
-    <message>
-        <source>Please select a security question first</source>
-        <translation>Please select a security question first</translation>
-    </message>
-    <message>
-        <source>This field is required</source>
-        <translation>This field is required</translation>
-    </message>
-    <message>
-        <source>question%1</source>
-        <translation>question%1</translation>
-    </message>
-    <message>
-        <source>answer%1</source>
-        <translation>answer%1</translation>
-    </message>
-    <message>
-        <source>Required</source>
-        <translation>Required</translation>
-    </message>
-    <message>
-        <source>Answer cannot exceed 30 characters</source>
-        <translation>Answer cannot exceed 30 characters</translation>
+        <source>Display settings</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
-    <name>SecurityQuestionsDialog</name>
+    <name>dde::wirelesscasting::WirelessCastingPlugin</name>
     <message>
-        <source>Password Reset Settings</source>
-        <translation>Password Reset Settings</translation>
-    </message>
-    <message>
-        <source>If you forget your password, you can reset it via the following security questions</source>
-        <translation>If you forget your password, you can reset it via the following security questions</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Cancel</translation>
-    </message>
-    <message>
-        <source>Save</source>
-        <translation>Save</translation>
-    </message>
-</context>
-<context>
-    <name>PasswordWidget</name>
-    <message>
-        <source>New Password</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Repeat Password</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Password Hint</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Required</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Optional</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Passwords do not match</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>The hint is visible to all users. Do not include the password here.</source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>dcc::widgets::SecurityLevelItem</name>
-    <message>
-        <source>Weak</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Medium</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Strong</source>
-        <translation></translation>
+        <source>Multiple Displays</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

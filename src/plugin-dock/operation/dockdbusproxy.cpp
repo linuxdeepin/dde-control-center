@@ -8,6 +8,7 @@
 #include <QDBusConnection>
 #include <QDBusInterface>
 #include <QDBusMetaType>
+#include <QDBusServiceWatcher>
 
 const static QString DaemonDockService = "org.deepin.dde.daemon.Dock1";
 const static QString DaemonDockPath = "/org/deepin/dde/daemon/Dock1";
@@ -64,6 +65,21 @@ DockDBusProxy::DockDBusProxy(QObject *parent)
     QDBusConnection::sessionBus().connect(DockService, DockPath, DockInterface, "showInPrimaryChanged", this, SIGNAL(ShowInPrimaryChanged(bool)));
     QDBusConnection::sessionBus().connect(DockService, DockPath, DockInterface, "pluginVisibleChanged", this, SIGNAL(pluginVisibleChanged(const QString &, bool)));
     QDBusConnection::sessionBus().connect(DockService, DockPath, DockInterface, "pluginsChanged", this, SIGNAL(pluginsChanged()));
+
+    QDBusConnection::sessionBus().connect(DockService, DockPath, DockInterface, "cardAreaVisibleChanged", this, SIGNAL(cardAreaVisibleChanged()));
+    QDBusConnection::sessionBus().connect(DockService, DockPath, DockInterface, "hiddenCardIdsChanged", this, SIGNAL(hiddenCardIdsChanged()));
+
+    auto watcher = new QDBusServiceWatcher(DockService, QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this);
+    connect(watcher, &QDBusServiceWatcher::serviceOwnerChanged, this, [this](const QString &, const QString &, const QString &owner) {
+        // Refresh the dynamic property list if the dock started after the control center.
+        if (!owner.isEmpty()) {
+            m_dockInter->deleteLater();
+            m_dockInter = new QDBusInterface(DockService, DockPath, DockInterface, QDBusConnection::sessionBus(), this);
+        }
+        Q_EMIT cardSettingsAvailableChanged();
+        Q_EMIT cardAreaVisibleChanged();
+        Q_EMIT hiddenCardIdsChanged();
+    });
 
     registDockItemType();
 }
@@ -126,6 +142,37 @@ bool DockDBusProxy::showInPrimary()
 void DockDBusProxy::setShowInPrimary(bool value)
 {
     m_dockInter->setProperty("showInPrimary", QVariant::fromValue(value));
+}
+
+bool DockDBusProxy::cardAreaVisible() const
+{
+    return m_dockInter->property("cardAreaVisible").toBool();
+}
+
+void DockDBusProxy::setCardAreaVisible(bool visible)
+{
+    if (!m_dockInter->setProperty("cardAreaVisible", visible))
+        Q_EMIT cardAreaVisibleChanged();
+}
+
+bool DockDBusProxy::cardSettingsAvailable() const
+{
+    return m_dockInter->property("hiddenCardIds").isValid();
+}
+
+QStringList DockDBusProxy::hiddenCardIds() const
+{
+    return m_dockInter->property("hiddenCardIds").toStringList();
+}
+
+void DockDBusProxy::setCardVisible(const QString &id, bool visible)
+{
+    auto watcher = new QDBusPendingCallWatcher(m_dockInter->asyncCall(QStringLiteral("setCardVisible"), id, visible), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
+        watcher->deleteLater();
+        if (watcher->isError())
+            Q_EMIT hiddenCardIdsChanged();
+    });
 }
 
 bool DockDBusProxy::locked()

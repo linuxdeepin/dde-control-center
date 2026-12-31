@@ -141,6 +141,11 @@ void DccDockExport::loadPluginData()
     m_pluginModel->resetData(infos);
 }
 
+QString DccDockExport::cardIcon(const QString &name) const
+{
+    return QIcon::hasThemeIcon(name) ? name : QString();
+}
+
 bool DccDockExport::combineApp() const
 {
     return m_combineApp;
