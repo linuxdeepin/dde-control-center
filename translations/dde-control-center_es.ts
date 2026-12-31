@@ -316,7 +316,7 @@ UnionTech Software Technology Co., Ltd. se compromete a investigar y mejorar la 
     <name>AuthenticationMain</name>
     <message>
         <source>Automatically unlock and enter the desktop after successful face recognition</source>
-        <translation type="unfinished"/>
+        <translation>Desbloquear automáticamente y entrar al escritorio tras un reconocimiento facial correcto</translation>
     </message>
     <message>
         <source>Biometric Authentication</source>

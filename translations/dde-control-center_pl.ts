@@ -314,7 +314,7 @@ Firma UnionTech Software Technology Co., Ltd. jest zaangażowana w badania i pop
     <name>AuthenticationMain</name>
     <message>
         <source>Automatically unlock and enter the desktop after successful face recognition</source>
-        <translation type="unfinished"/>
+        <translation>Automatycznie odblokuj i przejdź na pulpit po udanym rozpoznaniu twarzy</translation>
     </message>
     <message>
         <source>Biometric Authentication</source>
@@ -1494,7 +1494,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>The login error has reached the limit today. You can reset the password and try again.</source>
-        <translation>Osiągnięto maksymalny limit dzienny zalogowań. Spróbuj zresetować hasło i spróbuj ponownie później.</translation>
+        <translation>Osiągnięto limit dzienny błędnych zalogowań. Zresetuj hasło i spróbuj ponownie później.</translation>
     </message>
     <message>
         <source>Operation Successful</source>
@@ -1905,7 +1905,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Sunset to Sunrise</source>
-        <translation>Od wschodu do zachodu</translation>
+        <translation>Od zachodu do wschodu</translation>
     </message>
     <message>
         <source>Custom Time</source>
@@ -2758,7 +2758,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     <name>PersonalizationInterface</name>
     <message>
         <source>Picker service is not available</source>
-        <translation>Usługa suplikanta nie jest dostępna</translation>
+        <translation>Usługa selektora kolorów jest niedostępna</translation>
     </message>
     <message>
         <source>Invalid color format: %1</source>
@@ -2970,7 +2970,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Prioritize battery life, which the system will sacrifice some performance to reduce power consumption</source>
-        <translation>Wysoki priorytet oszczędzania baterii, zmniejszy poboru energii kosztem wydajności</translation>
+        <translation>Wysoki priorytet oszczędzania baterii, zmniejszy pobór energii kosztem wydajności</translation>
     </message>
 </context>
 <context>
@@ -3612,7 +3612,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Send icon in Launcher to Desktop</source>
-        <translation>Wysłanie ikony Launchera na pulpit</translation>
+        <translation>Wysłanie ikony z Launchera na pulpit</translation>
     </message>
     <message>
         <source>Empty Trash</source>
@@ -3826,7 +3826,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Show seconds in the dock clock</source>
-        <translation>Wyświetlaj sekundy na zegarze w doku</translation>
+        <translation>Wyświetl sekundy na zegarze w doku</translation>
     </message>
     <message>
         <source>system time zone</source>
@@ -4538,7 +4538,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>At least include %1 types among lowercase letters, uppercase letters, numbers, and symbols, and the password cannot be the same as the username.</source>
-        <translation>Hasło musi zawierać łącznie co najmniej %1 małych liter, wielkich liter, cyfr i symboli, jak i różnić się od nazwy użytkownika.</translation>
+        <translation>Hasło musi zawierać co najmniej %1 typy znaków: małe litery, wielkie litery, cyfry i symbole, jak i różnić się od nazwy użytkownika.</translation>
     </message>
 </context>
 <context>
@@ -4631,7 +4631,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>The hint is visible to all users. Do not include the password here.</source>
-        <translation>Wskazówka jest widoczna dla wszystkich użytkowników. Nie podawaj tutaj swojego hasła. </translation>
+        <translation>Wskazówka jest widoczna dla wszystkich użytkowników. Nie podawaj tutaj swojego hasła.</translation>
     </message>
     <message>
         <source>Reset Password</source>
@@ -4764,7 +4764,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>The hint is visible to all users. Do not include the password here.</source>
-        <translation>Wskazówka będzie widoczna dla wszystkich użytkowników. Nie wprowadzaj tutaj swojego hasła.</translation>
+        <translation>Wskazówka jest widoczna dla wszystkich użytkowników. Nie podawaj tutaj swojego hasła.</translation>
     </message>
 </context>
 <context>
